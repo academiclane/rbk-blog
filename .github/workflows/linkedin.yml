@@ -1,0 +1,74 @@
+name: LinkedIn posts
+
+# Three daily slots; a seeded plan per date posts in 1 or 2 of them, after a random delay.
+on:
+  schedule:
+    - cron: "13 7 * * *"    # slot 0, ~08:13-08:40 Rome
+    - cron: "47 11 * * *"   # slot 1, ~12:47-13:15 Rome
+    - cron: "21 16 * * *"   # slot 2, ~17:21-17:50 Rome
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Post now regardless of today's plan"
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: linkedin
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Pick slot
+        id: slot
+        run: |
+          H=$(date -u +%H)
+          if [ "$H" -lt 10 ]; then echo "slot=0" >> $GITHUB_OUTPUT; elif [ "$H" -lt 14 ]; then echo "slot=1" >> $GITHUB_OUTPUT; else echo "slot=2" >> $GITHUB_OUTPUT; fi
+      - name: Check plan
+        id: plan
+        env:
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          SLOT: ${{ steps.slot.outputs.slot }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force == 'true' && '1' || '' }}
+        run: |
+          if [ -z "$LINKEDIN_TOKEN" ]; then echo "go=no" >> $GITHUB_OUTPUT; echo "LinkedIn not connected yet"; exit 0; fi
+          python3 - <<'EOF' >> $GITHUB_OUTPUT
+          import os, random, datetime as dt
+          d = dt.date.today().isoformat(); r = random.Random(f"rbk-{d}")
+          n = 2 if r.random() < 0.45 else 1
+          plan = sorted(r.sample([0, 1, 2], n))
+          go = os.environ.get("FORCE") == "1" or int(os.environ["SLOT"]) in plan
+          print("go=" + ("yes" if go else "no"))
+          EOF
+      - uses: actions/setup-node@v5
+        if: steps.plan.outputs.go == 'yes'
+        with:
+          node-version: "20"
+      - name: Random delay
+        if: steps.plan.outputs.go == 'yes' && github.event_name == 'schedule'
+        run: sleep $(( RANDOM % 1500 ))
+      - name: Write and publish post
+        if: steps.plan.outputs.go == 'yes'
+        env:
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SLOT: ${{ steps.slot.outputs.slot }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force == 'true' && '1' || '' }}
+        run: |
+          npm install -g @anthropic-ai/claude-code
+          python3 scripts/linkedin_post.py
+      - name: Save log
+        if: steps.plan.outputs.go == 'yes'
+        run: |
+          git config user.name "rbk-blog-bot"
+          git config user.email "rbk-blog-bot@users.noreply.github.com"
+          git add data || true
+          git diff --cached --quiet || git commit -m "LinkedIn post log $(date -u +%F)"
+          git pull --rebase -q && git push
