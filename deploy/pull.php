@@ -1,0 +1,64 @@
+<?php
+/*
+ * Pulls the built blog from the public GitHub repo academiclane/rbk-blog
+ * and installs it into /www/blog (plus /www/privacy.html).
+ * Run by a register.it cron job. Upload to /www/_deploy/pull.php.
+ * Nothing secret here: it only downloads public files.
+ */
+@set_time_limit(240);
+$here = __DIR__;
+$www = dirname($here);
+$log = $here . '/last.log';
+function say($m) { global $log; file_put_contents($log, date('c') . ' ' . $m . "\n", FILE_APPEND); echo $m, "\n"; }
+if (@filesize($log) > 200000) { @unlink($log); }
+
+$url = 'https://codeload.github.com/academiclane/rbk-blog/zip/refs/heads/main';
+$zipf = $here . '/repo.zip';
+$data = false;
+if (function_exists('curl_init')) {
+    $c = curl_init($url);
+    curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 120, CURLOPT_USERAGENT => 'rbk-blog-pull']);
+    $data = curl_exec($c);
+    $code = curl_getinfo($c, CURLINFO_HTTP_CODE);
+    curl_close($c);
+    if ($code != 200) { $data = false; }
+}
+if ($data === false && ini_get('allow_url_fopen')) { $data = @file_get_contents($url); }
+if (!$data || strlen($data) < 1000) { say('download failed'); exit(1); }
+file_put_contents($zipf, $data);
+
+$zip = new ZipArchive();
+if ($zip->open($zipf) !== true) { say('zip open failed'); exit(1); }
+$tmp = $here . '/tmp_' . getmypid();
+@mkdir($tmp, 0755, true);
+$prefix = 'rbk-blog-main/site/';
+$n = 0;
+for ($i = 0; $i < $zip->numFiles; $i++) {
+    $name = $zip->getNameIndex($i);
+    if (strpos($name, $prefix) !== 0 || substr($name, -1) === '/') { continue; }
+    $rel = substr($name, strlen($prefix));
+    if (strpos($rel, '..') !== false || !preg_match('#^(blog/[A-Za-z0-9._/-]+|privacy\.html)$#', $rel)) { continue; }
+    if (!preg_match('#\.(html|xml|jpg|jpeg|png|webp|css)$#i', $rel)) { continue; }
+    $dest = $tmp . '/' . $rel;
+    @mkdir(dirname($dest), 0755, true);
+    file_put_contents($dest, $zip->getFromIndex($i));
+    $n++;
+}
+$zip->close();
+@unlink($zipf);
+if ($n < 3 || !file_exists($tmp . '/blog/feed.xml') || !file_exists($tmp . '/blog/index.html')) { say("incomplete build ($n files)"); rrm($tmp); exit(1); }
+
+function rrm($d) {
+    if (!is_dir($d)) { return; }
+    foreach (scandir($d) as $f) { if ($f === '.' || $f === '..') continue; $p = "$d/$f"; is_dir($p) ? rrm($p) : unlink($p); }
+    rmdir($d);
+}
+
+$old = $www . '/blog_old';
+rrm($old);
+if (is_dir($www . '/blog')) { rename($www . '/blog', $old); }
+if (!rename($tmp . '/blog', $www . '/blog')) { if (is_dir($old)) rename($old, $www . '/blog'); say('swap failed'); exit(1); }
+if (file_exists($tmp . '/privacy.html')) { copy($tmp . '/privacy.html', $www . '/privacy.html'); }
+rrm($old);
+rrm($tmp);
+say("ok, $n files installed");
