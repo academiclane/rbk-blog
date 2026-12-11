@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(ROOT, "content", "posts")
 IMG = os.path.join(ROOT, "content", "img")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from pin_image import make  # noqa: E402
+from visuals import pin  # noqa: E402
 
 PRODUCTS = {
     "ghg": ("GHG Inventory Calculator", "https://payhip.com/b/2vCKd"),
@@ -65,7 +65,7 @@ Return ONLY a JSON object, no code fence:
     key = post.get("product") if post.get("product") in PRODUCTS else "bundle"
     pname, purl = PRODUCTS[key]
     img = f"pin_{slug}.jpg"
-    make(post["title"], pname, os.path.join(IMG, img))
+    pin(post["title"], key, os.path.join(IMG, img))
     fm = (f"---\ntitle: {post['title'].strip()}\nslug: {slug}\ndate: {today}\n"
           f"description: {post['description'].strip()}\nimage: {img}\nproduct: {purl}\nproduct_name: {pname}\n---\n")
     with open(os.path.join(POSTS, f"{today}-{slug}.md"), "w", encoding="utf-8") as f:
