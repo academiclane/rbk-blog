@@ -1,0 +1,30 @@
+# Topic pool for the daily post
+
+The writer picks a topic that has not been covered yet (it checks existing titles), or invents a close variation.
+Each line: topic | product key
+
+- How to calculate Scope 2 market-based emissions with guarantees of origin | ghg
+- Emission factors: where to find them (DEFRA, IEA, AIB residual mix) | ghg
+- Scope 3 category 6 and 7: business travel and commuting made simple | ghg
+- Building a first carbon inventory from fuel cards and utility bills | ghg
+- What banks ask SMEs in ESG questionnaires and how to answer | vsme
+- VSME Basic vs Comprehensive module: which one fits your company | vsme
+- Writing a short sustainability report for customers in one week | vsme
+- ESG data a supplier should keep ready all year | vsme
+- Double materiality explained with a manufacturing example | vsme
+- DCMA logic check: open ends and dangling activities | dcma
+- Why negative float appears in Primavera P6 and how to fix it | dcma
+- High duration activities: when to break them down | dcma
+- Hard constraints in a schedule: when they are justified | dcma
+- Baseline execution index (BEI) explained for project controls | dcma
+- Critical path test: making sure the schedule really drives the end date | dcma
+- Leading vs lagging HSE indicators: which ones to report monthly | hse
+- How to calculate LTIFR and TRIR correctly | hse
+- Near-miss reporting: getting crews to actually report | hse
+- Root cause analysis with 5 Whys for site incidents | hse
+- Monthly HSE dashboard: the 8 charts management reads | hse
+- Environmental aspects and impacts register: a worked example | iso
+- ISO 14001 legal compliance evaluation step by step | iso
+- Significance criteria for environmental aspects | iso
+- Preparing for an ISO 14001 surveillance audit | iso
+- Combining ESG, HSE and planning controls in one small-company toolkit | bundle
