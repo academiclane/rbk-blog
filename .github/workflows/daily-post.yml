@@ -1,0 +1,48 @@
+name: Daily blog post
+
+on:
+  schedule:
+    - cron: "41 6 * * *"   # 07:41 Rome (winter); new post committed, register.it pulls it in the afternoon
+  workflow_dispatch:
+    inputs:
+      write:
+        description: "Write a new post (false = only rebuild the site)"
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "20"
+      - name: Install tools
+        run: |
+          pip install pillow
+          npm install -g @anthropic-ai/claude-code
+      - name: Write today's post
+        if: github.event_name == 'schedule' || inputs.write == 'true'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python scripts/write_post.py
+      - name: Build site and feed
+        run: python scripts/blog.py
+      - name: Commit
+        run: |
+          git config user.name "rbk-blog-bot"
+          git config user.email "rbk-blog-bot@users.noreply.github.com"
+          git add content site
+          git diff --cached --quiet || git commit -m "Daily post $(date -u +%F)"
+          git push
