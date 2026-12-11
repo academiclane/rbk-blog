@@ -1,0 +1,28 @@
+name: Tick (hourly dispatcher)
+
+# Called every hour by an external timer (cron-job.org) through the GitHub API.
+# GitHub's own schedule below is only a backup; the script never runs a job twice.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7 * * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: tick
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Start what is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
+        run: python3 scripts/tick.py

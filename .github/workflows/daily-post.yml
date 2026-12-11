@@ -1,13 +1,14 @@
 name: Daily blog post
 
 on:
-  schedule:
-    - cron: "41 6 * * *"   # 07:41 Rome (winter); new post committed, register.it pulls it in the afternoon
   workflow_dispatch:
     inputs:
       write:
         description: "Write a new post (false = only rebuild the site)"
         default: "true"
+      force:
+        description: "Write even if today already has a post"
+        default: "false"
 
 permissions:
   contents: write
@@ -33,10 +34,10 @@ jobs:
           pip install pillow
           npm install -g @anthropic-ai/claude-code
       - name: Write today's post
-        if: github.event_name == 'schedule' || inputs.write == 'true'
+        if: inputs.write != 'false'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          FORCE_POST: ${{ github.event_name == 'workflow_dispatch' && '1' || '' }}
+          FORCE_POST: ${{ inputs.force == 'true' && '1' || '' }}
         run: python scripts/write_post.py
       - name: Draw images and build site and feed
         run: |
