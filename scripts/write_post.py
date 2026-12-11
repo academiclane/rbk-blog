@@ -32,7 +32,7 @@ def existing_titles():
 
 def main():
     today = dt.date.today().isoformat()
-    if any(f.startswith(today) for f in os.listdir(POSTS)):
+    if not os.environ.get("FORCE_POST") and any(f.startswith(today) for f in os.listdir(POSTS)):
         print("post for today already exists")
         return
     prompt = f"""You write the daily article for the blog of Rasool Bux Khoso, an ESG, QHSE and project-planning consultant.
