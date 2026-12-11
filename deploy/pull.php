@@ -1,7 +1,8 @@
 <?php
 /*
  * Pulls the built blog from the public GitHub repo academiclane/rbk-blog
- * and installs it into /www/blog (plus /www/privacy.html).
+ * and installs it into /www/blog (plus /www/privacy.html and, when the repo has home/index.html,
+ * the homepage /www/index.html).
  * Called over HTTPS by the GitHub workflow after each build (register.it Micro has no cron).
  * Upload to /www/_deploy/pull.php. Nothing secret: it only installs public files from that repo,
  * and runs at most once every 5 minutes, so outside calls can do no harm.
@@ -38,6 +39,7 @@ $tmp = $here . '/tmp_' . getmypid();
 @mkdir($tmp, 0755, true);
 $prefix = 'rbk-blog-main/site/';
 $n = 0;
+$home = $zip->getFromName('rbk-blog-main/home/index.html');
 for ($i = 0; $i < $zip->numFiles; $i++) {
     $name = $zip->getNameIndex($i);
     if (strpos($name, $prefix) !== 0 || substr($name, -1) === '/') { continue; }
@@ -64,6 +66,16 @@ rrm($old);
 if (is_dir($www . '/blog')) { rename($www . '/blog', $old); }
 if (!rename($tmp . '/blog', $www . '/blog')) { if (is_dir($old)) rename($old, $www . '/blog'); say('swap failed'); exit(1); }
 if (file_exists($tmp . '/privacy.html')) { copy($tmp . '/privacy.html', $www . '/privacy.html'); }
+// Homepage: only a complete page is accepted; the previous one is kept as index.prev.html
+if ($home !== false && strlen($home) > 50000 && stripos($home, '</html>') !== false && strpos($home, 'Rasool Bux Khoso') !== false) {
+    $cur = @file_get_contents($www . '/index.html');
+    if ($cur !== $home) {
+        if ($cur !== false) { file_put_contents($here . '/index.prev.html', $cur); }
+        file_put_contents($www . '/index.html.new', $home);
+        rename($www . '/index.html.new', $www . '/index.html');
+        say('homepage updated');
+    }
+}
 rrm($old);
 rrm($tmp);
 say("ok, $n files installed");
