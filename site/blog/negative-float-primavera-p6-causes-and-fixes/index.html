@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why Negative Float Appears in Primavera P6 and How to Fix It</title><meta name="description" content="Negative float means your schedule cannot meet a date it is required to meet. Learn the common causes in Primavera P6 and a step-by-step way to resolve it."><link rel="canonical" href="https://rasoolbuxkhoso.com/blog/negative-float-primavera-p6-causes-and-fixes/">
+<meta property="og:title" content="Why Negative Float Appears in Primavera P6 and How to Fix It"><meta property="og:description" content="Negative float means your schedule cannot meet a date it is required to meet. Learn the common causes in Primavera P6 and a step-by-step way to resolve it."><meta property="og:image" content="https://rasoolbuxkhoso.com/blog/img/pin_negative-float-primavera-p6-causes-and-fixes.jpg"><meta property="og:type" content="article">
+<meta name="p:domain_verify" content="c19b42d1d86015ef30486e3b90425a99"/>
+<link rel="alternate" type="application/rss+xml" title="RBK Insights" href="https://rasoolbuxkhoso.com/blog/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0e4a3f;--acc:#ff5a1f;--ink:#13201c;--mute:#55665f;--bg:#fbfaf7;--line:#e3e8e5}
+*{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+a{color:var(--deep)}header{background:var(--deep);color:#fff}header .in,main,footer .in{max-width:860px;margin:0 auto;padding:0 22px}
+header .in{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:12px}
+header a{color:#fff;text-decoration:none;font-weight:600}.brand{display:flex;align-items:center;gap:10px;letter-spacing:.08em}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--acc);display:grid;place-items:center;font-weight:800}
+nav a{margin-left:18px;opacity:.9;font-weight:500}main{padding:42px 22px 60px}
+h1{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em}
+h2{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:1.5rem;margin:1.6em 0 .4em}
+.meta{color:var(--mute);font-size:.95rem}.hero{display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:start}
+.hero img{width:100%;border-radius:14px;box-shadow:0 20px 40px -24px #0006}
+.cta{margin:2.2em 0;padding:22px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;margin:6px 8px 0 0}
+.btn.b2{background:var(--deep)}.list{display:grid;gap:18px;margin-top:24px}
+.card{display:grid;grid-template-columns:110px 1fr;gap:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit}
+.card img{width:110px;border-radius:10px}.card h3{margin:.1em 0 .3em;font-size:1.2rem}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}footer .in{padding:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero img{max-width:260px}h1{font-size:1.8rem}nav a{margin-left:12px}}
+</style></head><body>
+<header><div class="in"><a class="brand" href="/"><span class="logo">R</span>RASOOL BUX KHOSO</a>
+<nav><a href="/blog/">Insights</a><a href="https://payhip.com/RBKToolkits">Shop</a><a href="/#contact">Contact</a></nav></div></header><main><article><div class="hero"><div><p class="meta">11 December 2026 · Rasool Bux Khoso</p><h1>Why Negative Float Appears in Primavera P6 and How to Fix It</h1><p class="meta">Negative float means your schedule cannot meet a date it is required to meet. Learn the common causes in Primavera P6 and a step-by-step way to resolve it.</p></div><img src="/blog/img/pin_negative-float-primavera-p6-causes-and-fixes.jpg" alt="Why Negative Float Appears in Primavera P6 and How to Fix It"></div><p>Negative float is one of the first things a reviewer looks for in a Primavera P6 schedule. It does not mean the software is broken. It means the logic, durations and constraints you entered cannot meet a date the schedule is required to meet.</p>
+<p>This article explains what negative float is, the usual causes, and a practical order of work to resolve it.</p>
+<h2>What negative float actually means</h2>
+<p>Total float is the amount of time an activity can slip without delaying the project finish date, or another imposed date. When the early dates computed by the forward pass fall later than the late dates computed by the backward pass, total float becomes negative.</p>
+<p>In plain terms: the plan needs more time than the dates allow. If an activity shows -10 days, the path through it is ten days too long for the target it is tied to.</p>
+<p>The DCMA 14-point assessment includes a negative float test, and the expected result is zero activities with negative float. A schedule that shows negative float is telling you it is already forecasting a late finish or a missed milestone.</p>
+<h2>Common causes in P6</h2>
+<p>Most cases come from a short list.</p>
+<ul><li><strong>Project must-finish-by date.</strong> In Project Details, a date entered in the Must Finish By field becomes the late finish for the whole project. If the calculated finish is later, the critical path goes negative.</li><li><strong>Constraints on activities or milestones.</strong> A Finish On or Before, Start On or Before, or Mandatory constraint sets a late date that the logic may not be able to meet.</li><li><strong>Progress that has slipped.</strong> Actual dates and remaining durations after a data date update push the forward pass later, while the contractual dates stay fixed.</li><li><strong>Logic changes.</strong> A new predecessor, a longer lag or a changed relationship type can lengthen a path.</li><li><strong>Calendar issues.</strong> An activity on a calendar with fewer working days, or a long non-working period, can stretch the real elapsed time.</li><li><strong>Unrealistic durations.</strong> Durations that were optimistic from the start show up once the logic is fully linked.</li></ul>
+<h2>Step-by-step: finding the source</h2>
+<p>Work in this order, so you fix the cause and not only the symptom.</p>
+<p>1. <strong>Check the project settings.</strong> Open Project Details and look for a Must Finish By date. Confirm it is intentional and agrees with the contract. 2. <strong>Filter for negative float.</strong> Create a filter for Total Float less than 0 and sort by early start. The first activities in the chain are usually closest to the cause. 3. <strong>List constraints.</strong> Add the Primary Constraint column and look for finish and mandatory constraints on or near the negative path. 4. <strong>Trace the longest path.</strong> Use the Longest Path option and the Trace Logic view to follow the chain that drives the milestone. 5. <strong>Check the data date.</strong> Confirm the data date is correct and that the progress entered is complete. Missing actual dates or stale remaining durations cause false results. 6. <strong>Review calendars.</strong> Make sure each activity uses the right calendar and that holidays are not duplicated.</p>
+<h2>How to fix it honestly</h2>
+<p>There are legitimate fixes and there are cosmetic ones. The aim is a schedule that tells the truth.</p>
+<p><strong>Legitimate options</strong></p>
+<ul><li>Correct logic that was wrong, such as a relationship that is Finish to Start but could genuinely overlap.</li><li>Overlap activities with Start to Start relationships and sensible lags, where the work really allows it.</li><li>Resequence work, or split activities so that parts can run in parallel.</li><li>Review durations with the people doing the work, and revise them only with a basis, such as added crews or longer shifts.</li><li>Remove constraints that are not contractual.</li></ul>
+<p><strong>Cosmetic fixes to avoid</strong></p>
+<ul><li>Deleting the date or constraint that creates the negative float just to make the number zero.</li><li>Shortening durations without a resource or method change.</li><li>Adding or changing lags to absorb the problem.</li></ul>
+<p>If, after honest review, the schedule still cannot meet the required date, the negative float is real information. Report it, explain the driving path, and present recovery options or a request for an extension of time, with the supporting analysis.</p>
+<h2>Keep it from coming back</h2>
+<ul><li>Use constraints sparingly and record the reason for each one.</li><li>Check float after every update, before you issue the schedule.</li><li>Keep a short log of what changed between updates: logic, durations, calendars and constraints.</li><li>Review the driving path with the site team every cycle.</li></ul>
+<p>A small routine of checks after each update is far cheaper than explaining a surprise late forecast to a client.</p>
+<h2>How the template helps</h2>
+<p>The DCMA schedule quality check template on RBKToolkits gives you a structured way to run the negative float test alongside the other DCMA checks, such as missing logic, constraints and high durations. It lets you record results for each update in a consistent format, so you can see trends and show a reviewer how you reached a clean schedule.</p><div class="cta"><strong>Want the ready-made tool?</strong> The Schedule Health Check (DCMA 14-point) does this for you in Excel, with a guide sheet and example entries.<br><a class="btn" href="https://payhip.com/b/B7fAa">Get the Schedule Health Check (DCMA 14-point)</a><a class="btn b2" href="/#contact">Need it done for you? Free 20-min call</a></div></article></main><footer><div class="in"><span>© 2026 Rasool Bux Khoso · ESG, QHSE &amp; planning consultant</span>
+<span><a href="/">Home</a> · <a href="/blog/">Insights</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@rasoolbuxkhoso.com">info@rasoolbuxkhoso.com</a></span></div></footer></body></html>
