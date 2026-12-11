@@ -1,1 +1,6 @@
+# Only pull.php may be requested; the log and temp files stay private.
 Require all denied
+<Files "pull.php">
+  Require all granted
+</Files>
+Options -Indexes

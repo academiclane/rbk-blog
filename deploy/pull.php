@@ -2,15 +2,20 @@
 /*
  * Pulls the built blog from the public GitHub repo academiclane/rbk-blog
  * and installs it into /www/blog (plus /www/privacy.html).
- * Run by a register.it cron job. Upload to /www/_deploy/pull.php.
- * Nothing secret here: it only downloads public files.
+ * Called over HTTPS by the GitHub workflow after each build (register.it Micro has no cron).
+ * Upload to /www/_deploy/pull.php. Nothing secret: it only installs public files from that repo,
+ * and runs at most once every 5 minutes, so outside calls can do no harm.
  */
+header('Content-Type: text/plain; charset=utf-8');
 @set_time_limit(240);
 $here = __DIR__;
 $www = dirname($here);
 $log = $here . '/last.log';
 function say($m) { global $log; file_put_contents($log, date('c') . ' ' . $m . "\n", FILE_APPEND); echo $m, "\n"; }
 if (@filesize($log) > 200000) { @unlink($log); }
+$lock = $here . '/last.run';
+if (file_exists($lock) && time() - filemtime($lock) < 300) { echo "skipped: ran less than 5 minutes ago\n"; exit(0); }
+touch($lock);
 
 $url = 'https://codeload.github.com/academiclane/rbk-blog/zip/refs/heads/main';
 $zipf = $here . '/repo.zip';
