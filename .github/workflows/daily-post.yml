@@ -46,3 +46,7 @@ jobs:
           git add content site
           git diff --cached --quiet || git commit -m "Daily post $(date -u +%F)"
           git push
+      - name: Install on rasoolbuxkhoso.com
+        run: |
+          sleep 20
+          curl -fsS --max-time 200 https://rasoolbuxkhoso.com/_deploy/pull.php || echo "install call failed"
