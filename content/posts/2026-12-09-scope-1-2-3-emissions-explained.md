@@ -3,7 +3,7 @@ title: Scope 1, 2 and 3 emissions explained for small companies
 slug: scope-1-2-3-emissions-explained
 date: 2026-12-09
 description: What counts in each scope, which data you need and how to turn invoices into tonnes of CO2e in an afternoon.
-image: pin_ghg.jpg
+image: pin_scope-1-2-3-emissions-explained.jpg
 product: https://payhip.com/b/2vCKd
 product_name: GHG Inventory Calculator
 ---

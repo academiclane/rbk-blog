@@ -3,7 +3,7 @@ title: DCMA 14-point check: what each test means for your P6 schedule
 slug: dcma-14-point-check
 date: 2026-12-11
 description: A plain-language tour of the 14 schedule quality checks owners and auditors use, and the usual fixes when one fails.
-image: pin_dcma.jpg
+image: pin_dcma-14-point-check.jpg
 product: https://payhip.com/b/B7fAa
 product_name: Schedule Health Check
 ---
