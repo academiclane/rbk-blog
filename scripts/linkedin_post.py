@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""Post to Rasool's personal LinkedIn profile 1-2 times a day at varying times.
+
+The workflow runs at three daily slots (SLOT=0,1,2). For each date a seeded random plan picks
+1 or 2 of those slots, so the number and timing of posts vary day to day.
+
+Content: Claude writes a short professional post. Most days it shares the newest blog article that
+has not been posted yet (with its image); other days a standalone practical tip.
+
+Needs secrets: LINKEDIN_TOKEN (member token with w_member_social, openid, profile),
+CLAUDE_CODE_OAUTH_TOKEN. Optional LINKEDIN_PERSON_URN (urn:li:person:xxxx).
+Without LINKEDIN_TOKEN it exits quietly, so the workflow can exist before LinkedIn is connected.
+"""
+import datetime as dt, json, os, random, re, subprocess, sys, urllib.request, urllib.error
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+POSTS = os.path.join(ROOT, "content", "posts")
+IMG = os.path.join(ROOT, "content", "img")
+LOG = os.path.join(ROOT, "data", "linkedin_log.json")
+BASE = "https://rasoolbuxkhoso.com"
+TOKEN = os.environ.get("LINKEDIN_TOKEN", "").strip()
+VERSION = os.environ.get("LINKEDIN_VERSION", "202511")
+
+
+def api(method, url, body=None, headers=None, raw=None):
+    h = {"Authorization": f"Bearer {TOKEN}", "X-Restli-Protocol-Version": "2.0.0", "LinkedIn-Version": VERSION}
+    h.update(headers or {})
+    data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
+    if body is not None:
+        h["Content-Type"] = "application/json"
+    req = urllib.request.Request(url, data=data, method=method, headers=h)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            txt = r.read().decode() or "{}"
+            return r.status, (json.loads(txt) if txt.strip().startswith("{") else {}), dict(r.headers)
+    except urllib.error.HTTPError as e:
+        return e.code, {"error": e.read().decode()[:800]}, {}
+
+
+def person_urn():
+    if os.environ.get("LINKEDIN_PERSON_URN"):
+        return os.environ["LINKEDIN_PERSON_URN"].strip()
+    st, js, _ = api("GET", "https://api.linkedin.com/v2/userinfo")
+    if st != 200 or "sub" not in js:
+        sys.exit(f"cannot read member id (status {st}): {js}")
+    return f"urn:li:person:{js['sub']}"
+
+
+def plan_for(day):
+    rnd = random.Random(f"rbk-{day}")
+    n = 2 if rnd.random() < 0.45 else 1
+    return sorted(rnd.sample([0, 1, 2], n))
+
+
+def load_log():
+    try:
+        return json.load(open(LOG))
+    except Exception:
+        return {"shared_slugs": [], "posts": []}
+
+
+def latest_unshared(log):
+    items = []
+    for f in sorted(os.listdir(POSTS), reverse=True):
+        s = open(os.path.join(POSTS, f), encoding="utf-8").read()
+        g = lambda k: (re.search(rf"^{k}:\s*(.+)$", s, re.M) or [None, ""])[1].strip()
+        if g("slug") and g("slug") not in log["shared_slugs"]:
+            items.append({"slug": g("slug"), "title": g("title"), "description": g("description"),
+                          "image": g("image"), "body": s.split("---", 2)[-1][:3500]})
+    return items[0] if items else None
+
+
+def claude(prompt):
+    r = subprocess.run(["claude", "-p", prompt, "--output-format", "text"], capture_output=True, text=True, timeout=600)
+    if r.returncode != 0:
+        sys.exit("claude failed: " + r.stderr[-1500:])
+    return r.stdout.strip()
+
+
+def write_post(article, recent):
+    about = open(os.path.join(ROOT, "author.md"), encoding="utf-8").read()
+    rules = """Rules: first person, professional and warm, no hype, no emojis except at most one, no invented statistics,
+clients, results or quotes; 110-200 words; first line is a short hook that makes sense on its own; short paragraphs;
+end with 3 relevant hashtags on the last line. Do not start with 'I'm excited'. Return only the post text."""
+    recent_txt = "\n---\n".join(recent[-5:])
+    if article:
+        return claude(f"""You write LinkedIn posts for this professional:\n{about}\n
+Write a post that shares one practical insight from this article and invites people to read it.
+Put this link on its own line near the end: {BASE}/blog/{article['slug']}/
+Article title: {article['title']}\nArticle summary: {article['description']}\nArticle text:\n{article['body']}\n
+Recent posts (do not repeat their hooks or angles):\n{recent_txt}\n{rules}""")
+    topics = open(os.path.join(ROOT, "topics.md"), encoding="utf-8").read()
+    return claude(f"""You write LinkedIn posts for this professional:\n{about}\n
+Write a standalone practical tip post on ONE topic from this list (pick one not covered recently):\n{topics}\n
+No links. Recent posts (avoid repeating):\n{recent_txt}\n{rules}""")
+
+
+def upload_image(urn, path):
+    st, js, _ = api("POST", "https://api.linkedin.com/rest/images?action=initializeUpload",
+                    {"initializeUploadRequest": {"owner": urn}})
+    if st != 200:
+        print("image init failed", st, js)
+        return None
+    up = js["value"]["uploadUrl"]
+    img = js["value"]["image"]
+    data = open(path, "rb").read()
+    req = urllib.request.Request(up, data=data, method="PUT",
+                                 headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "image/jpeg"})
+    try:
+        urllib.request.urlopen(req, timeout=120)
+    except urllib.error.HTTPError as e:
+        print("image upload failed", e.code)
+        return None
+    return img
+
+
+def main():
+    if not TOKEN:
+        print("LINKEDIN_TOKEN not set; LinkedIn posting is waiting to be connected.")
+        return
+    today = dt.date.today().isoformat()
+    slot = int(os.environ.get("SLOT", "0"))
+    force = os.environ.get("FORCE") == "1"
+    if not force and slot not in plan_for(today):
+        print(f"slot {slot} not planned today ({plan_for(today)})")
+        return
+    log = load_log()
+    if not force and any(p["date"] == today and p["slot"] == slot for p in log["posts"]):
+        print("already posted in this slot")
+        return
+    urn = person_urn()
+    rnd = random.Random(f"{today}-{slot}")
+    article = latest_unshared(log) if rnd.random() < 0.7 else None
+    text = write_post(article, [p["text"] for p in log["posts"]])
+    body = {"author": urn, "commentary": text, "visibility": "PUBLIC",
+            "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
+            "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False}
+    if article and article["image"] and os.path.exists(os.path.join(IMG, article["image"])):
+        img = upload_image(urn, os.path.join(IMG, article["image"]))
+        if img:
+            body["content"] = {"media": {"id": img, "title": article["title"][:200], "altText": article["title"][:300]}}
+    st, js, hd = api("POST", "https://api.linkedin.com/rest/posts", body)
+    if st not in (200, 201):
+        sys.exit(f"post failed ({st}): {js}")
+    pid = hd.get("x-restli-id") or hd.get("X-RestLi-Id") or ""
+    print("posted", pid)
+    log["posts"].append({"date": today, "slot": slot, "id": pid, "slug": article["slug"] if article else None, "text": text})
+    log["posts"] = log["posts"][-60:]
+    if article:
+        log["shared_slugs"].append(article["slug"])
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    json.dump(log, open(LOG, "w"), indent=1, ensure_ascii=False)
+
+
+if __name__ == "__main__":
+    main()

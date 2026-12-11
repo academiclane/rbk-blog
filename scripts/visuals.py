@@ -343,7 +343,7 @@ def save(img, out, size):
 
 
 # ---------------------------------------------------------------- formats
-def pin(title, key, out, kicker=None):
+def pin(title, key, out, kicker=None, cta="Free guide + Excel template", footer="rasoolbuxkhoso.com/blog"):
     th = THEMES.get(key, THEMES["bundle"])
     key = key if key in THEMES else "bundle"
     W, H = 1000 * S, 1500 * S
@@ -366,13 +366,13 @@ def pin(title, key, out, kicker=None):
     # CTA bar
     by = H - 150 * S
     d.rounded_rectangle([M, by, W - M, by + 92 * S], 46 * S, fill=(255, 255, 255, 245))
-    d.text((M + 36 * S, by + 46 * S), "Free guide + Excel template", font=font("Bold", 24), fill=INK, anchor="lm")
+    d.text((M + 36 * S, by + 46 * S), cta, font=font("Bold", 24), fill=INK, anchor="lm")
     ax = W - M - 46 * S
     d.ellipse([ax - 30 * S, by + 16 * S, ax + 30 * S, by + 76 * S], fill=hx(th["acc"]))
     cy_ = by + 46 * S
     d.line([ax - 13 * S, cy_, ax + 11 * S, cy_], fill="white", width=5 * S)
     d.line([ax + 1 * S, cy_ - 11 * S, ax + 13 * S, cy_, ax + 1 * S, cy_ + 11 * S], fill="white", width=5 * S, joint="curve")
-    d.text((W / 2, H - 34 * S), "rasoolbuxkhoso.com/blog", font=font("Medium", 20), fill=(255, 255, 255, 200), anchor="mm")
+    d.text((W / 2, H - 34 * S), footer, font=font("Medium", 20), fill=(255, 255, 255, 200), anchor="mm")
     save(img, out, (1000, 1500))
 
 
