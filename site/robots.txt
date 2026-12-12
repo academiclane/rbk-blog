@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /_deploy/
+Disallow: /_hooks/
+Allow: /
+
+Sitemap: https://rasoolbuxkhoso.com/sitemap.xml

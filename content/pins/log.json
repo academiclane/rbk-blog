@@ -1,0 +1,167 @@
+[
+{
+"id": "26121200",
+"date": "2026-12-12",
+"key": "ghg",
+"title": "Scope 1, 2 & 3 Calculator in Excel for Small Companies",
+"kicker": "CARBON",
+"description": "Need a carbon footprint template that banks and customers accept? This GHG inventory Excel workbook has an emission factor library, activity data lines and automatic tCO2e totals for Scope 1, 2 and 3. Take a look at the template.",
+"alt": "Excel GHG inventory calculator showing Scope 1, 2 and 3 tCO2e totals",
+"image": "2026-12-12-00-ghg.jpg",
+"style": "dark"
+},
+{
+"id": "26121201",
+"date": "2026-12-12",
+"key": "ghg",
+"title": "How to Build a GHG Inventory in Excel, Step by Step",
+"kicker": "HOW-TO",
+"description": "Learn how to build a ghg inventory in Excel: pick an emission factor, enter the activity quantity and let tCO2e calculate. Includes a guide sheet and example entries so you can start fast. See the workbook.",
+"alt": "Step-by-step GHG inventory Excel workbook with guide sheet and activity data",
+"image": "2026-12-12-01-ghg.jpg",
+"style": "light"
+},
+{
+"id": "26121202",
+"date": "2026-12-12",
+"key": "ghg",
+"title": "Location-Based vs Market-Based Scope 2 in One Spreadsheet",
+"kicker": "SCOPE 2",
+"description": "Not sure how to report electricity emissions? This emission factors spreadsheet shows Scope 2 both location-based and market-based, built on the GHG Protocol Corporate Standard structure. Replace placeholder factors with your official ones. View the calculator.",
+"alt": "Scope 2 location-based and market-based results in Excel carbon calculator",
+"image": "2026-12-12-02-ghg.jpg",
+"style": "dark"
+},
+{
+"id": "26121203",
+"date": "2026-12-12",
+"key": "vsme",
+"title": "VSME Report Template: Track Every B1-B11 Disclosure in Excel",
+"kicker": "VSME",
+"description": "Preparing an EFRAG VSME sustainability report? This Excel disclosure tracker covers Basic B1-B11 and Comprehensive C1-C9 with status, owner, evidence and notes for each item. Explore the VSME report template.",
+"alt": "VSME disclosure tracker in Excel with status, owner and evidence columns",
+"image": "2026-12-12-03-vsme.jpg",
+"style": "dark"
+},
+{
+"id": "26121204",
+"date": "2026-12-12",
+"key": "vsme",
+"title": "Bank Asked for Your ESG Data? Start With This VSME Workbook",
+"kicker": "ESG REQUEST",
+"description": "When a bank, insurer or large customer requests ESG data, an SME sustainability report template helps you answer clearly. Track disclosures, calculate metrics and see 14 headline KPIs on a dashboard. Check out the workbook.",
+"alt": "VSME dashboard in Excel showing progress per module and headline KPIs",
+"image": "2026-12-12-04-vsme.jpg",
+"style": "dark"
+},
+{
+"id": "26121205",
+"date": "2026-12-12",
+"key": "dcma",
+"title": "Run the DCMA 14-Point Check on Your P6 Schedule in Minutes",
+"kicker": "SCHEDULING",
+"description": "Paste your Primavera P6 or MS Project export and get a pass/fail scorecard for the 14 DCMA checks, including logic, constraints, float, CPLI and BEI. A fast schedule health check for planners. See the Excel template.",
+"alt": "DCMA 14-point schedule check scorecard in Excel for Primavera P6",
+"image": "2026-12-12-05-dcma.jpg",
+"style": "light"
+},
+{
+"id": "26121206",
+"date": "2026-12-12",
+"key": "dcma",
+"title": "Preparing a Baseline Submission? Check Schedule Quality First",
+"kicker": "BASELINE",
+"description": "Before you submit a baseline or monthly update, test for missing logic, leads, lags, hard constraints and negative float. This DCMA assessment template flags the activities behind each failed check. Try the Excel check.",
+"alt": "Excel DCMA assessment with flag columns for failed schedule checks",
+"image": "2026-12-12-06-dcma.jpg",
+"style": "light"
+},
+{
+"id": "26121207",
+"date": "2026-12-12",
+"key": "hse",
+"title": "LTIFR and TRIR Calculated Automatically From Your Incident Log",
+"kicker": "SAFETY KPIs",
+"description": "Log incidents and near misses, enter monthly hours worked, and let Excel calculate LTIFR, TRIR and severity rate by month and year to date. Choose a 1,000,000 or 200,000 hour base. See the HSE register template.",
+"alt": "Excel HSE dashboard with LTIFR and TRIR charts",
+"image": "2026-12-12-07-hse.jpg",
+"style": "light"
+},
+{
+"id": "26121208",
+"date": "2026-12-12",
+"key": "hse",
+"title": "Near Miss Log Template With Corrective Action Tracking",
+"kicker": "HSE",
+"description": "Stop losing track of open actions. This incident register template for Excel records root causes, tracks corrective actions and shows overdue items and days since last LTI. Useful for ISO 45001 systems. Take a look.",
+"alt": "Near miss and incident register in Excel with open and overdue actions",
+"image": "2026-12-12-08-hse.jpg",
+"style": "light"
+},
+{
+"id": "26121209",
+"date": "2026-12-12",
+"key": "iso",
+"title": "ISO 14001 Aspects and Impacts Register With Significance Scoring",
+"kicker": "ISO 14001",
+"description": "Score environmental aspects by severity and probability, set normal, abnormal or emergency conditions and apply an adjustable significance rule. One Excel workbook for your aspects and impacts register. See the template.",
+"alt": "ISO 14001 aspects and impacts register with significance scoring in Excel",
+"image": "2026-12-12-09-iso.jpg",
+"style": "light"
+},
+{
+"id": "26121210",
+"date": "2026-12-12",
+"key": "iso",
+"title": "Legal Register for ISO 14001: Never Miss an Overdue Evaluation",
+"kicker": "COMPLIANCE",
+"description": "Keep your compliance obligations register in order with status, evaluation dates and overdue flags. This ISO 14001 legal register template also includes a dashboard for management review and audits. View the Excel workbook.",
+"alt": "Legal and compliance register in Excel with overdue flags",
+"image": "2026-12-12-10-iso.jpg",
+"style": "light"
+},
+{
+"id": "26121211",
+"date": "2026-12-12",
+"key": "bundle",
+"title": "5 Excel Templates for ESG, HSE and Project Controls in One Download",
+"kicker": "TOOLKIT",
+"description": "Get a GHG calculator, VSME report workbook, DCMA schedule check, HSE incident register and ISO 14001 registers in one zip of five Excel files. A practical compliance toolkit for consultants and SMEs. See what is inside.",
+"alt": "ESG, HSE and project planning Excel toolkit with five templates",
+"image": "2026-12-12-11-bundle.jpg",
+"style": "light"
+},
+{
+"id": "26121212",
+"date": "2026-12-12",
+"key": "bundle",
+"title": "Who Needs an ESG and HSE Excel Toolkit? Consultants and SMEs",
+"kicker": "WHO IT'S FOR",
+"description": "Working across sustainability, safety and project controls? This bundle of ESG Excel templates covers carbon, VSME reporting, schedule checks, incident registers and ISO 14001 in one place. Browse the toolkit.",
+"alt": "Bundle of five Excel templates for ESG, HSE and project controls",
+"image": "2026-12-12-12-bundle.jpg",
+"style": "dark"
+},
+{
+"id": "26121213",
+"date": "2026-12-12",
+"key": "sbcc",
+"title": "Small Business Dashboard in Excel for Sales, Expenses and Profit",
+"kicker": "DASHBOARD",
+"description": "Track revenue, expenses, net profit and margin, outstanding invoices and sales by channel in one small business dashboard for Excel. Includes a fully populated demo workbook. See the template.",
+"alt": "Small business Excel dashboard showing revenue, expenses and net profit",
+"image": "2026-12-12-13-sbcc.jpg",
+"style": "dark"
+},
+{
+"id": "26121214",
+"date": "2026-12-12",
+"key": "sbcc",
+"title": "Cash Flow Forecast vs Actual: A 12-Month Excel Template",
+"kicker": "CASH FLOW",
+"description": "Plan ahead with a 12-month cash-flow forecast against actual cash, plus budget vs actual, tax reserve planning and inventory reorder alerts. A KPI dashboard for small business owners. Take a look.",
+"alt": "12-month cash flow forecast and budget vs actual in Excel",
+"image": "2026-12-12-14-sbcc.jpg",
+"style": "dark"
+}
+]
