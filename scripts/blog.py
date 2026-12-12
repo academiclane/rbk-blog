@@ -48,6 +48,7 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow,max-image-preview:large"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{img}"><meta property="og:type" content="{ogtype}">
+<meta name="google-site-verification" content="108XiwSSbwZp71f9AGJywu5TXBrJ8lWPs7-qVxOR4Kc" />
 <meta name="p:domain_verify" content="c19b42d1d86015ef30486e3b90425a99"/>
 <link rel="alternate" type="application/rss+xml" title="RBK Insights" href="{base}/blog/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
