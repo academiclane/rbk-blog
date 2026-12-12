@@ -19,6 +19,38 @@ def get(url):
         return r.read().decode("utf-8", "replace")
 
 
+
+def gsc_data(days=28):
+    """Real Google Search data (Search Console API) when GSC_TOKEN is set by the keyless Google sign-in step."""
+    tok = os.environ.get("GSC_TOKEN", "")
+    if not tok:
+        return {"note": "Search Console not connected"}
+    import urllib.parse as up
+    site = up.quote("https://rasoolbuxkhoso.com/", safe="")
+    end = dt.date.today() - dt.timedelta(days=2)
+    start = end - dt.timedelta(days=days)
+
+    def q(dims, limit):
+        body = json.dumps({"startDate": str(start), "endDate": str(end), "dimensions": dims, "rowLimit": limit}).encode()
+        req = urllib.request.Request(f"https://www.googleapis.com/webmasters/v3/sites/{site}/searchAnalytics/query", data=body,
+                                     method="POST", headers={"Authorization": f"Bearer {tok}", "Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return json.loads(r.read().decode()).get("rows", [])
+
+    try:
+        tot = q([], 1)
+        out = {"period": f"{start}..{end}",
+               "totals": {k: round(tot[0][k], 2) for k in ("clicks", "impressions", "ctr", "position")} if tot else {},
+               "top_queries": [{"query": r["keys"][0], "clicks": r["clicks"], "impressions": r["impressions"],
+                                "position": round(r["position"], 1)} for r in q(["query"], 40)],
+               "pages": [{"page": r["keys"][0].replace("https://rasoolbuxkhoso.com", ""), "clicks": r["clicks"],
+                          "impressions": r["impressions"], "position": round(r["position"], 1)} for r in q(["page"], 40)]}
+        out["near_page_one"] = [x for x in out["top_queries"] if 8 < x["position"] <= 25][:15]
+        return out
+    except Exception as e:
+        return {"note": f"Search Console query failed: {e}"}
+
+
 def posts():
     out = []
     for f in sorted(glob.glob(os.path.join(ROOT, "content", "posts", "*.md"))):
@@ -60,6 +92,7 @@ def main():
         "outbound_clicks_30d": dict(clicks.most_common(15)),
         "linkedin_posts_recent": [{"date": p.get("date"), "kind": p.get("kind"), "slug": p.get("slug"),
                                    "opening": (p.get("text") or "")[:140]} for p in log[-14:]],
+        "google_search_console": gsc_data(),
         "notes": notes,
     }
     cur = open(os.path.join(ROOT, "strategy_public.md"), encoding="utf-8").read() if os.path.exists(os.path.join(ROOT, "strategy_public.md")) else ""
@@ -70,7 +103,9 @@ A daily blog article is written automatically and pinned to Pinterest; 1-2 Linke
 enquiries and Excel template sales. The business compounds: each day, learn from the evidence and adjust a little.
 If the data is thin (new site), say what you will test and keep changes small. Today: {TODAY}.
 Goal: page-one Google rankings for long-tail searches of this niche (ESG/VSME/CSRD for SMEs, Scope 1-3, ISO 14001/45001,
-HSE KPIs, Primavera P6/DCMA). Use web search to see what currently ranks and which questions people ask, and pick
+HSE KPIs, Primavera P6/DCMA). Google Search Console data (real queries, impressions, positions) is in the evidence when connected: prioritise queries
+ranking on positions 8-25 ("near_page_one") by strengthening or retitling the page that ranks for them, and write new
+articles around queries that get impressions but have no dedicated page. Use web search to see what currently ranks and which questions people ask, and pick
 topics where a small expert site can win (specific, practical, under-served).
 
 EVIDENCE (last 30 days):
