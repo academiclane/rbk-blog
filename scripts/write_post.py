@@ -30,6 +30,14 @@ def existing_titles():
     return out
 
 
+
+def strategy_note():
+    p = os.path.join(ROOT, "strategy_public.md")
+    if not os.path.exists(p):
+        return ""
+    s = open(p, encoding="utf-8").read().strip()[:2500]
+    return "\n\nCurrent content strategy from the daily analytics review (follow it where it fits, never invent numbers):\n" + s if s else ""
+
 def main():
     today = dt.date.today().isoformat()
     if not os.environ.get("FORCE_POST") and any(f.startswith(today) for f in os.listdir(POSTS)):
@@ -53,6 +61,7 @@ use '## ' headings, short paragraphs, '- ' lists and **bold** sparingly; no H1; 
 
 Return ONLY a JSON object, no code fence:
 {{"title": "...", "slug": "lowercase-words-with-hyphens", "description": "one sentence, max 160 chars", "product": "<product key>", "body": "markdown body"}}"""
+    prompt += strategy_note()
     res = subprocess.run(["claude", "-p", prompt, "--output-format", "text"], capture_output=True, text=True, timeout=900)
     if res.returncode != 0:
         sys.exit("claude failed: " + res.stderr[-2000:])

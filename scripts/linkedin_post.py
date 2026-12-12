@@ -97,7 +97,16 @@ def latest_unshared(log):
     return items[0] if items else None
 
 
+def strategy_note():
+    p = os.path.join(ROOT, "strategy_public.md")
+    if not os.path.exists(p):
+        return ""
+    s = open(p, encoding="utf-8").read().strip()[:2500]
+    return "\n\nCurrent content strategy from the daily analytics review (follow it where it fits, never invent numbers):\n" + s if s else ""
+
+
 def claude(prompt):
+    prompt += strategy_note()
     r = subprocess.run(["claude", "-p", prompt, "--output-format", "text"], capture_output=True, text=True, timeout=600)
     if r.returncode != 0:
         sys.exit("claude failed: " + r.stderr[-1500:])
