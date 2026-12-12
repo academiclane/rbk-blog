@@ -19,10 +19,37 @@ IMG = os.path.join(ROOT, "content", "img")
 LOG = os.path.join(ROOT, "data", "linkedin_log.json")
 BASE = "https://rasoolbuxkhoso.com"
 TOKEN = os.environ.get("LINKEDIN_TOKEN", "").strip()
-VERSION = os.environ.get("LINKEDIN_VERSION", "202511")
+
+
+def _versions():
+    """Recent LinkedIn API versions, newest first (YYYYMM). LinkedIn keeps roughly the last 12 active."""
+    if os.environ.get("LINKEDIN_VERSION"):
+        return [os.environ["LINKEDIN_VERSION"]]
+    d = dt.date.today().replace(day=1)
+    out = []
+    for _ in range(12):
+        d = (d - dt.timedelta(days=1)).replace(day=1)
+        out.append(d.strftime("%Y%m"))
+    return out
+
+
+VERSIONS = _versions()
+VERSION = VERSIONS[0]
 
 
 def api(method, url, body=None, headers=None, raw=None):
+    """Call the API; if LinkedIn says the version is retired or not yet active, try the next older one."""
+    global VERSION
+    while True:
+        st, js, hd = _api(method, url, body, headers, raw)
+        if st == 426 and "VERSION" in str(js) and VERSION in VERSIONS and VERSIONS.index(VERSION) + 1 < len(VERSIONS):
+            VERSION = VERSIONS[VERSIONS.index(VERSION) + 1]
+            print("trying LinkedIn API version", VERSION)
+            continue
+        return st, js, hd
+
+
+def _api(method, url, body=None, headers=None, raw=None):
     h = {"Authorization": f"Bearer {TOKEN}", "X-Restli-Protocol-Version": "2.0.0", "LinkedIn-Version": VERSION}
     h.update(headers or {})
     data = raw if raw is not None else (json.dumps(body).encode() if body is not None else None)
