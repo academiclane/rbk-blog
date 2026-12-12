@@ -1,0 +1,12 @@
+{
+ "shared_slugs": [],
+ "posts": [
+  {
+   "date": "2026-12-12",
+   "slot": 0,
+   "id": "urn:li:share:7537376251758440448",
+   "slug": null,
+   "text": "Negative float is not a P6 error. It is the schedule telling you something.\n\nIt means the logic and constraints you entered cannot meet a required date. P6 is doing the math correctly, and the inputs are the problem.\n\nThese are the usual causes I check first:\n\n1. A project finish date or a \"must finish by\" constraint set earlier than the logic allows.\n2. A hard constraint on a milestone, such as \"Finish On or Before\", that sits against a long chain of work.\n3. Durations that are too optimistic, or an activity with a calendar that doesn't match the real working pattern.\n4. A late actual start that pushed successors beyond their constraint.\n\nHow I work through it:\n\n- Sort by Total Float and look at the most negative activities first.\n- Trace the longest path back to the driving predecessor.\n- Check which constraint creates the negative value.\n- Then choose a real response. You can resequence, overlap work, add resources, or tell the client the date is at risk.\n\nDon't remove the constraint just to make the float turn positive. That hides the problem and doesn't solve it.\n\nNegative float is useful when someone reads it early and acts on it.\n\n#PrimaveraP6 #ProjectControls #ProjectPlanning"
+  }
+ ]
+}
