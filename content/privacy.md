@@ -1,4 +1,4 @@
-Last updated: 11 December 2026
+Last updated: 12 December 2026
 
 ## Who is responsible
 Rasool Bux Khoso, environmental, ESG and planning consultant, Turin, Italy. Contact: [info@rasoolbuxkhoso.com](mailto:info@rasoolbuxkhoso.com).
@@ -18,6 +18,9 @@ I do not sell your data and I do not send you marketing emails unless you ask to
 - **Payhip and Gumroad** process purchases of templates under their own privacy policies.
 
 Some of these providers may process data outside the EU under the safeguards required by the GDPR, such as standard contractual clauses.
+
+## Visit statistics
+To learn which articles are useful, the site counts page views and clicks to the shop, LinkedIn and Pinterest without cookies. Only the date, the page, the kind of source (for example LinkedIn, Pinterest, search) and the referring website name are recorded; no IP address, device identifier or other personal data is stored. Legal basis: legitimate interest in improving the site (GDPR art. 6(1)(f)).
 
 ## Cookies and local storage
 This site uses no tracking or advertising cookies. Your browser stores your language and light/dark theme choice, and the data you type into the interactive demo tools, only on your own device.
