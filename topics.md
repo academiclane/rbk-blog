@@ -28,3 +28,8 @@ Each line: topic | product key
 - Significance criteria for environmental aspects | iso
 - Preparing for an ISO 14001 surveillance audit | iso
 - Combining ESG, HSE and planning controls in one small-company toolkit | bundle
+
+## Added by the daily review
+- Why your Scope 3 data has gaps and how to fill them with estimates | ghg
+- ISO 45001 internal audit checklist for small contractors | iso
+- Free vs paid carbon calculators: what a small company really needs | ghg
