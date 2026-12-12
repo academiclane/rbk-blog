@@ -1,0 +1,107 @@
+[
+ {
+  "key": "ghg",
+  "slug": "ghg-inventory-calculator-excel",
+  "title": "GHG Inventory Calculator Excel Template (Scope 1, 2 & 3)",
+  "description": "Excel carbon footprint calculator for Scope 1, 2 and 3 emissions: emission factor library, activity data, automatic tCO2e totals and charts for SMEs.",
+  "keywords": [
+   "scope 1 2 3 calculator excel",
+   "carbon footprint template",
+   "ghg inventory excel",
+   "emission factors spreadsheet"
+  ],
+  "body_html": "<p>Measure your company&#x27;s carbon footprint in one Excel workbook, the way banks, customers and VSME/CSRD questionnaires expect.</p><p><strong>What you get</strong></p><ul><li>Emission factor library (Scope 1, 2, 3) with your sources recorded</li><li>Activity data sheet for up to 300 lines: pick a factor, enter the quantity, tCO2e calculates</li><li>Scope 2 reported both location-based and market-based</li><li>Guide sheet and example entries</li></ul><p>Built on the GHG Protocol Corporate Standard structure. Example factors are placeholders: replace them with current official factors for your country (e.g. DESNZ, ISPRA, EPA).</p><p>Format: .xlsx for Microsoft Excel. Instant download.</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "https://payhip.com/b/2vCKd",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/zayrgf"
+ },
+ {
+  "key": "vsme",
+  "slug": "vsme-sustainability-report-template-excel",
+  "title": "VSME Sustainability Report Template in Excel (EFRAG Basic & Comprehensive)",
+  "description": "Excel workbook to prepare an EFRAG VSME sustainability report: disclosure tracker for B1-B11 and C1-C9, metrics, evidence and owners.",
+  "keywords": [
+   "vsme template",
+   "vsme report excel",
+   "efrag vsme checklist",
+   "sme sustainability report template"
+  ],
+  "body_html": "<p>Prepare your SME sustainability report following the EFRAG VSME standard: Basic Module (B1–B11) and Comprehensive Module (C1–C9).</p><p><strong>What you get</strong></p><ul><li>Disclosure tracker with every disclosure, datapoint summaries, status, owner, evidence and notes</li><li>Metrics calculator: energy, renewable share, GHG intensity, water, waste diversion, land use, workforce, turnover rate, accident rate, gender pay gap, training hours, governance diversity</li><li>Dashboard with progress per module and 14 headline KPIs</li><li>Company profile sheet (B1 basis for preparation) and site list</li></ul><p>Ideal when a bank, insurer or large customer asks for your ESG data. Structure follows EFRAG VSME (Dec 2024); check which version your requester uses.</p><p>Format: .xlsx for Microsoft Excel. Instant download.</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "https://payhip.com/b/Sp3Fa",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/wdnyzj"
+ },
+ {
+  "key": "dcma",
+  "slug": "dcma-14-point-schedule-check-excel",
+  "title": "DCMA 14-Point Schedule Check in Excel for Primavera P6",
+  "description": "Run the DCMA 14-point assessment on a P6 or MS Project schedule export in Excel: logic, leads, lags, constraints, float, BEI and critical path checks.",
+  "keywords": [
+   "dcma 14 point check excel",
+   "schedule health check p6",
+   "dcma assessment template",
+   "primavera p6 schedule quality"
+  ],
+  "body_html": "<p>Test any Primavera P6 or MS Project schedule against the 14 DCMA checks in minutes.</p><p><strong>What you get</strong></p><ul><li>Paste activities (up to 1,000) and relationships (up to 3,000) from your export</li><li>Automatic checks: missing logic, leads, lags, FS relationships, hard constraints, high float, negative float, high duration, invalid dates, resources, missed tasks, critical path test, CPLI, BEI</li><li>Pass/fail scorecard with adjustable thresholds</li><li>Flag columns to filter the activities behind each failed check</li><li>Sample EPC schedule to show how it works</li></ul><p>For planners, PMCs, owners and contractors preparing baseline submissions or monthly updates.</p><p>Format: .xlsx for Microsoft Excel. Instant download.</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "https://payhip.com/b/B7fAa",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/yxtkgx"
+ },
+ {
+  "key": "hse",
+  "slug": "hse-incident-register-kpi-dashboard-excel",
+  "title": "HSE Incident Register & Safety KPI Dashboard (Excel)",
+  "description": "Excel incident and near-miss register with automatic LTIFR, TRIR and monthly safety KPIs, root causes and corrective action tracking.",
+  "keywords": [
+   "incident register template excel",
+   "hse kpi dashboard",
+   "ltifr trir calculator",
+   "near miss log template"
+  ],
+  "body_html": "<p>Log incidents, near misses and corrective actions and get your safety KPIs automatically.</p><p><strong>What you get</strong></p><ul><li>Incident log (500 lines) with recordable and LTI flags, root cause and corrective-action tracking</li><li>Monthly hours worked for employees and contractors</li><li>Dashboard: LTIFR, TRIR and severity rate per month and year to date, events by type and site, open and overdue actions, days since last LTI, chart</li><li>Choice of rate base (1,000,000 or 200,000 hours)</li></ul><p>Suits ISO 45001 systems, contractor reporting and monthly HSE reports.</p><p>Format: .xlsx for Microsoft Excel. Instant download.</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "https://payhip.com/b/S9IRP",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/vzfrsx"
+ },
+ {
+  "key": "iso",
+  "slug": "iso-14001-aspects-legal-register-excel",
+  "title": "ISO 14001 Aspects and Impacts Register & Legal Register (Excel)",
+  "description": "ISO 14001 environmental aspects and impacts register with significance scoring, plus a legal and compliance register, in one Excel workbook.",
+  "keywords": [
+   "iso 14001 aspects register template",
+   "environmental aspects and impacts excel",
+   "legal register template iso 14001",
+   "compliance obligations register"
+  ],
+  "body_html": "<p>The two core ISO 14001 registers in one workbook.</p><p><strong>What you get</strong></p><ul><li>Aspects and impacts register (300 lines) with severity × probability scoring, normal/abnormal/emergency conditions and life-cycle stage</li><li>Significance rule using score threshold, legal requirements and stakeholder concerns (adjustable)</li><li>Legal and other requirements register with compliance status, evaluation dates and overdue flags</li><li>Dashboard for management review and audits</li></ul><p>Format: .xlsx for Microsoft Excel. Instant download.</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "https://payhip.com/b/TYISD",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/vyhup"
+ },
+ {
+  "key": "bundle",
+  "slug": "esg-hse-planning-excel-toolkit",
+  "title": "ESG, HSE & Project Planning Excel Toolkit (5 Templates)",
+  "description": "All five templates in one download: GHG calculator, VSME report workbook, DCMA schedule check, HSE incident register and ISO 14001 registers.",
+  "keywords": [
+   "esg excel templates",
+   "hse templates bundle",
+   "compliance toolkit excel",
+   "project controls templates"
+  ],
+  "body_html": "<p>GHG Inventory Calculator, VSME Report Workbook, DCMA Schedule Health Check, HSE Incident Register and ISO 14001 Aspects &amp; Legal Register in one download (.zip of 5 .xlsx files).</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "https://payhip.com/b/xLKG4",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/lvlcrf"
+ },
+ {
+  "key": "sbcc",
+  "slug": "small-business-dashboard-excel",
+  "title": "Small Business Dashboard in Excel: Finance, Cash Flow & KPIs",
+  "description": "Excel command center for small businesses: sales, expenses, cash-flow forecast, budget vs actual, inventory alerts and KPI dashboard.",
+  "keywords": [
+   "small business dashboard excel",
+   "cash flow template excel",
+   "budget vs actual template",
+   "kpi dashboard small business"
+  ],
+  "body_html": "<p>A ready-to-use Excel workbook for tracking a small business's finances and performance in one place.</p><p><strong>What it contains</strong></p><ul><li>13 worksheets: Settings, Dashboard, Sales, Expenses, Customers, Inventory, Budget vs Actual, Cash Flow, Tax Reserve, Pricing, KPI Targets and Lists</li><li>Tracking: revenue, expenses, net profit and margin, orders and average order value, outstanding invoices, monthly trends, sales by channel, customer lifetime value, and inventory with reorder alerts</li><li>Planning: monthly budget vs actual, a 12-month cash-flow forecast against actual cash, tax-reserve planning, pricing and break-even suggestions, KPI targets vs actual</li><li>Colour-coded inputs, a fully populated demo workbook and an 11-page Quick Start Guide</li><li>Room for 500 sales rows, 500 expense rows, 200 customers, 200 inventory items and 30 pricing scenarios</li></ul><p><strong>Who it is for:</strong> freelancers, service businesses, online sellers, agencies and side businesses that have outgrown basic income and expense tracking.</p><p><em>Microsoft Excel (.xlsx). A management and planning tool, not accounting, tax or legal advice.</em></p>",
+  "payhip": "",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/small-business-command-center"
+ }
+]
