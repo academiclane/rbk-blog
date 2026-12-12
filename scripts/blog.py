@@ -244,7 +244,7 @@ def build_templates(posts, year):
     open(os.path.join(TPL, "index.html"), "w", encoding="utf-8").write(idx)
 
 
-BOARDS = {"carbon-esg": ["ghg", "vsme"], "hse-iso": ["hse", "iso"], "planning-business": ["dcma", "bundle", "sbcc"]}
+BOARDS = {"carbon-esg": ["ghg", "vsme"], "hse-iso": ["hse", "iso"], "planning": ["dcma", "bundle"], "business": ["sbcc"]}
 
 
 def build_pin_feeds():
