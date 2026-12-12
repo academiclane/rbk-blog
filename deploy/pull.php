@@ -1,7 +1,7 @@
 <?php
 /*
  * Pulls the built blog from the public GitHub repo academiclane/rbk-blog
- * and installs it into /www/blog (plus /www/privacy.html and, when the repo has home/index.html,
+ * and installs it into /www/blog and /www/templates (plus privacy.html, sitemap.xml, robots.txt and, when the repo has home/index.html,
  * the homepage /www/index.html).
  * Called over HTTPS by the GitHub workflow after each build (register.it Micro has no cron).
  * Upload to /www/_deploy/pull.php. Nothing secret: it only installs public files from that repo,
@@ -44,8 +44,8 @@ for ($i = 0; $i < $zip->numFiles; $i++) {
     $name = $zip->getNameIndex($i);
     if (strpos($name, $prefix) !== 0 || substr($name, -1) === '/') { continue; }
     $rel = substr($name, strlen($prefix));
-    if (strpos($rel, '..') !== false || !preg_match('#^(blog/[A-Za-z0-9._/-]+|privacy\.html)$#', $rel)) { continue; }
-    if (!preg_match('#\.(html|xml|jpg|jpeg|png|webp|css)$#i', $rel)) { continue; }
+    if (strpos($rel, '..') !== false || !preg_match('#^(blog/[A-Za-z0-9._/-]+|templates/[A-Za-z0-9._/-]+|privacy\.html|sitemap\.xml|robots\.txt)$#', $rel)) { continue; }
+    if (!preg_match('#\.(html|xml|jpg|jpeg|png|webp|css|txt)$#i', $rel)) { continue; }
     $dest = $tmp . '/' . $rel;
     @mkdir(dirname($dest), 0755, true);
     file_put_contents($dest, $zip->getFromIndex($i));
@@ -66,6 +66,14 @@ rrm($old);
 if (is_dir($www . '/blog')) { rename($www . '/blog', $old); }
 if (!rename($tmp . '/blog', $www . '/blog')) { if (is_dir($old)) rename($old, $www . '/blog'); say('swap failed'); exit(1); }
 if (file_exists($tmp . '/privacy.html')) { copy($tmp . '/privacy.html', $www . '/privacy.html'); }
+foreach (['sitemap.xml', 'robots.txt'] as $rf) { if (file_exists("$tmp/$rf")) { copy("$tmp/$rf", "$www/$rf"); } }
+if (is_dir($tmp . '/templates')) {
+    $told = $www . '/templates_old';
+    rrm($told);
+    if (is_dir($www . '/templates')) { rename($www . '/templates', $told); }
+    if (!rename($tmp . '/templates', $www . '/templates')) { if (is_dir($told)) rename($told, $www . '/templates'); say('templates swap failed'); }
+    rrm($told);
+}
 // Homepage: only a complete page is accepted; the previous one is kept as index.prev.html
 if ($home !== false && strlen($home) > 50000 && stripos($home, '</html>') !== false && strpos($home, 'Rasool Bux Khoso') !== false) {
     $cur = @file_get_contents($www . '/index.html');
