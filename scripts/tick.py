@@ -54,3 +54,6 @@ if H in (7, 11, 16):
     start(PUBLIC, "linkedin.yml", pub, ["force=false"], window=120)     # 3 slots, plan picks 1-2
 if DOW <= 5 and H == 13:
     start(PRIVATE, "outreach.yml", priv, window=90)                    # weekdays 14:xx Rome
+if H == 19:
+    start(PUBLIC, "content-review.yml", pub, window=90)                # 20:xx Rome, daily
+    start(PRIVATE, "ceo.yml", priv, window=90)                         # 20:xx Rome, daily

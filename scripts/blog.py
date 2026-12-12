@@ -56,7 +56,7 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <nav><a href="/blog/">Insights</a><a href="https://payhip.com/RBKToolkits">Shop</a><a href="/#contact">Contact</a></nav></div></header><main>"""
 
 FOOT = """</main><footer><div class="in"><span>© {year} Rasool Bux Khoso · ESG, QHSE &amp; planning consultant</span>
-<span><a href="/">Home</a> · <a href="/blog/">Insights</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@rasoolbuxkhoso.com">info@rasoolbuxkhoso.com</a></span></div></footer></body></html>"""
+<span><a href="/">Home</a> · <a href="/blog/">Insights</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@rasoolbuxkhoso.com">info@rasoolbuxkhoso.com</a></span></div></footer><script>(function(){{try{{var q=new URLSearchParams(location.search),H='/_hooks/t.php?e=hit',s=encodeURIComponent(q.get('utm_source')||''),r=encodeURIComponent(document.referrer);new Image().src=H+'&p='+encodeURIComponent(location.pathname)+'&s='+s+'&r='+r;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var u;try{{u=new URL(a.href)}}catch(x){{return}}if(u.host!==location.host&&/payhip|gumroad|linkedin|pinterest|calendly/.test(u.host)){{var b=H+'&p='+encodeURIComponent('/out/'+u.host+u.pathname)+'&s='+s+'&r='+r;if(navigator.sendBeacon){{navigator.sendBeacon(b)}}else{{new Image().src=b}}}}else if(a.protocol==='mailto:'){{navigator.sendBeacon&&navigator.sendBeacon(H+'&p=/out/mailto&s='+s+'&r='+r)}}}},true)}}catch(e){{}}}})();</script></body></html>"""
 
 
 def md(text):

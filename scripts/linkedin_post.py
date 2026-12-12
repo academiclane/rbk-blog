@@ -122,7 +122,7 @@ end with 3 relevant hashtags on the last line. Do not start with 'I'm excited'. 
     if article:
         return claude(f"""You write LinkedIn posts for this professional:\n{about}\n
 Write a post that shares one practical insight from this article and invites people to read it.
-Put this link on its own line near the end: {BASE}/blog/{article['slug']}/
+Put this link on its own line near the end: {BASE}/blog/{article['slug']}/?utm_source=linkedin
 Article title: {article['title']}\nArticle summary: {article['description']}\nArticle text:\n{article['body']}\n
 Recent posts (do not repeat their hooks or angles):\n{recent_txt}\n{rules}""")
     topics = open(os.path.join(ROOT, "topics.md"), encoding="utf-8").read()
