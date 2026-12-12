@@ -24,13 +24,15 @@ def posts():
     for f in sorted(glob.glob(os.path.join(ROOT, "content", "posts", "*.md"))):
         head = open(f, encoding="utf-8").read().split("---")[1]
         g = lambda k: (re.search(rf"^{k}:\s*(.+)$", head, re.M) or [None, ""])[1].strip()
-        out.append({"slug": g("slug"), "title": g("title"), "date": g("date"), "product": g("product_name")})
+        out.append({"slug": g("slug"), "title": g("title"), "date": g("date"), "product": g("product_name"),
+                    "description": g("description"), "file": f})
     return out
 
 
 def main():
     notes = []
     per_page, per_source, clicks = collections.Counter(), collections.Counter(), collections.Counter()
+    search_page = collections.Counter()
     try:
         for r in csv.DictReader(get(HITS).splitlines(), delimiter="\t"):
             n = int(r["views"])
@@ -39,6 +41,8 @@ def main():
             else:
                 per_page[r["path"]] += n
                 per_source[r["source"]] += n
+                if r["source"] == "search":
+                    search_page[r["path"]] += n
     except Exception as e:
         notes.append(f"visit statistics unavailable: {e}")
     try:
@@ -48,7 +52,10 @@ def main():
         log = []
     ps = posts()
     data = {
-        "articles": [{**p, "views_30d": per_page.get(f"/blog/{p['slug']}/", 0)} for p in ps[-30:]],
+        "articles": [{**p, "views_30d": per_page.get(f"/blog/{p['slug']}/", 0),
+                      "search_visits_30d": search_page.get(f"/blog/{p['slug']}/", 0),
+                      "age_days": (TODAY - dt.date.fromisoformat(p["date"])).days if p["date"] else None} for p in ps[-40:]],
+        "template_pages_30d": {k: v for k, v in per_page.items() if k.startswith("/templates/")},
         "views_by_source_30d": dict(per_source), "homepage_views_30d": per_page.get("/", 0),
         "outbound_clicks_30d": dict(clicks.most_common(15)),
         "linkedin_posts_recent": [{"date": p.get("date"), "kind": p.get("kind"), "slug": p.get("slug"),
@@ -58,10 +65,13 @@ def main():
     cur = open(os.path.join(ROOT, "strategy_public.md"), encoding="utf-8").read() if os.path.exists(os.path.join(ROOT, "strategy_public.md")) else ""
     topics = open(os.path.join(ROOT, "topics.md"), encoding="utf-8").read()
 
-    prompt = f"""You steer the content of a one-person ESG / carbon / HSE / Primavera P6 consultancy (rasoolbuxkhoso.com).
+    prompt = f"""You are the SEO and content lead of a one-person ESG / carbon / HSE / Primavera P6 consultancy (rasoolbuxkhoso.com).
 A daily blog article is written automatically and pinned to Pinterest; 1-2 LinkedIn posts go out daily. Goal: consulting
 enquiries and Excel template sales. The business compounds: each day, learn from the evidence and adjust a little.
 If the data is thin (new site), say what you will test and keep changes small. Today: {TODAY}.
+Goal: page-one Google rankings for long-tail searches of this niche (ESG/VSME/CSRD for SMEs, Scope 1-3, ISO 14001/45001,
+HSE KPIs, Primavera P6/DCMA). Use web search to see what currently ranks and which questions people ask, and pick
+topics where a small expert site can win (specific, practical, under-served).
 
 EVIDENCE (last 30 days):
 {json.dumps(data, ensure_ascii=False, indent=1)[:9000]}
@@ -77,10 +87,14 @@ Return ONLY a JSON object:
   second line "Updated: {TODAY}". It is published in a PUBLIC repository: write guidance only (themes to double down on,
   formats, hooks, calls to action, which product to point to, what to test next). NO numbers of any kind, no sales, no visitor
   counts, no names of people or companies, no prices.
+"refresh": [] or ONE object {{"slug": "...", "title": "...", "description": "..."}} for an article at least 10 days old that gets
+  no search visits: a better title (max 60 chars) and meta description (max 155 chars) matching what people search, based on a
+  quick web search of the topic (what ranks, People also ask). Keep the topic; never invent facts.
 "new_topics": up to 3 new topic lines in the exact pool format "Topic title | productkey" (productkey one of ghg, vsme, dcma,
   hse, iso, bundle), chosen because the evidence suggests they will perform; [] if none.
 """
-    r = subprocess.run(["claude", "-p", prompt, "--output-format", "text"], capture_output=True, text=True, timeout=600)
+    r = subprocess.run(["claude", "-p", prompt, "--output-format", "text", "--allowedTools", "WebSearch,WebFetch"],
+                       capture_output=True, text=True, timeout=1200)
     if r.returncode != 0:
         sys.exit("claude failed: " + r.stderr[-1500:])
     m = re.search(r"\{.*\}", r.stdout, re.S)
@@ -94,6 +108,17 @@ Return ONLY a JSON object:
                       if not re.search(r"\d+\s*(views?|visits?|clicks?|sales?|%|visitors?|impressions?)|[€$£]\s?\d", l, re.I))
     open(os.path.join(ROOT, "strategy_public.md"), "w", encoding="utf-8").write(strat + "\n")
 
+    for rf in (res.get("refresh") or [])[:1]:
+        p = next((p for p in ps if p["slug"] == rf.get("slug")), None)
+        nt, nd = str(rf.get("title", "")).strip()[:70], str(rf.get("description", "")).strip()[:160]
+        if p and nt and nd and not re.search(r"[€$£]\s?\d", nt + nd):
+            raw = open(p["file"], encoding="utf-8").read()
+            head, body = raw.split("---", 2)[1], raw.split("---", 2)[2]
+            head = re.sub(r"^title:.*$", "title: " + nt.replace("\n", " "), head, flags=re.M)
+            head = re.sub(r"^description:.*$", "description: " + nd.replace("\n", " "), head, flags=re.M)
+            head = re.sub(r"^updated:.*\n?", "", head, flags=re.M).rstrip("\n") + f"\nupdated: {TODAY}\n"
+            open(p["file"], "w", encoding="utf-8").write("---" + head + "---" + body)
+            print("refreshed", p["slug"], "->", nt)
     added = []
     for t in res.get("new_topics") or []:
         t = str(t).strip().lstrip("- ").strip()

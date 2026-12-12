@@ -54,15 +54,25 @@ Topic pool (topic | product key):
 Titles already published (do NOT repeat or closely duplicate):
 {json.dumps(existing_titles(), ensure_ascii=False)}
 
+Published slugs (for internal links): {json.dumps(sorted(f[11:-3] for f in os.listdir(POSTS) if f.endswith(".md")))}
+
 Write ONE new practical article (650-900 words, English, plain and concrete, for small and mid-size companies and project teams).
 Pick an unused topic from the pool, or a close new variation fitting one of the product keys.
 Rules: factual and careful; no invented statistics, quotes, client stories or legal claims; name real standards correctly;
 use '## ' headings, short paragraphs, '- ' lists and **bold** sparingly; no H1; end with a short paragraph on how the matching template helps (no price).
+SEO (the site must rank on Google, so write for search intent, not for search engines):
+- Choose ONE main long-tail keyword people actually search (check it with a quick web search: look at what ranks and
+  what "People also ask"), put it naturally in the title (max 60 chars), the slug, the first 100 words and one heading.
+- Answer the searcher's question in the first paragraph, then go deeper than the pages that currently rank: a worked
+  example, a checklist, the common mistakes.
+- Add a '## Frequently asked questions' section with 3 short Q&As taken from real searcher questions.
+- Link to 1-2 earlier articles where relevant using markdown links to /blog/<slug>/ (slugs: see the published list),
+  and once to the matching template page /templates/ (no price).
 
 Return ONLY a JSON object, no code fence:
 {{"title": "...", "slug": "lowercase-words-with-hyphens", "description": "one sentence, max 160 chars", "product": "<product key>", "body": "markdown body"}}"""
     prompt += strategy_note()
-    res = subprocess.run(["claude", "-p", prompt, "--output-format", "text"], capture_output=True, text=True, timeout=900)
+    res = subprocess.run(["claude", "-p", prompt, "--output-format", "text", "--allowedTools", "WebSearch,WebFetch"], capture_output=True, text=True, timeout=1200)
     if res.returncode != 0:
         sys.exit("claude failed: " + res.stderr[-2000:])
     txt = res.stdout.strip()

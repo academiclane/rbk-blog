@@ -15,7 +15,7 @@ Markdown-ish body: paragraphs, ## headings, - lists, **bold**, [links](url).
 
   python scripts/blog.py  ->  writes site/blog/** and site/privacy.html
 """
-import datetime as dt, email.utils, html, os, re, shutil
+import datetime as dt, email.utils, html, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(ROOT, "content", "posts")
@@ -46,17 +46,31 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}footer
 
 HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{url}">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{img}"><meta property="og:type" content="{ogtype}">
 <meta name="p:domain_verify" content="c19b42d1d86015ef30486e3b90425a99"/>
 <link rel="alternate" type="application/rss+xml" title="RBK Insights" href="{base}/blog/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>{css}</style></head><body>
+<style>{css}</style>{extra}</head><body>
 <header><div class="in"><a class="brand" href="/"><span class="logo">R</span>RASOOL BUX KHOSO</a>
-<nav><a href="/blog/">Insights</a><a href="https://payhip.com/RBKToolkits">Shop</a><a href="/#contact">Contact</a></nav></div></header><main>"""
+<nav><a href="/blog/">Insights</a><a href="/templates/">Templates</a><a href="/#contact">Contact</a></nav></div></header><main>"""
 
 FOOT = """</main><footer><div class="in"><span>© {year} Rasool Bux Khoso · ESG, QHSE &amp; planning consultant</span>
-<span><a href="/">Home</a> · <a href="/blog/">Insights</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@rasoolbuxkhoso.com">info@rasoolbuxkhoso.com</a></span></div></footer><script>(function(){{try{{var q=new URLSearchParams(location.search),H='/_hooks/t.php?e=hit',s=encodeURIComponent(q.get('utm_source')||''),r=encodeURIComponent(document.referrer);new Image().src=H+'&p='+encodeURIComponent(location.pathname)+'&s='+s+'&r='+r;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var u;try{{u=new URL(a.href)}}catch(x){{return}}if(u.host!==location.host&&/payhip|gumroad|linkedin|pinterest|calendly/.test(u.host)){{var b=H+'&p='+encodeURIComponent('/out/'+u.host+u.pathname)+'&s='+s+'&r='+r;if(navigator.sendBeacon){{navigator.sendBeacon(b)}}else{{new Image().src=b}}}}else if(a.protocol==='mailto:'){{navigator.sendBeacon&&navigator.sendBeacon(H+'&p=/out/mailto&s='+s+'&r='+r)}}}},true)}}catch(e){{}}}})();</script></body></html>"""
+<span><a href="/">Home</a> · <a href="/blog/">Insights</a> · <a href="/templates/">Templates</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@rasoolbuxkhoso.com">info@rasoolbuxkhoso.com</a></span></div></footer><script>(function(){{try{{var q=new URLSearchParams(location.search),H='/_hooks/t.php?e=hit',s=encodeURIComponent(q.get('utm_source')||''),r=encodeURIComponent(document.referrer);var c=(q.get('utm_content')||'').replace(/[^A-Za-z0-9_-]/g,'');new Image().src=H+'&p='+encodeURIComponent(location.pathname+(c?'v/'+c:''))+'&s='+s+'&r='+r;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var u;try{{u=new URL(a.href)}}catch(x){{return}}if(u.host!==location.host&&/payhip|gumroad|linkedin|pinterest|calendly/.test(u.host)){{var b=H+'&p='+encodeURIComponent('/out/'+u.host+u.pathname)+'&s='+s+'&r='+r;if(navigator.sendBeacon){{navigator.sendBeacon(b)}}else{{new Image().src=b}}}}else if(a.protocol==='mailto:'){{navigator.sendBeacon&&navigator.sendBeacon(H+'&p=/out/mailto&s='+s+'&r='+r)}}}},true)}}catch(e){{}}}})();</script></body></html>"""
+
+
+def head(extra="", **kw):
+    return HEAD.format(extra=extra, **kw)
+
+
+def ld(obj):
+    return '<script type="application/ld+json">' + json.dumps(obj, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
+PERSON = {"@type": "Person", "name": "Rasool Bux Khoso", "url": "https://rasoolbuxkhoso.com/",
+          "jobTitle": "ESG, QHSE and project planning consultant",
+          "sameAs": ["https://www.linkedin.com/in/rasool-bux-khoso-577a67455/"]}
 
 
 def md(text):
@@ -105,23 +119,41 @@ def build():
         url = f"{BASE}/blog/{p['slug']}/"
         img = f"{BASE}/blog/img/{p['image']}"
         cta = ""
-        if p.get("product"):
+        prod = PROD_BY_URL.get((p.get("product") or "").strip())
+        if prod:
+            cta = (f'<div class="cta"><strong>Want the ready-made tool?</strong> The {html.escape(p.get("product_name", "template"))} '
+                   f'does this for you in Excel, with a guide sheet and example entries.<br>'
+                   f'<a class="btn" href="/templates/{prod["slug"]}/">See the {html.escape(p.get("product_name", "template"))}</a>'
+                   f'<a class="btn b2" href="/#contact">Need it done for you? Free 20-min call</a></div>')
+        elif p.get("product"):
             cta = (f'<div class="cta"><strong>Want the ready-made tool?</strong> The {html.escape(p.get("product_name", "template"))} '
                    f'does this for you in Excel, with a guide sheet and example entries.<br>'
                    f'<a class="btn" href="{p["product"]}">Get the {html.escape(p.get("product_name", "template"))}</a>'
                    f'<a class="btn b2" href="/#contact">Need it done for you? Free 20-min call</a></div>')
-        page = (HEAD.format(title=html.escape(p["title"]), desc=html.escape(p["description"]), url=url, img=img, ogtype="article", base=BASE, css=CSS)
+        related = [q for q in posts if q is not p and q.get("product") == p.get("product")][:3] or [q for q in posts if q is not p][:3]
+        rel = ""
+        if related:
+            rel = '<h2>Related guides</h2><ul>' + "".join(f'<li><a href="/blog/{q["slug"]}/">{html.escape(q["title"])}</a></li>' for q in related) + "</ul>"
+        schema = ld({"@context": "https://schema.org", "@graph": [
+            {"@type": "BlogPosting", "headline": p["title"][:110], "description": p["description"], "image": img, "url": url,
+             "datePublished": p["dt"].strftime("%Y-%m-%d"), "dateModified": (p.get("updated") or p["dt"].strftime("%Y-%m-%d")).strip(),
+             "author": PERSON, "publisher": PERSON, "mainEntityOfPage": url, "inLanguage": "en"},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Insights", "item": BASE + "/blog/"},
+                {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]}]})
+        page = (head(extra=schema, title=html.escape(p["title"]), desc=html.escape(p["description"]), url=url, img=img, ogtype="article", base=BASE, css=CSS)
                 + f'<article><div class="hero"><div><p class="meta">{p["dt"].strftime("%d %B %Y")} · Rasool Bux Khoso</p>'
                 f'<h1>{html.escape(p["title"])}</h1><p class="meta">{html.escape(p["description"])}</p></div>'
                 f'<img src="/blog/img/{p["image"]}" alt="{html.escape(p["title"])}"></div>'
-                f'{md(p["body"])}{cta}</article>' + FOOT.format(year=year))
+                f'{md(p["body"])}{cta}{rel}</article>' + FOOT.format(year=year))
         os.makedirs(os.path.join(OUT, p["slug"]), exist_ok=True)
         open(os.path.join(OUT, p["slug"], "index.html"), "w", encoding="utf-8").write(page)
     cards = "".join(
         f'<a class="card" href="/blog/{p["slug"]}/"><img src="/blog/img/{p["image"]}" alt=""><div>'
         f'<p class="meta">{p["dt"].strftime("%d %b %Y")}</p><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["description"])}</p></div></a>'
         for p in posts)
-    idx = (HEAD.format(title="Insights — ESG, carbon, HSE and planning | Rasool Bux Khoso",
+    idx = (head(title="Insights — ESG, carbon, HSE and planning | Rasool Bux Khoso",
                        desc="Practical guides on ESG reporting, carbon footprints, HSE, ISO 14001 and project planning, with free tips and ready-made Excel templates.",
                        url=f"{BASE}/blog/", img=f"{BASE}/blog/img/{posts[0]['image']}" if posts else "", ogtype="website", base=BASE, css=CSS)
            + '<h1>Insights</h1><p class="meta">Practical guides on ESG reporting, carbon, HSE, ISO 14001 and project planning.</p>'
@@ -143,11 +175,120 @@ def build():
     open(os.path.join(OUT, "feed.xml"), "w", encoding="utf-8").write(feed)
     pv = os.path.join(ROOT, "content", "privacy.md")
     if os.path.exists(pv):
-        page = (HEAD.format(title="Privacy policy | Rasool Bux Khoso", desc="How rasoolbuxkhoso.com handles personal data.",
+        page = (head(title="Privacy policy | Rasool Bux Khoso", desc="How rasoolbuxkhoso.com handles personal data.",
                             url=BASE + "/privacy.html", img="", ogtype="website", base=BASE, css=CSS)
                 + "<h1>Privacy policy</h1>" + md(open(pv, encoding="utf-8").read()) + FOOT.format(year=year))
         open(os.path.join(ROOT, "site", "privacy.html"), "w", encoding="utf-8").write(page)
+    build_templates(posts, year)
+    build_pin_feeds()
+    build_sitemap(posts)
     print(f"built {len(posts)} posts -> {OUT}")
+
+
+PROD_FILE = os.path.join(ROOT, "content", "products.json")
+PRODUCTS = json.load(open(PROD_FILE, encoding="utf-8")) if os.path.exists(PROD_FILE) else []
+PROD_BY_URL = {p["payhip"]: p for p in PRODUCTS if p.get("payhip")}
+TPL = os.path.join(ROOT, "site", "templates")
+FAQ = [
+    ("What do I receive?", "An Excel workbook (.xlsx) delivered as an instant download, with a guide sheet and example entries."),
+    ("Does it work in Google Sheets?", "It is built and tested for Microsoft Excel. Most sheets open in Google Sheets, but some formatting, validation or charts may not carry over."),
+    ("Can you set it up or do the work for us?", "Yes. Book a free 20-minute call and you get a fixed written quote within one working day."),
+]
+
+
+def build_templates(posts, year):
+    if os.path.exists(TPL):
+        shutil.rmtree(TPL)
+    os.makedirs(TPL)
+    covers = os.path.join(ROOT, "content", "covers")
+    for p in PRODUCTS:
+        url = f"{BASE}/templates/{p['slug']}/"
+        img = f"{BASE}/templates/img/{p['key']}.jpg" if os.path.exists(os.path.join(covers, p["key"] + ".jpg")) else ""
+        guides = [q for q in posts if PROD_BY_URL.get((q.get("product") or "").strip(), {}).get("key") == p["key"]][:6]
+        gl = ("<h2>Free guides on this topic</h2><ul>" + "".join(f'<li><a href="/blog/{q["slug"]}/">{html.escape(q["title"])}</a></li>' for q in guides) + "</ul>") if guides else ""
+        btns = "".join(f'<a class="btn{c}" href="{u}">{lab}</a>' for u, lab, c in
+                       ((p.get("payhip"), "Get it on Payhip", ""), (p.get("gumroad"), "Get it on Gumroad", " b2")) if u)
+        faq = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in FAQ)
+        others = "".join(f'<li><a href="/templates/{o["slug"]}/">{html.escape(o["title"])}</a></li>' for o in PRODUCTS if o is not p)
+        schema = ld({"@context": "https://schema.org", "@graph": [
+            {"@type": "WebPage", "name": p["title"], "description": p["description"], "url": url, "author": PERSON,
+             "primaryImageOfPage": img or None, "inLanguage": "en"},
+            {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Templates", "item": BASE + "/templates/"},
+                {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]}]})
+        page = (head(extra=schema, title=html.escape(p["title"]) + " | RBK Toolkits", desc=html.escape(p["description"]), url=url, img=img,
+                     ogtype="product", base=BASE, css=CSS)
+                + f'<article><p class="meta"><a href="/templates/">Templates</a> · Excel</p><h1>{html.escape(p["title"])}</h1>'
+                + f'<p class="meta">{html.escape(p["description"])}</p>'
+                + (f'<img src="/templates/img/{p["key"]}.jpg" alt="{html.escape(p["title"])}" style="width:100%;border-radius:14px;margin:12px 0">' if img else "")
+                + f'<div class="cta">{btns}<a class="btn b2" href="/#contact">Need it customised? Free 20-min call</a></div>'
+                + p["body_html"] + gl + "<h2>Questions</h2>" + faq + "<h2>Other templates</h2><ul>" + others + "</ul></article>"
+                + FOOT.format(year=year))
+        os.makedirs(os.path.join(TPL, p["slug"]), exist_ok=True)
+        open(os.path.join(TPL, p["slug"], "index.html"), "w", encoding="utf-8").write(page)
+    if os.path.isdir(covers):
+        os.makedirs(os.path.join(TPL, "img"), exist_ok=True)
+        for f in os.listdir(covers):
+            shutil.copy(os.path.join(covers, f), os.path.join(TPL, "img", f))
+    cards = "".join(f'<a class="card" href="/templates/{p["slug"]}/">'
+                    + (f'<img src="/templates/img/{p["key"]}_sq.jpg" alt="">' if os.path.exists(os.path.join(covers, p["key"] + "_sq.jpg")) else "<span></span>")
+                    + f'<div><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["description"])}</p></div></a>' for p in PRODUCTS)
+    idx = (head(title="Excel templates for ESG, carbon, HSE, ISO 14001 and project controls | RBK Toolkits",
+                desc="Ready-to-use Excel templates: GHG Scope 1-3 calculator, VSME report workbook, DCMA 14-point schedule check, HSE incident register, ISO 14001 registers.",
+                url=f"{BASE}/templates/", img="", ogtype="website", base=BASE, css=CSS)
+           + "<h1>Excel templates</h1><p class=\"meta\">Built by a practising ESG, HSE and project-controls consultant. Instant download.</p>"
+           + f'<div class="list">{cards}</div>' + FOOT.format(year=year))
+    open(os.path.join(TPL, "index.html"), "w", encoding="utf-8").write(idx)
+
+
+BOARDS = {"carbon-esg": ["ghg", "vsme"], "hse-iso": ["hse", "iso"], "planning-business": ["dcma", "bundle", "sbcc"]}
+
+
+def build_pin_feeds():
+    log_f = os.path.join(ROOT, "content", "pins", "log.json")
+    if not os.path.exists(log_f):
+        return
+    log = json.load(open(log_f, encoding="utf-8"))
+    src = os.path.join(ROOT, "content", "pins", "img")
+    dst = os.path.join(OUT, "pins", "img")
+    os.makedirs(dst, exist_ok=True)
+    for f in os.listdir(src) if os.path.isdir(src) else []:
+        shutil.copy(os.path.join(src, f), os.path.join(dst, f))
+    slug = {p["key"]: p["slug"] for p in PRODUCTS}
+    for board, keys in BOARDS.items():
+        items = []
+        for l in [l for l in log if l["key"] in keys and l.get("image")][-60:]:
+            link = f"{BASE}/templates/{slug[l['key']]}/?utm_source=pinterest&utm_medium=pin&utm_content={l['id']}"
+            img = f"{BASE}/blog/pins/img/{l['image']}"
+            when = dt.datetime.strptime(l["date"], "%Y-%m-%d").replace(hour=7, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=int(l["id"][-2:]) * 37)
+            desc = html.escape(f'<img src="{img}" alt="{html.escape(l.get("alt") or l["title"])}"/><p>{html.escape(l.get("description") or l["title"])}</p>')
+            items.append(f"<item><title>{html.escape(l['title'])}</title><link>{html.escape(link)}</link>"
+                         f"<guid isPermaLink=\"false\">rbk-pin-{l['id']}</guid>"
+                         f"<pubDate>{email.utils.format_datetime(when)}</pubDate><description>{desc}</description>"
+                         f"<media:content url=\"{img}\" medium=\"image\" type=\"image/jpeg\"/>"
+                         f"<enclosure url=\"{img}\" type=\"image/jpeg\" length=\"0\"/></item>")
+        feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+                f'<title>RBK Toolkits pins: {board}</title><link>{BASE}/templates/</link><description>Excel templates by Rasool Bux Khoso</description>'
+                f'<language>en</language><atom:link href="{BASE}/blog/pins/{board}.xml" rel="self" type="application/rss+xml"/>'
+                + "".join(reversed(items)) + "</channel></rss>")
+        open(os.path.join(OUT, "pins", f"{board}.xml"), "w", encoding="utf-8").write(feed)
+
+
+def build_sitemap(posts):
+    urls = [(BASE + "/", None, "1.0"), (BASE + "/blog/", posts[0]["dt"].strftime("%Y-%m-%d") if posts else None, "0.8"),
+            (BASE + "/templates/", None, "0.9")]
+    urls += [(f"{BASE}/templates/{p['slug']}/", None, "0.9") for p in PRODUCTS]
+    urls += [(f"{BASE}/blog/{p['slug']}/", (p.get("updated") or p["dt"].strftime("%Y-%m-%d")).strip(), "0.7") for p in posts]
+    urls += [(BASE + "/privacy.html", None, "0.2")]
+    today = dt.date.today().isoformat()
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+           + "".join(f"<url><loc>{u}</loc><lastmod>{m or today}</lastmod><priority>{pr}</priority></url>" for u, m, pr in urls)
+           + "</urlset>")
+    open(os.path.join(ROOT, "site", "sitemap.xml"), "w", encoding="utf-8").write(xml)
+    open(os.path.join(ROOT, "site", "robots.txt"), "w", encoding="utf-8").write(
+        "User-agent: *\nDisallow: /_deploy/\nDisallow: /_hooks/\nAllow: /\n\nSitemap: " + BASE + "/sitemap.xml\n")
 
 
 if __name__ == "__main__":

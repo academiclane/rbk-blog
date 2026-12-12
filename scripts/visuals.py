@@ -26,8 +26,10 @@ THEMES = {
                    name="HSE Incident Register", sub="Incident log with KPI dashboard", chips=["LTIFR / TRIR", "Root causes", "Monthly KPIs"]),
     "iso":    dict(bg=("#04231a", "#1b5e3b"), glow="#9be15d", acc="#a7e163", acc2="#f4d35e", tag="ISO 14001",
                    name="ISO 14001 Aspects & Legal Register", sub="Significance scoring and compliance tracking", chips=["Aspects", "Legal register", "Audit ready"]),
+    "sbcc":   dict(bg=("#062126", "#0f5560"), glow="#2ec4b6", acc="#2ec4b6", acc2="#ffbf69", tag="SMALL BUSINESS",
+                   name="Small Business Command Center", sub="Finance, cash flow and KPIs in Excel", chips=["Cash flow", "Budget vs actual", "KPI dashboard"]),
     "bundle": dict(bg=("#0d1020", "#2e2a7a"), glow="#ff5a1f", acc="#ff5a1f", acc2="#fbbf24", tag="COMPLETE TOOLKIT",
-                   name="Compliance & Planning Toolkit", sub="All 5 Excel templates in one bundle", chips=["5 templates", "ESG + HSE + P6", "Save 36%"]),
+                   name="Compliance & Planning Toolkit", sub="All 5 Excel templates in one bundle", chips=["5 templates", "ESG + HSE + P6", "One download"]),
 }
 
 
@@ -295,7 +297,28 @@ def ill_bundle(d, b, th, img=None):
         d.text((tx + tw / 2, ty1 - 28 * S), lab, font=font("Bold", 15), fill="white", anchor="mm")
 
 
-ILL = dict(ghg=ill_ghg, vsme=ill_vsme, dcma=ill_dcma, hse=ill_hse, iso=ill_iso, bundle=ill_bundle)
+def ill_sbcc(d, b, th):
+    x0, y0, x1, y1 = b
+    _header(d, x0, y0, x1, "Business dashboard  ·  monthly", th)
+    tiles = [("Revenue", "+12%"), ("Net margin", "18%"), ("Cash runway", "7 mo")]
+    tw = (x1 - x0 - 2 * 26 * S - 2 * 14 * S) / 3
+    ty = y0 + 84 * S
+    for i, (lab, val) in enumerate(tiles):
+        tx = x0 + 26 * S + i * (tw + 14 * S)
+        d.rounded_rectangle([tx, ty, tx + tw, ty + 86 * S], 14 * S, fill=SOFT)
+        d.text((tx + 16 * S, ty + 26 * S), lab, font=font("Medium", 12), fill=INK, anchor="lm")
+        d.text((tx + 16 * S, ty + 60 * S), val, font=font("ExtraBold", 22), fill=hx(th["acc"]) if i != 2 else hx(th["acc2"]), anchor="lm")
+    vals = [0.42, 0.55, 0.48, 0.66, 0.6, 0.74, 0.7, 0.86]
+    cx0, cy1 = x0 + 30 * S, y1 - 36 * S
+    cy0 = ty + 120 * S
+    bw = (x1 - x0 - 60 * S) / len(vals)
+    for i, v in enumerate(vals):
+        bx = cx0 + i * bw
+        top = cy1 - (cy1 - cy0) * v
+        d.rounded_rectangle([bx + bw * 0.18, top, bx + bw * 0.82, cy1], 6 * S, fill=hx(th["acc"]) if i % 2 else hx(th["acc2"]))
+
+
+ILL = dict(ghg=ill_ghg, vsme=ill_vsme, dcma=ill_dcma, hse=ill_hse, iso=ill_iso, bundle=ill_bundle, sbcc=ill_sbcc)
 
 
 def card(img, box, key, angle=0):
@@ -318,10 +341,12 @@ def card(img, box, key, angle=0):
 
 def background(W, H, key, seed=1):
     th = THEMES[key]
-    img = gradient(W, H, th["bg"][0], th["bg"][1], angle=60)
     rnd = random.Random(seed)
-    glow(img, (int(W * 0.85), int(H * 0.12)), int(W * 0.42), th["glow"], 110)
-    glow(img, (int(W * 0.05), int(H * 0.78)), int(W * 0.38), th["acc2"], 55)
+    v = seed not in (1, 3) and seed is not None
+    img = gradient(W, H, th["bg"][0], th["bg"][1], angle=rnd.choice([35, 60, 120, 150]) if v else 60)
+    gx, gy = (rnd.uniform(0.6, 0.95), rnd.uniform(0.05, 0.3)) if v else (0.85, 0.12)
+    glow(img, (int(W * gx), int(H * gy)), int(W * 0.42), th["glow"], 110)
+    glow(img, (int(W * (rnd.uniform(0.0, 0.3) if v else 0.05)), int(H * (rnd.uniform(0.6, 0.9) if v else 0.78))), int(W * 0.38), th["acc2"], 55)
     dot_grid(img, 34 * S, box=(int(W * 0.55), 0, W, int(H * 0.35)))
     # thin rings
     layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -343,36 +368,42 @@ def save(img, out, size):
 
 
 # ---------------------------------------------------------------- formats
-def pin(title, key, out, kicker=None, cta="Free guide + Excel template", footer="rasoolbuxkhoso.com/blog"):
+def pin(title, key, out, kicker=None, cta="Free guide + Excel template", footer="rasoolbuxkhoso.com/blog", seed=None, style="dark"):
     th = THEMES.get(key, THEMES["bundle"])
     key = key if key in THEMES else "bundle"
     W, H = 1000 * S, 1500 * S
-    img = background(W, H, key, seed=len(title))
+    light = style == "light"
+    if light:
+        img = gradient(W, H, "#ffffff", "#%02x%02x%02x" % mix(th["acc"], 0.18)[:3], angle=random.Random(seed).choice([60, 120]))
+        glow(img, (int(W * 0.9), int(H * 0.1)), int(W * 0.4), th["acc"], 60)
+    else:
+        img = background(W, H, key, seed=seed if seed is not None else len(title))
     d = ImageDraw.Draw(img)
     M = 70 * S
-    brand(d, M, 64 * S, th)
+    tc = INK if light else "white"
+    brand(d, M, 64 * S, th, light=not light)
     pill(d, M, 150 * S, kicker or th["tag"], hx(th["acc"]), (12, 16, 22, 255), size=17, weight="Bold")
     f, lines = fit_text(d, title, "ExtraBold", W - 2 * M, 5, 78, 44)
     lh = f.size * 1.12
     y = 236 * S
     for i, l in enumerate(lines):
-        d.text((M, y), l, font=f, fill="white")
+        d.text((M, y), l, font=f, fill=tc)
         y += lh
     d.rounded_rectangle([M, y + 18 * S, M + 120 * S, y + 28 * S], 5 * S, fill=hx(th["acc"]))
     cy0 = y + 120 * S
     cy1 = min(cy0 + 520 * S, H - 230 * S)
-    card(img, (M + 10 * S, cy0, W - M - 10 * S, cy1), key, angle=-3)
+    card(img, (M + 10 * S, cy0, W - M - 10 * S, cy1), key, angle=random.Random(seed).choice([-3, -2, 2, 3]) if seed is not None else -3)
     d = ImageDraw.Draw(img)
     # CTA bar
     by = H - 150 * S
-    d.rounded_rectangle([M, by, W - M, by + 92 * S], 46 * S, fill=(255, 255, 255, 245))
-    d.text((M + 36 * S, by + 46 * S), cta, font=font("Bold", 24), fill=INK, anchor="lm")
+    d.rounded_rectangle([M, by, W - M, by + 92 * S], 46 * S, fill=hx(th["bg"][0]) if light else (255, 255, 255, 245))
+    d.text((M + 36 * S, by + 46 * S), cta, font=font("Bold", 24), fill="white" if light else INK, anchor="lm")
     ax = W - M - 46 * S
     d.ellipse([ax - 30 * S, by + 16 * S, ax + 30 * S, by + 76 * S], fill=hx(th["acc"]))
     cy_ = by + 46 * S
     d.line([ax - 13 * S, cy_, ax + 11 * S, cy_], fill="white", width=5 * S)
     d.line([ax + 1 * S, cy_ - 11 * S, ax + 13 * S, cy_, ax + 1 * S, cy_ + 11 * S], fill="white", width=5 * S, joint="curve")
-    d.text((W / 2, H - 34 * S), footer, font=font("Medium", 20), fill=(255, 255, 255, 200), anchor="mm")
+    d.text((W / 2, H - 34 * S), footer, font=font("Medium", 20), fill=(60, 70, 80, 220) if light else (255, 255, 255, 200), anchor="mm")
     save(img, out, (1000, 1500))
 
 
