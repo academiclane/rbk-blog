@@ -33,3 +33,6 @@ Each line: topic | product key
 - Why your Scope 3 data has gaps and how to fill them with estimates | ghg
 - ISO 45001 internal audit checklist for small contractors | iso
 - Free vs paid carbon calculators: what a small company really needs | ghg
+- VSME vs CSRD: what a small supplier actually has to report | vsme
+- Primavera P6 retained logic vs progress override: which setting to use | dcma
+- Fugitive emissions from refrigerants: calculating Scope 1 for a small site | ghg
