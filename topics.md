@@ -36,3 +36,6 @@ Each line: topic | product key
 - VSME vs CSRD: what a small supplier actually has to report | vsme
 - Primavera P6 retained logic vs progress override: which setting to use | dcma
 - Fugitive emissions from refrigerants: calculating Scope 1 for a small site | ghg
+- Scope 3 category 1 purchased goods: a spend-based estimate for a small company | ghg
+- ISO 45001 hazard identification and risk register: a worked example | iso
+- Primavera P6 float types: total float vs free float explained with an example | dcma
