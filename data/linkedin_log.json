@@ -1,5 +1,7 @@
 {
- "shared_slugs": [],
+ "shared_slugs": [
+  "environmental-aspects-and-impacts-register-example"
+ ],
  "posts": [
   {
    "date": "2026-12-12",
@@ -14,6 +16,13 @@
    "id": "urn:li:share:7537548683093999616",
    "slug": null,
    "text": "Your Scope 3 data has gaps, and that is normal. Leaving them blank is the real mistake.\n\nMost small companies start Scope 3 with partial data: some supplier invoices, no travel records, and nothing on freight. A gap is not a reason to skip the category. Reporting frameworks accept well-documented estimates, as long as you state the method.\n\nThree steps I use to fill gaps:\n\n1. Use spend-based estimates first. Take the invoice value for a category and multiply it by a spend-based emission factor. It is rough, but it gives you a first number and shows which categories matter most.\n2. Replace the largest items with activity data. Once you know where the bulk sits, ask those suppliers for quantities, such as kilograms, kilometres or litres, and switch to activity-based factors.\n3. Document every assumption. Record the source of the factor, the year, the period covered and what you excluded. An auditor or bank will accept an estimate they can trace.\n\nA short worked example: if you have no commuting data, a quick staff survey with distance and mode of transport can cover the category in a week.\n\nDon't wait for perfect data. Start with estimates and improve them each year.\n\nIf you want the checklist and a gap-tracking sheet, send me a message and I'll point you to the matching GHG template.\n\n#Scope3 #GHGInventory #CarbonAccounting"
+  },
+  {
+   "date": "2026-12-13",
+   "slot": 2,
+   "id": "urn:li:share:7537912919490170880",
+   "slug": "environmental-aspects-and-impacts-register-example",
+   "text": "A register full of aspects scores nothing if the scoring rules let serious risks slip through.\n\nHere is one example from the worked register in my latest article. An oil drum spill to drain in an emergency scores only 3: severity 3, frequency 1. Under a \"significant if score is 6 or more\" rule, it would be ignored. Yet it is exactly the kind of event that causes water pollution and a legal problem.\n\nThe fix is a simple override. Write your criteria down before scoring, then add two exceptions:\n\n1. Severity 3 is always significant, whatever the frequency.\n2. Any aspect where a legal requirement is at risk is always significant.\n\nA few other points I check:\n\n- Keep aspects and impacts separate. An aspect is something you can measure (litres of waste oil). The impact is the consequence (soil and water contamination risk).\n- Include abnormal and emergency conditions, not only normal operation.\n- Record the thresholds and review them yearly.\n\nThe article has the full worked table for a small metal workshop, the scoring method and common mistakes.\n\nRead it here:\nhttps://rasoolbuxkhoso.com/blog/environmental-aspects-and-impacts-register-example/?utm_source=linkedin\n\nIf you want to compare your own register against it, send me a message and I'll point you to the matching ISO 14001 template.\n\n#ISO14001 #EnvironmentalManagement #HSE"
   }
  ]
 }
