@@ -163,5 +163,170 @@
 "alt": "12-month cash flow forecast and budget vs actual in Excel",
 "image": "2026-12-12-14-sbcc.jpg",
 "style": "dark"
+},
+{
+"id": "26121300",
+"date": "2026-12-13",
+"key": "ghg",
+"title": "Scope 3 Emissions Mistakes to Avoid in Your Excel Inventory",
+"kicker": "AVOID ERRORS",
+"description": "Placeholder factors left in place and sources not recorded are common GHG inventory mistakes. This Excel carbon footprint template has an emission factor library with sources, activity data and automatic tCO2e totals. Swap in current official factors. Take a look.",
+"alt": "Excel GHG inventory sheet with emission factor library and tCO2e totals",
+"image": "2026-12-13-00-ghg.jpg",
+"style": "dark"
+},
+{
+"id": "26121301",
+"date": "2026-12-13",
+"key": "ghg",
+"title": "Carbon Footprint Calculator Excel: Who Needs One and Why",
+"kicker": "WHO IT'S FOR",
+"description": "Banks, customers and VSME or CSRD questionnaires increasingly ask for emissions data. This ghg inventory Excel workbook lets SMEs enter activity data, pick a factor and get tCO2e calculated, with charts. A practical starting point for your carbon footprint. See details.",
+"alt": "Carbon footprint calculator Excel workbook with emissions charts",
+"image": "2026-12-13-01-ghg.jpg",
+"style": "light"
+},
+{
+"id": "26121302",
+"date": "2026-12-13",
+"key": "ghg",
+"title": "Emission Factors Spreadsheet: Keep Every Source on Record",
+"kicker": "AUDIT READY",
+"description": "Can you show where each emission factor came from? This emission factors spreadsheet keeps your sources recorded next to every Scope 1, 2 and 3 line, with activity data for up to 300 lines. Use DESNZ, ISPRA or EPA factors. Check out the template.",
+"alt": "Emission factors spreadsheet with recorded sources in Excel",
+"image": "2026-12-13-02-ghg.jpg",
+"style": "dark"
+},
+{
+"id": "26121303",
+"date": "2026-12-13",
+"key": "vsme",
+"title": "VSME Checklist in Excel: Basic and Comprehensive Modules",
+"kicker": "CHECKLIST",
+"description": "Work through the EFRAG VSME standard one disclosure at a time. This VSME checklist Excel workbook covers B1-B11 and C1-C9 with status, owner, evidence and notes, plus a dashboard of progress per module. Great for an SME sustainability report. Have a look.",
+"alt": "VSME checklist Excel tracker with disclosure status and owners",
+"image": "2026-12-13-03-vsme.jpg",
+"style": "dark"
+},
+{
+"id": "26121304",
+"date": "2026-12-13",
+"key": "vsme",
+"title": "SME Sustainability Report Template: 14 KPIs on One Dashboard",
+"kicker": "ESG REPORTING",
+"description": "Turn scattered ESG data into one SME sustainability report. This VSME Excel template calculates energy, water, waste, turnover rate, accident rate and more, with a dashboard of 14 headline KPIs. Ideal when a bank or customer asks. See how it works.",
+"alt": "VSME dashboard in Excel showing headline sustainability KPIs",
+"image": "2026-12-13-04-vsme.jpg",
+"style": "light"
+},
+{
+"id": "26121305",
+"date": "2026-12-13",
+"key": "dcma",
+"title": "Schedule Health Check P6: What the 14 DCMA Tests Look For",
+"kicker": "HOW IT WORKS",
+"description": "Missing logic, leads, lags, hard constraints, high float, CPLI and BEI: the 14 DCMA checks explained in a ready Excel tool. Paste your Primavera P6 export and get a pass/fail scorecard. Useful for primavera p6 schedule quality reviews. Take a look.",
+"alt": "DCMA 14-point scorecard in Excel with pass and fail results",
+"image": "2026-12-13-05-dcma.jpg",
+"style": "light"
+},
+{
+"id": "26121306",
+"date": "2026-12-13",
+"key": "dcma",
+"title": "Is Your P6 Schedule Healthy? Find Out With One Excel File",
+"kicker": "QUICK QUESTION",
+"description": "Not sure if your programme would pass a quality review? Paste activities and relationships from P6 or MS Project into this DCMA assessment template and see which checks fail, with thresholds you can adjust. A fast schedule health check. See the template.",
+"alt": "Excel schedule health check results for Primavera P6 export",
+"image": "2026-12-13-06-dcma.jpg",
+"style": "light"
+},
+{
+"id": "26121307",
+"date": "2026-12-13",
+"key": "dcma",
+"title": "Missing Logic and Hard Constraints: Find Them in Your Schedule",
+"kicker": "FIX YOUR LOGIC",
+"description": "Open ends and hard constraints quietly undermine a critical path. Flag columns in this DCMA 14 point check Excel file let you filter the exact activities behind each failed check, so you know what to fix first. Works with P6 exports. See the details.",
+"alt": "Excel flag columns filtering schedule activities that fail DCMA checks",
+"image": "2026-12-13-07-dcma.jpg",
+"style": "light"
+},
+{
+"id": "26121308",
+"date": "2026-12-13",
+"key": "dcma",
+"title": "Monthly Schedule Update Review: A DCMA Checklist for Planners",
+"kicker": "FOR PLANNERS",
+"description": "Planners, PMCs and contractors can run the same 14 checks every month before submitting an update. This Excel DCMA assessment template handles up to 1,000 activities and 3,000 relationships. A repeatable schedule quality routine. Have a look.",
+"alt": "Monthly schedule update DCMA review workbook in Excel",
+"image": "2026-12-13-08-dcma.jpg",
+"style": "dark"
+},
+{
+"id": "26121309",
+"date": "2026-12-13",
+"key": "dcma",
+"title": "Negative Float, Lags and Leads: Test Your Schedule in Minutes",
+"kicker": "TIME SAVED",
+"description": "Skip the manual filtering. Paste your export and this Excel workbook tests negative float, high duration, invalid dates, missed tasks, critical path and more against the DCMA 14 points. A sample EPC schedule shows how it works. Explore the template.",
+"alt": "DCMA schedule test workbook with sample EPC schedule",
+"image": "2026-12-13-09-dcma.jpg",
+"style": "light"
+},
+{
+"id": "26121310",
+"date": "2026-12-13",
+"key": "dcma",
+"title": "P6 vs MS Project Schedules: One Excel DCMA Assessment for Both",
+"kicker": "COMPARISON",
+"description": "Whether your programme lives in Primavera P6 or MS Project, you can run the same DCMA assessment from an export in Excel. Compare results against adjustable thresholds and share a clear scorecard with your team or client. See the details.",
+"alt": "Excel DCMA assessment for Primavera P6 and MS Project exports",
+"image": "2026-12-13-10-dcma.jpg",
+"style": "dark"
+},
+{
+"id": "26121311",
+"date": "2026-12-13",
+"key": "hse",
+"title": "Monthly HSE Report Made Easier: Safety KPI Dashboard in Excel",
+"kicker": "HSE REPORTING",
+"description": "Log incidents, track hours worked for employees and contractors, and see LTIFR, TRIR and severity rate per month and year to date. Open and overdue actions and days since last LTI are on the dashboard too. A practical HSE KPI dashboard in Excel. Take a look.",
+"alt": "HSE KPI dashboard in Excel with LTIFR TRIR chart and open actions",
+"image": "2026-12-13-11-hse.jpg",
+"style": "dark"
+},
+{
+"id": "26121312",
+"date": "2026-12-13",
+"key": "iso",
+"title": "ISO 14001 Audit Coming? Get Your Aspects Register in Order",
+"kicker": "AUDIT PREP",
+"description": "Auditors ask for your significant aspects and your compliance obligations. This Excel workbook holds an aspects and impacts register with severity × probability scoring plus a legal register with evaluation dates and overdue flags. Explore the template.",
+"alt": "ISO 14001 aspects and legal register workbook in Excel",
+"image": "2026-12-13-12-iso.jpg",
+"style": "light"
+},
+{
+"id": "26121313",
+"date": "2026-12-13",
+"key": "bundle",
+"title": "Build a Compliance Toolkit in Excel: GHG, VSME, HSE and More",
+"kicker": "TOOLKIT",
+"description": "One download with five Excel files: GHG inventory calculator, VSME report workbook, DCMA schedule check, HSE incident register and ISO 14001 registers. A compliance toolkit for consultants and small teams working across ESG, HSE and project controls. Have a look.",
+"alt": "Bundle of five ESG, HSE and project controls Excel templates",
+"image": "2026-12-13-13-bundle.jpg",
+"style": "light"
+},
+{
+"id": "26121314",
+"date": "2026-12-13",
+"key": "sbcc",
+"title": "Budget vs Actual and Inventory Alerts in One Excel Workbook",
+"kicker": "SMALL BUSINESS",
+"description": "Track sales, expenses, tax reserve and reorder alerts without juggling files. This small business dashboard Excel workbook has 13 worksheets, a KPI dashboard and a fully populated demo to learn from. Great for budget vs actual tracking. See what is inside.",
+"alt": "Small business Excel dashboard with budget vs actual and inventory alerts",
+"image": "2026-12-13-14-sbcc.jpg",
+"style": "dark"
 }
 ]
