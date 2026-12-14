@@ -22,6 +22,7 @@ POSTS = os.path.join(ROOT, "content", "posts")
 IMG = os.path.join(ROOT, "content", "img")
 OUT = os.path.join(ROOT, "site", "blog")
 BASE = "https://rasoolbuxkhoso.com"
+VER = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d%H%M")   # appended to image URLs so browsers and social sites fetch redrawn images
 
 CSS = """
 .tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px;background:#fff}table{border-collapse:collapse;width:100%;font-size:.92em}th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--deep);color:#fff;font-weight:600;white-space:nowrap}tbody tr:nth-child(even){background:#f4f7f5}tbody tr:last-child td{border-bottom:0}blockquote{margin:18px 0;padding:12px 18px;border-left:4px solid var(--acc);background:#fff;border-radius:0 10px 10px 0}code{background:#eef2f0;padding:1px 6px;border-radius:5px;font-size:.92em}ol,ul{padding-left:22px}li{margin:4px 0}h3{margin-top:26px}
@@ -182,7 +183,7 @@ def build():
     for p in posts:
         url = f"{BASE}/blog/{p['slug']}/"
         hero = p.get("hero") if p.get("hero") and os.path.exists(os.path.join(IMG, p["hero"])) else p["image"]
-        img = f"{BASE}/blog/img/{hero}"
+        img = f"{BASE}/blog/img/{hero}?v={VER}"
         cta = ""
         prod = PROD_BY_URL.get((p.get("product") or "").strip())
         if prod:
@@ -214,28 +215,33 @@ def build():
         page = (head(extra=schema, title=html.escape(p["title"]), desc=html.escape(p["description"]), url=url, img=img, ogtype="article", base=BASE, css=CSS)
                 + f'<article><div class="hero"><p class="meta">{p["dt"].strftime("%d %B %Y")} · Rasool Bux Khoso, PhD</p>'
                 f'<h1>{html.escape(p["title"])}</h1><p class="meta">{html.escape(p["description"])}</p>'
-                f'<img src="/blog/img/{hero}" width="1200" height="630" alt="{html.escape(p["title"])}: guide by Rasool Bux Khoso"></div>'
+                f'<img src="/blog/img/{hero}?v={VER}" width="1200" height="630" alt="{html.escape(p["title"])}: guide by Rasool Bux Khoso"></div>'
                 f'{md(p["body"])}{cta}'
-                f'<div class="pinsave"><img src="/blog/img/{p["image"]}" width="1000" height="1500" loading="lazy" '
+                f'<div class="pinsave"><img src="/blog/img/{p["image"]}?v={VER}" width="1000" height="1500" loading="lazy" '
                 f'alt="{html.escape(p["title"])} (Pinterest image)" data-pin-description="{html.escape(p["description"])}">'
                 f'<div><strong>Save this guide for later.</strong><br>Pin it to your board so it is there when you need it.</div></div>'
                 f'{rel}</article>' + FOOT.format(year=year))
         os.makedirs(os.path.join(OUT, p["slug"]), exist_ok=True)
         open(os.path.join(OUT, p["slug"], "index.html"), "w", encoding="utf-8").write(page)
     cards = "".join(
-        f'<a class="card" href="/blog/{p["slug"]}/"><img src="/blog/img/{p.get("hero") if p.get("hero") and os.path.exists(os.path.join(IMG, p["hero"])) else p["image"]}" alt="" loading="lazy"><div>'
+        f'<a class="card" href="/blog/{p["slug"]}/"><img src="/blog/img/{p.get("hero") if p.get("hero") and os.path.exists(os.path.join(IMG, p["hero"])) else p["image"]}?v={VER}" alt="" loading="lazy"><div>'
         f'<p class="meta">{p["dt"].strftime("%d %b %Y")}</p><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["description"])}</p></div></a>'
         for p in posts)
     idx = (head(title="Insights — ESG, carbon, HSE and planning | Rasool Bux Khoso",
                        desc="Practical guides on ESG reporting, carbon footprints, HSE, ISO 14001 and project planning, with free tips and ready-made Excel templates.",
-                       url=f"{BASE}/blog/", img=f"{BASE}/blog/img/{posts[0].get('hero') or posts[0]['image']}" if posts else "", ogtype="website", base=BASE, css=CSS)
+                       url=f"{BASE}/blog/", img=f"{BASE}/blog/img/{posts[0].get('hero') or posts[0]['image']}?v={VER}" if posts else "", ogtype="website", base=BASE, css=CSS)
            + '<h1>Insights</h1><p class="meta">Practical guides on ESG reporting, carbon, HSE, ISO 14001 and project planning.</p>'
            + f'<div class="list">{cards}</div>' + FOOT.format(year=year))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(idx)
+    latest = [{"title": p["title"], "url": f"/blog/{p['slug']}/", "date": p["dt"].strftime("%d %b %Y"),
+               "description": p["description"],
+               "image": f"/blog/img/{(p.get('hero') if p.get('hero') and os.path.exists(os.path.join(IMG, p['hero'])) else p['image'])}?v={VER}"}
+              for p in posts[:3]]
+    open(os.path.join(OUT, "latest.json"), "w", encoding="utf-8").write(json.dumps(latest, ensure_ascii=False))
     items = []
     for p in posts[:30]:
         url = f"{BASE}/blog/{p['slug']}/"
-        img = f"{BASE}/blog/img/{p['image']}"
+        img = f"{BASE}/blog/img/{p['image']}?v={VER}"
         desc = html.escape(f'<img src="{img}" alt="{p["title"]}"/><p>{p["description"]}</p>')
         items.append(f"<item><title>{html.escape(p['title'])}</title><link>{url}</link><guid isPermaLink=\"true\">{url}</guid>"
                      f"<pubDate>{email.utils.format_datetime(p['dt'].replace(hour=8, tzinfo=dt.timezone.utc))}</pubDate>"
