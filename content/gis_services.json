@@ -1,0 +1,45 @@
+{
+ "title": "GIS services for environmental, ESG and infrastructure projects",
+ "description": "GIS mapping and spatial analysis by an environmental scientist: site suitability, EIA/ESIA maps, flood and landslide susceptibility, climate and nature risk screening, route corridors and report-ready maps.",
+ "intro": "Maps that answer a decision, not just decorate a report. I combine GIS with environmental science, ESG reporting and project planning, so every map comes with the analysis, the method note and the tables your permitting authority, lender or client will ask for.",
+ "groups": [
+  {"name": "Site selection and planning", "items": [
+    ["Multi-criteria site suitability", "Weighted overlay of slope, land cover, grid or road distance, flood zones and constraints for solar, wind, BESS, warehouses and industrial sites."],
+    ["Constraint and opportunity mapping", "Protected areas, buffers, zoning, utilities and setbacks combined into a single go / no-go map for early feasibility."],
+    ["Route and corridor analysis", "Pipelines, power lines, roads and cables: municipalities and land parcels crossed, lengths, study corridors and least-cost routing."],
+    ["Solar and renewable resource screening", "Irradiation, terrain and grid proximity screening to shortlist land before paying for surveys."]]},
+  {"name": "EIA, ESIA and permitting", "items": [
+    ["Receptor and buffer screening", "Settlements, schools, water bodies and habitats within set distances of a project, with the tables for scoping and consultation."],
+    ["Baseline environmental mapping", "Land use, hydrology, geology, soils, protected areas and sensitive receptors for EIA / ESIA baseline chapters."],
+    ["Impact and sensitivity maps", "Noise, air dispersion and visibility results turned into clear contour maps and affected-receptor counts."],
+    ["Permitting map packages", "Location, layout and constraint maps formatted for Italian AIA, AUA and VIA submissions and lender reviews."]]},
+  {"name": "Natural hazards and climate risk", "items": [
+    ["Flood susceptibility", "Terrain, wetness index and official hazard data combined to rank exposure of sites, assets and corridors."],
+    ["Landslide and slope stability screening", "Slope, geology and land cover analysis to flag sections that need geotechnical attention."],
+    ["Physical climate risk for asset portfolios", "Heat, flood, drought and wind exposure per site, now and under future scenarios, for TCFD, ISSB and ESRS E1."],
+    ["Catchment and drainage analysis", "Watershed delineation, flow paths and runoff hot spots for drainage design and water risk."]]},
+  {"name": "Nature, land and ESG", "items": [
+    ["Biodiversity and nature screening (TNFD LEAP)", "Which sites sit in or near protected and high-biodiversity areas, for TNFD, ESRS E4 and lender requirements."],
+    ["Land use and land cover change", "Sentinel-2 and Landsat imagery classified to show deforestation, urban growth or vegetation change over time."],
+    ["Vegetation and NDVI monitoring", "Vegetation health and restoration progress for rehabilitation plans and ESG reporting."],
+    ["Emissions and supply-chain mapping", "Facilities, suppliers and logistics routes mapped with their emissions for carbon reporting and CBAM."]]},
+  {"name": "Water, soil and geology", "items": [
+    ["Groundwater vulnerability mapping", "Aquifer, soil and depth-to-water layers combined to rank vulnerability for permits and monitoring design."],
+    ["Contaminated land desk studies", "Historic land use, sources, pathways and receptors mapped for Phase I style assessments."],
+    ["Hydrogeological and geological mapping", "Borehole, well and geology data turned into cross-sections, contour maps and interpolated surfaces."]]},
+  {"name": "Data, automation and delivery", "items": [
+    ["Report-ready map atlases", "Consistent, branded map series with legends, scale bars, sources and coordinate systems, ready for reports."],
+    ["Interactive web maps and dashboards", "Shareable maps for clients, lenders and site teams, with layers they can switch on and off."],
+    ["Data cleaning and conversion", "CAD to GIS, coordinate system fixes, georeferencing scans, digitising and attribute clean-up."],
+    ["Spatial analysis in Python", "Repeatable workflows (GeoPandas, raster analysis) so updates take minutes, not days."]]}
+ ],
+ "gallery": [
+  ["gis-solar-site-suitability", "Solar PV site suitability: weighted overlay"],
+  ["gis-eia-buffer-screening", "EIA receptor screening: 2, 5 and 10 km buffers"],
+  ["gis-flood-landslide-susceptibility", "Flood and landslide susceptibility from terrain"],
+  ["gis-route-corridor", "Route corridor analysis for a linear project"],
+  ["gis-biodiversity-screening", "Nature screening of operating sites (TNFD)"],
+  ["gis-global-co2-per-capita", "Global CO2 per person (OWID data)"]
+ ],
+ "tools": "QGIS, ArcGIS, Python (GeoPandas, Rasterio, Shapely), Google Earth Engine, Sentinel-2 and Landsat, national DEMs, OpenStreetMap, WDPA and Natura 2000 data"
+}
