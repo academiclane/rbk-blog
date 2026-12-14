@@ -59,6 +59,7 @@ jobs:
           FORCE: ${{ inputs.force == 'true' && '1' || '' }}
         run: |
           npm install -g @anthropic-ai/claude-code
+          pip install -q pillow
           python3 scripts/linkedin_post.py
       - name: Save log
         if: steps.plan.outputs.go == 'yes'

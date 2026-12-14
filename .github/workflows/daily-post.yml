@@ -42,8 +42,21 @@ jobs:
       - name: Make today's Pinterest pins
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          PINS_PER_DAY: ${{ vars.PINS_PER_DAY || '15' }}
+          PINS_TARGET: ${{ vars.PINS_TARGET || '100' }}
         run: python scripts/pins.py || echo "pins step failed, continuing"
+      - name: Publish pin images (branch pin-images, today and yesterday only, no history)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/pb/img
+          if git fetch -q --depth 1 origin pin-images; then git archive FETCH_HEAD img | tar -x -C /tmp/pb || true; fi
+          cp content/pins/img/*.jpg /tmp/pb/img/ 2>/dev/null || true
+          cut=$(date -u -d '1 day ago' +%F)
+          for f in /tmp/pb/img/*.jpg; do [ -e "$f" ] || continue; d=$(basename "$f" | cut -c1-10); if [[ "$d" < "$cut" ]]; then rm -f "$f"; fi; done
+          cd /tmp/pb && git init -q && git checkout -q --orphan pin-images && git add img
+          git -c user.name=rbk-blog-bot -c user.email=rbk-blog-bot@users.noreply.github.com commit -qm "pin images $(date -u +%F)"
+          git push -qf "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" pin-images
+          echo "published $(ls /tmp/pb/img | wc -l) pin images"
       - name: Draw images and build site and feed
         run: |
           python scripts/refresh_images.py
@@ -52,7 +65,9 @@ jobs:
         run: |
           git config user.name "rbk-blog-bot"
           git config user.email "rbk-blog-bot@users.noreply.github.com"
-          git add content site
+          grep -q 'content/pins/img' .gitignore || printf 'content/pins/img/\nsite/blog/pins/img/\n' >> .gitignore
+          git add .gitignore content site
+          git rm -r -q --cached --ignore-unmatch content/pins/img site/blog/pins/img
           git diff --cached --quiet || git commit -m "Daily post $(date -u +%F)"
           git pull --rebase -q && git push
       - name: Install on rasoolbuxkhoso.com
