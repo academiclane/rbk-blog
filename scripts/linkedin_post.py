@@ -122,13 +122,13 @@ def write_post(article, recent):
 clients, results or quotes; 110-200 words; first line is a short hook that makes sense on its own; short paragraphs;
 end with 3 relevant hashtags on the last line (never more than 3). Do not start with 'I'm excited'.
 LinkedIn platform rules: no engagement bait (never ask people to like, comment a keyword, tag or share), no tagging
-of people, no links in the post text, no misleading claims, no prices. Show expertise: one concrete method, number
+of people, no URLs in your text, no misleading claims, no prices. Show expertise: one concrete method, number
 or check that only a practitioner would know. Return only the post text."""
     recent_txt = "\n---\n".join(recent[-5:])
     if article:
         return claude(f"""You write LinkedIn posts for this professional:\n{about}\n
-Write a post that shares one practical insight from this article. The full guide link goes in the first comment,
-so you may end with one short line such as "Full guide with the worked example in the first comment." (no URL in the post).
+Write a post that shares one practical insight from this article. End the text (before the hashtags) with one short
+line such as "Full guide with the worked example:" - the link is added on the next line automatically (never write a URL).
 Article title: {article['title']}\nArticle summary: {article['description']}\nArticle text:\n{article['body']}\n
 Recent posts (do not repeat their hooks or angles):\n{recent_txt}\n{rules}""")
     topics = open(os.path.join(ROOT, "topics.md"), encoding="utf-8").read()
@@ -148,6 +148,20 @@ def next_spotlight(log):
     return None
 
 
+def add_link(text, url):
+    """Put the link on its own line just above the hashtag line. (This LinkedIn app may not comment on posts, so the
+    link cannot go in a first comment: LinkedIn answers 403 for socialActions.)"""
+    lines = text.rstrip().split("\n")
+    if lines and lines[-1].lstrip().startswith("#"):
+        return "\n".join(lines[:-1]).rstrip() + "\n" + url + "\n\n" + lines[-1]
+    return text.rstrip() + "\n" + url
+
+
+def little(text):
+    """LinkedIn 'little text': reserved characters must be escaped or the post can be cut short. Hashtags stay."""
+    return re.sub(r"([\\|{}@\[\]()<>*_~])", r"\\\1", text)
+
+
 def write_spotlight(p, recent):
     about = open(os.path.join(ROOT, "author.md"), encoding="utf-8").read()
     details = re.sub("<[^>]+>", " ", p["body_html"])[:1500]
@@ -156,12 +170,13 @@ def write_spotlight(p, recent):
 He has just released a new Excel template. Write a post that is useful on its own: open with the real problem
 practitioners face (a sharp, specific insight a senior practitioner would know), explain the method or check that
 solves it in 3-4 short lines, then mention in one or two sentences that he built a template that does this, and that
-the link is in the first comment. No price, no discount, no hard sell.
+end (before the hashtags) with a short line such as "The template:" - the link is added on the next line automatically
+(never write a URL yourself). No price, no discount, no hard sell.
 Template: {p['title']}\nWhat it does: {p['description']}\nDetails (only use these facts): {details}\n
 Recent posts (do not repeat their hooks or angles):\n{recent_txt}\n
 Rules: first person, professional and warm, no hype, no emojis except at most one, no invented statistics or client
 stories, 120-220 words, short paragraphs, end with 3 relevant hashtags on the last line (never more than 3).
-LinkedIn platform rules: no engagement bait, no tagging, no links in the post text, no misleading claims, no prices.
+LinkedIn platform rules: no engagement bait, no tagging, no misleading claims, no prices.
 Return only the post text.""")
 
 
@@ -254,7 +269,11 @@ def main():
     else:
         article = latest_unshared(log) if rnd.random() < 0.7 else None
         text = write_post(article, [p["text"] for p in log["posts"]])
-    body = {"author": urn, "commentary": text, "visibility": "PUBLIC",
+    link = (f"{BASE}/templates/{spot['slug']}/?ref=linkedin" if spot else
+            f"{BASE}/blog/{article['slug']}/?ref=linkedin" if article else "")
+    if link:
+        text = add_link(text, link)
+    body = {"author": urn, "commentary": little(text), "visibility": "PUBLIC",
             "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
             "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False}
     vis = make_visual(text, article or ({"product": catalog.shop_url(spot)} if spot else None))
@@ -272,16 +291,6 @@ def main():
         sys.exit(f"post failed ({st}): {js}")
     pid = hd.get("x-restli-id") or hd.get("X-RestLi-Id") or ""
     print("posted", pid)
-    if article and pid:      # link in the first comment keeps the post itself link-free
-        cm = {"actor": urn, "object": pid,
-              "message": {"text": f"Full guide with the worked example: {BASE}/blog/{article['slug']}/?utm_source=linkedin&utm_medium=comment"}}
-        cst, cjs, _ = api("POST", "https://api.linkedin.com/rest/socialActions/" + urllib.parse.quote(pid, safe="") + "/comments", cm)
-        print("first comment", cst if cst in (200, 201) else f"failed {cst} {cjs}")
-    if spot and pid:
-        cm = {"actor": urn, "object": pid,
-              "message": {"text": f"The template: {BASE}/templates/{spot['slug']}/?utm_source=linkedin&utm_medium=comment"}}
-        cst, cjs, _ = api("POST", "https://api.linkedin.com/rest/socialActions/" + urllib.parse.quote(pid, safe="") + "/comments", cm)
-        print("first comment", cst if cst in (200, 201) else f"failed {cst} {cjs}")
     log["posts"].append({"date": today, "slot": slot, "id": pid, "slug": article["slug"] if article else None, "text": text,
                          "spotlight": spot["key"] if spot else None})
     if spot:
