@@ -55,3 +55,6 @@ Each line: topic | product key
 - Making report-ready maps: legend, scale bar, sources and projection checklist | gis
 - Converting CAD drawings to GIS without losing position | gis
 - Catchment delineation for drainage and water risk screening | gis
+- CBAM reporting for small importers: embedded emissions step by step | ghg
+- ISO 14001 and ISO 45001 together: shared clauses for a small integrated system | iso
+- Monthly Primavera P6 update checklist before you issue the progress report | dcma
