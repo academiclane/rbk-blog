@@ -4,6 +4,7 @@ slug: environmental-aspects-and-impacts-register-example
 date: 2026-12-13
 description: How to build an ISO 14001 environmental aspects and impacts register, with a worked example table, a simple scoring method, common mistakes and FAQs.
 image: pin_environmental-aspects-and-impacts-register-example.jpg
+hero: hero_environmental-aspects-and-impacts-register-example.jpg
 product: https://payhip.com/b/TYISD
 product_name: ISO 14001 Aspects & Legal Register
 ---

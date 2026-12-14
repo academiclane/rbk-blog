@@ -4,6 +4,7 @@ slug: vsme-standard-checklist
 date: 2026-12-10
 description: What the Basic and Comprehensive modules ask for, which data to collect first and how to avoid starting from a blank page.
 image: pin_vsme-standard-checklist.jpg
+hero: hero_vsme-standard-checklist.jpg
 product: https://payhip.com/b/Sp3Fa
 product_name: VSME Sustainability Report Workbook
 ---

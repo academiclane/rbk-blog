@@ -4,6 +4,7 @@ slug: how-to-calculate-ltifr-and-trir
 date: 2026-12-12
 description: LTIFR and TRIR formulas, a worked example, the hours-worked and definition mistakes that distort them, and how to report both each month.
 image: pin_how-to-calculate-ltifr-and-trir.jpg
+hero: hero_how-to-calculate-ltifr-and-trir.jpg
 product: https://payhip.com/b/S9IRP
 product_name: HSE Incident Register & KPI Dashboard
 ---

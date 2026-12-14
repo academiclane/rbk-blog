@@ -4,6 +4,7 @@ slug: negative-float-primavera-p6-causes-and-fixes
 date: 2026-12-11
 description: Negative float means your schedule cannot meet a date it is required to meet. Learn the common causes in Primavera P6 and a step-by-step way to resolve it.
 image: pin_negative-float-primavera-p6-causes-and-fixes.jpg
+hero: hero_negative-float-primavera-p6-causes-and-fixes.jpg
 product: https://payhip.com/b/B7fAa
 product_name: Schedule Health Check (DCMA 14-point)
 ---

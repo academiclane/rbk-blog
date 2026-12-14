@@ -4,6 +4,7 @@ slug: leading-vs-lagging-hse-indicators
 date: 2026-12-14
 description: Leading vs lagging HSE indicators explained with a worked example, a monthly shortlist of 8 measures and the mistakes that make HSE reports useless.
 image: pin_leading-vs-lagging-hse-indicators.jpg
+hero: hero_leading-vs-lagging-hse-indicators.jpg
 product: https://payhip.com/b/S9IRP
 product_name: HSE Incident Register & KPI Dashboard
 ---
