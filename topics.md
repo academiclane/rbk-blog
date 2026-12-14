@@ -39,3 +39,19 @@ Each line: topic | product key
 - Scope 3 category 1 purchased goods: a spend-based estimate for a small company | ghg
 - ISO 45001 hazard identification and risk register: a worked example | iso
 - Primavera P6 float types: total float vs free float explained with an example | dcma
+
+## GIS and spatial analysis (links to the GIS services page)
+- GIS site suitability analysis for solar farms: a step-by-step weighted overlay | gis
+- EIA receptor screening with buffers: which settlements and habitats to include | gis
+- Flood susceptibility mapping from a DEM: topographic wetness index explained | gis
+- Landslide susceptibility screening for pipelines and roads | gis
+- TNFD LEAP Locate step: mapping your sites against sensitive nature areas | gis
+- Route corridor analysis for power lines and pipelines in QGIS | gis
+- Physical climate risk mapping for an asset portfolio (ISSB, ESRS E1) | gis
+- NDVI with Sentinel-2: monitoring vegetation restoration on project sites | gis
+- Land use change detection with Landsat for ESG and deforestation checks | gis
+- Groundwater vulnerability mapping for environmental permits | gis
+- Coordinate systems for project maps in Italy: ETRS89, UTM 32N and Gauss-Boaga | gis
+- Making report-ready maps: legend, scale bar, sources and projection checklist | gis
+- Converting CAD drawings to GIS without losing position | gis
+- Catchment delineation for drainage and water risk screening | gis
