@@ -24,6 +24,7 @@ OUT = os.path.join(ROOT, "site", "blog")
 BASE = "https://rasoolbuxkhoso.com"
 
 CSS = """
+.tw{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:12px;background:#fff}table{border-collapse:collapse;width:100%;font-size:.92em}th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--deep);color:#fff;font-weight:600;white-space:nowrap}tbody tr:nth-child(even){background:#f4f7f5}tbody tr:last-child td{border-bottom:0}blockquote{margin:18px 0;padding:12px 18px;border-left:4px solid var(--acc);background:#fff;border-radius:0 10px 10px 0}code{background:#eef2f0;padding:1px 6px;border-radius:5px;font-size:.92em}ol,ul{padding-left:22px}li{margin:4px 0}h3{margin-top:26px}
 :root{--deep:#0e4a3f;--acc:#ff5a1f;--ink:#13201c;--mute:#55665f;--bg:#fbfaf7;--line:#e3e8e5}
 *{box-sizing:border-box}body{margin:0;font-family:"IBM Plex Sans",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
 a{color:var(--deep)}header{background:var(--deep);color:#fff}header .in,main,footer .in{max-width:860px;margin:0 auto;padding:0 22px}
@@ -55,7 +56,7 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>{css}</style>{extra}</head><body>
 <header><div class="in"><a class="brand" href="/"><span class="logo">R</span>RASOOL BUX KHOSO</a>
-<nav><a href="/blog/">Insights</a><a href="/templates/">Templates</a><a href="/#contact">Contact</a></nav></div></header><main>"""
+<nav><a href="/blog/">Insights</a><a href="/gis/">GIS</a><a href="/templates/">Templates</a><a href="/#contact">Contact</a></nav></div></header><main>"""
 
 FOOT = """</main><footer><div class="in"><span>© {year} Rasool Bux Khoso · ESG, QHSE &amp; planning consultant</span>
 <span><a href="/">Home</a> · <a href="/blog/">Insights</a> · <a href="/templates/">Templates</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@rasoolbuxkhoso.com">info@rasoolbuxkhoso.com</a></span></div></footer><script>(function(){{try{{var q=new URLSearchParams(location.search),H='/_hooks/t.php?e=hit',s=encodeURIComponent(q.get('utm_source')||''),r=encodeURIComponent(document.referrer);var c=(q.get('utm_content')||'').replace(/[^A-Za-z0-9_-]/g,'');new Image().src=H+'&p='+encodeURIComponent(location.pathname+(c?'v/'+c:''))+'&s='+s+'&r='+r;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var u;try{{u=new URL(a.href)}}catch(x){{return}}if(u.host!==location.host&&/payhip|gumroad|linkedin|pinterest|calendly/.test(u.host)){{var b=H+'&p='+encodeURIComponent('/out/'+u.host+u.pathname)+'&s='+s+'&r='+r;if(navigator.sendBeacon){{navigator.sendBeacon(b)}}else{{new Image().src=b}}}}else if(a.protocol==='mailto:'){{navigator.sendBeacon&&navigator.sendBeacon(H+'&p=/out/mailto&s='+s+'&r='+r)}}}},true)}}catch(e){{}}}})();</script></body></html>"""
@@ -75,22 +76,83 @@ PERSON = {"@type": "Person", "name": "Rasool Bux Khoso", "url": "https://rasoolb
 
 
 def md(text):
-    out, lst = [], False
-    def inline(t):
-        t = html.escape(t, quote=False)
-        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
-        t = re.sub(r"\[(.+?)\]\((https?://[^)\s]+|/[^)\s]*)\)", r'<a href="\2">\1</a>', t)
-        return t
-    for block in re.split(r"\n\s*\n", text.strip()):
-        lines = block.strip().splitlines()
-        if all(l.strip().startswith("- ") for l in lines):
-            out.append("<ul>" + "".join(f"<li>{inline(l.strip()[2:])}</li>" for l in lines) + "</ul>")
-        elif lines[0].startswith("## "):
-            out.append(f"<h2>{inline(lines[0][3:])}</h2>")
-            if lines[1:]:
-                out.append(f"<p>{inline(' '.join(lines[1:]))}</p>")
-        else:
-            out.append(f"<p>{inline(' '.join(l.strip() for l in lines))}</p>")
+    """Small Markdown renderer: headings (##, ###), paragraphs, bullet and numbered lists,
+    tables, block quotes, bold, italics, inline code and links."""
+    def inline(s):
+        s = html.escape(s, quote=False)
+        s = re.sub(r"`([^`]+)`", r"<code>\1</code>", s)
+        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+        s = re.sub(r"(?<![\*\w])\*(?!\s)(.+?)(?<!\s)\*(?![\*\w])", r"<em>\1</em>", s)
+        s = re.sub(r"\[(.+?)\]\((https?://[^)\s]+|/[^)\s]*)\)", r'<a href="\2">\1</a>', s)
+        return s
+
+    def cells(row):
+        row = row.strip()
+        if row.startswith("|"):
+            row = row[1:]
+        if row.endswith("|"):
+            row = row[:-1]
+        return [c.strip() for c in row.split("|")]
+
+    lines = text.strip("\n").splitlines()
+    out, para, i = [], [], 0
+
+    def flush():
+        if para:
+            out.append("<p>" + inline(" ".join(para)) + "</p>")
+            para.clear()
+
+    while i < len(lines):
+        ln = lines[i].rstrip()
+        s = ln.strip()
+        if not s:
+            flush(); i += 1; continue
+        # table: header row + separator row
+        if s.startswith("|") and i + 1 < len(lines) and re.match(r"^\s*\|?\s*:?-{2,}", lines[i + 1]):
+            flush()
+            head = cells(s)
+            aligns = []
+            for c in cells(lines[i + 1]):
+                aligns.append("right" if c.endswith(":") and not c.startswith(":") else "center" if c.startswith(":") and c.endswith(":") else "left")
+            i += 2
+            rows = []
+            while i < len(lines) and lines[i].strip().startswith("|"):
+                rows.append(cells(lines[i])); i += 1
+            th = "".join(f'<th style="text-align:{aligns[k] if k < len(aligns) else "left"}">{inline(c)}</th>' for k, c in enumerate(head))
+            body = "".join("<tr>" + "".join(f'<td style="text-align:{aligns[k] if k < len(aligns) else "left"}">{inline(c)}</td>'
+                                             for k, c in enumerate(r)) + "</tr>" for r in rows)
+            out.append(f'<div class="tw"><table><thead><tr>{th}</tr></thead><tbody>{body}</tbody></table></div>')
+            continue
+        m = re.match(r"^(#{2,4})\s+(.*)$", s)
+        if m:
+            flush()
+            lvl = min(len(m.group(1)), 4)
+            out.append(f"<h{lvl}>{inline(m.group(2))}</h{lvl}>"); i += 1; continue
+        if re.match(r"^[-*]\s+", s) or re.match(r"^\d+[.)]\s+", s):
+            flush()
+            ordered = bool(re.match(r"^\d+[.)]\s+", s))
+            items = []
+            while i < len(lines):
+                x = lines[i].strip()
+                mm = re.match(r"^\d+[.)]\s+(.*)$", x) if ordered else re.match(r"^[-*]\s+(.*)$", x)
+                if mm:
+                    items.append(mm.group(1)); i += 1
+                elif x and items and lines[i].startswith(("  ", "\t")):
+                    items[-1] += " " + x; i += 1
+                else:
+                    break
+            tag = "ol" if ordered else "ul"
+            out.append(f"<{tag}>" + "".join(f"<li>{inline(x)}</li>" for x in items) + f"</{tag}>")
+            continue
+        if s.startswith(">"):
+            flush()
+            q = []
+            while i < len(lines) and lines[i].strip().startswith(">"):
+                q.append(lines[i].strip().lstrip(">").strip()); i += 1
+            out.append("<blockquote>" + inline(" ".join(q)) + "</blockquote>")
+            continue
+        para.append(s); i += 1
+    flush()
     return "\n".join(out)
 
 
@@ -126,6 +188,10 @@ def build():
                    f'does this for you in Excel, with a guide sheet and example entries.<br>'
                    f'<a class="btn" href="/templates/{prod["slug"]}/">See the {html.escape(p.get("product_name", "template"))}</a>'
                    f'<a class="btn b2" href="/#contact">Need it done for you? Free 20-min call</a></div>')
+        elif (p.get("product") or "").strip() == "/gis/":
+            cta = ('<div class="cta"><strong>Need maps and spatial analysis like this?</strong> Site screening, EIA maps, hazard '
+                   'and nature risk, route corridors and report-ready map sets.<br><a class="btn" href="/gis/">See GIS services and examples</a>'
+                   '<a class="btn b2" href="/#contact">Free 20-min call</a></div>')
         elif p.get("product"):
             cta = (f'<div class="cta"><strong>Want the ready-made tool?</strong> The {html.escape(p.get("product_name", "template"))} '
                    f'does this for you in Excel, with a guide sheet and example entries.<br>'
@@ -181,6 +247,7 @@ def build():
                 + "<h1>Privacy policy</h1>" + md(open(pv, encoding="utf-8").read()) + FOOT.format(year=year))
         open(os.path.join(ROOT, "site", "privacy.html"), "w", encoding="utf-8").write(page)
     build_templates(posts, year)
+    build_gis(year)
     build_pin_feeds()
     build_sitemap(posts)
     print(f"built {len(posts)} posts -> {OUT}")
@@ -244,6 +311,53 @@ def build_templates(posts, year):
     open(os.path.join(TPL, "index.html"), "w", encoding="utf-8").write(idx)
 
 
+def build_gis(year):
+    spec_f = os.path.join(ROOT, "content", "gis_services.json")
+    if not os.path.exists(spec_f):
+        return
+    g = json.load(open(spec_f, encoding="utf-8"))
+    out = os.path.join(ROOT, "site", "gis")
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    os.makedirs(os.path.join(out, "img"))
+    src = os.path.join(ROOT, "content", "gis")
+    for f in os.listdir(src) if os.path.isdir(src) else []:
+        shutil.copy(os.path.join(src, f), os.path.join(out, "img", f))
+    url = BASE + "/gis/"
+    gal = "".join(f'<figure><a href="/gis/img/{k}.jpg"><img src="/gis/img/{k}.jpg" alt="{html.escape(c)}" loading="lazy"></a>'
+                  f'<figcaption>{html.escape(c)}</figcaption></figure>' for k, c in g["gallery"])
+    groups = "".join(f'<h2>{html.escape(gr["name"])}</h2><div class="svc">' + "".join(
+        f'<div class="sv"><h3>{html.escape(a)}</h3><p>{html.escape(b)}</p></div>' for a, b in gr["items"]) + "</div>" for gr in g["groups"])
+    faq = [("What do I receive?", "Maps as high-resolution images and PDF, the GIS data (GeoPackage or shapefile), the tables behind the maps and a short method note with sources."),
+           ("Which software do you use?", g["tools"] + "."),
+           ("Can you work with our data and standards?", "Yes: your CAD, survey and site data, your coordinate system and your report template."),
+           ("How do we start?", "A free 20-minute call, then a fixed written quote within one working day.")]
+    schema = ld({"@context": "https://schema.org", "@graph": [
+        {"@type": "Service", "name": g["title"], "serviceType": "GIS mapping and spatial analysis", "description": g["description"],
+         "provider": PERSON, "areaServed": "Worldwide", "url": url},
+        {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
+        {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                                                        {"@type": "ListItem", "position": 2, "name": "GIS services", "item": url}]}]})
+    css = ('<style>.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:22px 0}'
+           '.gal figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}'
+           '.gal img{width:100%;display:block}.gal figcaption{padding:10px 12px;font-size:.9em;font-weight:600;color:var(--deep)}'
+           '.svc{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:12px 0 8px}'
+           '.sv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.sv h3{margin:0 0 6px;font-size:1.02em;color:var(--deep)}'
+           '.sv p{margin:0;font-size:.93em;color:var(--mute)}main{max-width:1100px}</style>')
+    page = (head(extra=schema + css, title=html.escape(g["title"]) + " | Rasool Bux Khoso", desc=html.escape(g["description"]), url=url,
+                 img=f"{BASE}/gis/img/{g['gallery'][0][0]}.jpg", ogtype="website", base=BASE, css=CSS)
+            + f'<article><p class="meta">Services · GIS</p><h1>{html.escape(g["title"])}</h1><p>{html.escape(g["intro"])}</p>'
+            + '<div class="cta"><a class="btn" href="/#contact">Free 20-min call</a><a class="btn b2" href="mailto:info@rasoolbuxkhoso.com?subject=GIS%20project">Email your project</a></div>'
+            + '<h2>Recent examples</h2><p class="meta">Click a map to open it full size. Examples marked as method demonstrations use synthetic layers; boundaries and public datasets are real.</p>'
+            + f'<div class="gal">{gal}</div>' + groups
+            + f'<h2>Tools and data</h2><p>{html.escape(g["tools"])}.</p><h2>Questions</h2>'
+            + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in faq)
+            + '<div class="cta"><strong>Have a site, a route or a portfolio to map?</strong> Send the location and the question you need answered; '
+            + 'you get a fixed written quote within one working day.<br><a class="btn" href="/#contact">Start with a free call</a></div></article>'
+            + FOOT.format(year=year))
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
+
+
 BOARDS = {"carbon-esg": ["ghg", "vsme"], "hse-iso": ["hse", "iso"], "planning": ["dcma", "bundle"], "business": ["sbcc"]}
 
 
@@ -252,18 +366,16 @@ def build_pin_feeds():
     if not os.path.exists(log_f):
         return
     log = json.load(open(log_f, encoding="utf-8"))
-    src = os.path.join(ROOT, "content", "pins", "img")
-    dst = os.path.join(OUT, "pins", "img")
-    os.makedirs(dst, exist_ok=True)
-    for f in os.listdir(src) if os.path.isdir(src) else []:
-        shutil.copy(os.path.join(src, f), os.path.join(dst, f))
+    os.makedirs(os.path.join(OUT, "pins"), exist_ok=True)
+    # pin images live on the 'pin-images' branch (today and yesterday); only list pins whose image is still published
+    recent = str(dt.date.today() - dt.timedelta(days=1))
     slug = {p["key"]: p["slug"] for p in PRODUCTS}
     for board, keys in BOARDS.items():
         items = []
-        for l in [l for l in log if l["key"] in keys and l.get("image")][-60:]:
+        for l in [l for l in log if l["key"] in keys and l.get("image") and l["date"] >= recent][-120:]:
             link = f"{BASE}/templates/{slug[l['key']]}/?utm_source=pinterest&utm_medium=pin&utm_content={l['id']}"
             img = f"{BASE}/blog/pins/img/{l['image']}"
-            when = dt.datetime.strptime(l["date"], "%Y-%m-%d").replace(hour=7, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=int(l["id"][-2:]) * 37)
+            when = dt.datetime.strptime(l["date"], "%Y-%m-%d").replace(hour=7, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=(int(l["id"][6:]) * 13) % 900)
             desc = html.escape(f'<img src="{img}" alt="{html.escape(l.get("alt") or l["title"])}"/><p>{html.escape(l.get("description") or l["title"])}</p>')
             items.append(f"<item><title>{html.escape(l['title'])}</title><link>{html.escape(link)}</link>"
                          f"<guid isPermaLink=\"false\">rbk-pin-{l['id']}</guid>"
@@ -281,6 +393,7 @@ def build_sitemap(posts):
     urls = [(BASE + "/", None, "1.0"), (BASE + "/blog/", posts[0]["dt"].strftime("%Y-%m-%d") if posts else None, "0.8"),
             (BASE + "/templates/", None, "0.9")]
     urls += [(f"{BASE}/templates/{p['slug']}/", None, "0.9") for p in PRODUCTS]
+    urls += [(BASE + "/gis/", None, "0.9")]
     urls += [(f"{BASE}/blog/{p['slug']}/", (p.get("updated") or p["dt"].strftime("%Y-%m-%d")).strip(), "0.7") for p in posts]
     urls += [(BASE + "/privacy.html", None, "0.2")]
     today = dt.date.today().isoformat()

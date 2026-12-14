@@ -18,6 +18,7 @@ PRODUCTS = {
     "hse": ("HSE Incident Register & KPI Dashboard", "https://payhip.com/b/S9IRP"),
     "iso": ("ISO 14001 Aspects & Legal Register", "https://payhip.com/b/TYISD"),
     "bundle": ("Compliance & Planning Toolkit (all 5)", "https://payhip.com/b/xLKG4"),
+    "gis": ("GIS mapping and spatial analysis services", "/gis/"),
 }
 
 
@@ -84,7 +85,8 @@ Return ONLY a JSON object, no code fence:
     key = post.get("product") if post.get("product") in PRODUCTS else "bundle"
     pname, purl = PRODUCTS[key]
     img = f"pin_{slug}.jpg"
-    pin(post["title"], key, os.path.join(IMG, img))
+    from pinkit import article_pin
+    article_pin(post["title"], key, os.path.join(IMG, img), post["body"])
     fm = (f"---\ntitle: {post['title'].strip()}\nslug: {slug}\ndate: {today}\n"
           f"description: {post['description'].strip()}\nimage: {img}\nproduct: {purl}\nproduct_name: {pname}\n---\n")
     with open(os.path.join(POSTS, f"{today}-{slug}.md"), "w", encoding="utf-8") as f:

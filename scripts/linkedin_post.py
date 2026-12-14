@@ -93,7 +93,7 @@ def latest_unshared(log):
         g = lambda k: (re.search(rf"^{k}:\s*(.+)$", s, re.M) or [None, ""])[1].strip()
         if g("slug") and g("slug") not in log["shared_slugs"]:
             items.append({"slug": g("slug"), "title": g("title"), "description": g("description"),
-                          "image": g("image"), "body": s.split("---", 2)[-1][:3500]})
+                          "image": g("image"), "product": g("product"), "body": s.split("---", 2)[-1][:3500]})
     return items[0] if items else None
 
 
@@ -129,6 +129,41 @@ Recent posts (do not repeat their hooks or angles):\n{recent_txt}\n{rules}""")
     return claude(f"""You write LinkedIn posts for this professional:\n{about}\n
 Write a standalone practical tip post on ONE topic from this list (pick one not covered recently):\n{topics}\n
 No links. Recent posts (avoid repeating):\n{recent_txt}\n{rules}""")
+
+
+PAYHIP_KEY = {"2vCKd": "ghg", "Sp3Fa": "vsme", "B7fAa": "dcma", "S9IRP": "hse", "TYISD": "iso", "xLKG4": "bundle"}
+
+
+def make_visual(text, article):
+    """Ask Claude for an infographic spec that shows what the post says, then draw it (scripts/postcard.py)."""
+    import postcard
+    key = None
+    if article:
+        m = re.search(r"payhip\.com/b/(\w+)", article.get("product", "") or "")
+        key = PAYHIP_KEY.get(m.group(1)) if m else None
+    raw = claude(f"""Turn this LinkedIn post into ONE infographic that shows its core idea visually.
+Post:\n{text}\n
+Return ONLY JSON: {{"type": one of checklist|steps|comparison|mistake_fix|formula|key_points,
+"title": headline max 55 chars (not the same as the post's first line, but the same idea),
+"subtitle": optional context max 70 chars or "",
+"items": 3-5 short lines max 60 chars each (for formula: the calculation lines, last line = result; empty for comparison/mistake_fix),
+"left": {{"label": "...", "items": [2-3 lines]}} and "right": {{"label": "...", "items": [2-3 lines]}} only for comparison/mistake_fix,
+"key": the topic area, one of ghg (carbon/GHG), vsme (ESG reporting/CSRD), dcma (P6/scheduling), hse (safety), iso (ISO 14001/45001), gis (GIS/mapping), bundle (other)}}
+Use only facts and numbers that are in the post. No prices.""")
+    try:
+        spec = json.loads(re.search(r"\{.*\}", raw, re.S).group(0), strict=False)
+    except Exception as e:
+        print("visual spec failed:", e)
+        return None
+    if key:
+        spec["key"] = key
+    out = "/tmp/li_visual.jpg"
+    try:
+        postcard.render(spec, out)
+    except Exception as e:
+        print("visual render failed:", e)
+        return None
+    return out, spec.get("title", "")
 
 
 def upload_image(urn, path):
@@ -171,7 +206,13 @@ def main():
     body = {"author": urn, "commentary": text, "visibility": "PUBLIC",
             "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
             "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False}
-    if article and article["image"] and os.path.exists(os.path.join(IMG, article["image"])):
+    vis = make_visual(text, article)
+    if vis:
+        img = upload_image(urn, vis[0])
+        if img:
+            body["content"] = {"media": {"id": img, "title": (vis[1] or (article or {}).get("title", ""))[:200],
+                                         "altText": (vis[1] or "Infographic")[:300]}}
+    elif article and article["image"] and os.path.exists(os.path.join(IMG, article["image"])):
         img = upload_image(urn, os.path.join(IMG, article["image"]))
         if img:
             body["content"] = {"media": {"id": img, "title": article["title"][:200], "altText": article["title"][:300]}}

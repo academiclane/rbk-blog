@@ -1,39 +1,48 @@
 #!/usr/bin/env python3
 """Daily Pinterest pin factory (runs in GitHub Actions, no laptop needed).
 
-Makes PINS_PER_DAY new pins (default 15) as fresh variations of the shop listings: new headline, angle,
-kicker, call to action, description and design (dark or light, varied background). Each pin links to the
-product page on rasoolbuxkhoso.com/templates/<slug>/ with utm tags, so visits per pin variant are measured.
+Each day it makes N pins (ramping up to PINS_TARGET, default 100) as fresh variations of the shop listings.
+Every pin shows a REAL screenshot of the template (scripts/pinkit.py) in one of five layouts, with a new
+headline, angle, label, checklist points and call to action. Each pin links to its product page on
+rasoolbuxkhoso.com/templates/<slug>/ with utm tags, so visits per pin are measured.
 
-Learning: before writing, it reads which products and which pin variants brought visits and shop clicks
-(cookieless counts from the site) and gives more pins to what works, while every product keeps at least one
-pin a day so new angles keep being tested.
+Learning: before writing, it reads which products, layouts and pin variants brought visits and shop clicks
+(cookieless counts from the site). Products and layouts that work get more pins; every product and layout keeps
+a minimum share so new angles keep being tested.
 
-Output: content/pins/img/*.jpg and content/pins/log.json. blog.py turns the log into the RSS feeds
-/blog/pins/<board>.xml that Pinterest auto-publishes (each feed to its own board).
+Images are written to content/pins/img (not committed to main). The workflow publishes them on the
+'pin-images' branch, and the site installer copies them to /blog/pins/img. content/pins/log.json (committed)
+is what blog.py turns into the RSS feeds that Pinterest auto-publishes.
 """
 import collections, csv, datetime as dt, json, os, random, re, subprocess, sys, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import visuals  # noqa: E402
+import pinkit  # noqa: E402
 
 PRODUCTS = json.load(open(os.path.join(ROOT, "content", "products.json"), encoding="utf-8"))
 PDIR = os.path.join(ROOT, "content", "pins")
 IMG = os.path.join(PDIR, "img")
 LOG = os.path.join(PDIR, "log.json")
-N = int(os.environ.get("PINS_PER_DAY", "15"))
 TODAY = dt.date.today()
-KEEP_DAYS = 30
+TARGET = int(os.environ.get("PINS_TARGET", "100"))
+START, STEP = 40, 15          # ramp: 40, 55, 70, 85, 100 ... protects a young account from spam flags
+LAYOUTS = ["window", "checklist", "zoom", "question", "steps"]
+LOG_DAYS = 45
 
 
 def load_log():
     return json.load(open(LOG, encoding="utf-8")) if os.path.exists(LOG) else []
 
 
-def performance():
-    """visits per product page and per pin variant over 30 days (source = pinterest preferred)."""
+def todays_count(log):
+    days = sorted({l["date"] for l in log if l["date"] < str(TODAY)})
+    n = START + STEP * len(days[-30:])
+    return min(TARGET, n) if not os.environ.get("PINS_PER_DAY") else int(os.environ["PINS_PER_DAY"])
+
+
+def performance(log):
     url = "https://rasoolbuxkhoso.com/_hooks/t.php?e=hits&d=" + str(TODAY - dt.timedelta(days=30))
     prod, var, clicks = collections.Counter(), collections.Counter(), collections.Counter()
     try:
@@ -50,67 +59,83 @@ def performance():
             m2 = re.match(r"^/out/(payhip\.com|rbktoolkits\.gumroad\.com)(.*)$", r["path"])
             if m2:
                 for p in PRODUCTS:
-                    if p["payhip"].endswith(m2.group(2)) or p["gumroad"].endswith(m2.group(2)):
+                    if (p["payhip"] and p["payhip"].endswith(m2.group(2))) or p["gumroad"].endswith(m2.group(2)):
                         clicks[p["key"]] += n
     except Exception as e:
         print("no performance data:", e)
-    return prod, var, clicks
+    lay = collections.Counter()
+    by_id = {l["id"]: l for l in log}
+    for vid, n in var.items():
+        if vid in by_id:
+            lay[by_id[vid].get("layout", "window")] += n
+    return prod, var, clicks, lay
 
 
-def allocate(prod, clicks):
-    keys = [p["key"] for p in PRODUCTS]
-    alloc = {k: 1 for k in keys}  # exploration floor
-    rest = N - len(keys)
-    score = {k: 1 + prod[k] + 5 * clicks[k] for k in keys}
-    tot = sum(score.values())
+def allocate(n, weights, floor=1):
+    keys = list(weights)
+    alloc = {k: floor for k in keys}
+    rest = max(0, n - floor * len(keys))
+    tot = sum(weights.values())
     for k in keys:
-        alloc[k] += int(rest * score[k] / tot)
-    k_sorted = sorted(keys, key=lambda k: -score[k])
+        alloc[k] += int(rest * weights[k] / tot)
+    order = sorted(keys, key=lambda k: -weights[k])
     i = 0
-    while sum(alloc.values()) < N:
-        alloc[k_sorted[i % len(k_sorted)]] += 1
+    while sum(alloc.values()) < n:
+        alloc[order[i % len(order)]] += 1
         i += 1
     return alloc
 
 
-def write_variants(alloc, log, var):
-    recent = [f"{l['key']}: {l['title']}" for l in log[-120:]]
-    best = [f"{l['key']}: {l['title']} -> {var[l['id']]} visits" for l in log if var.get(l["id"])]
-    best = sorted(best, key=lambda s: -int(s.rsplit("-> ", 1)[1].split()[0]))[:15]
+def write_batch(alloc, log, var, batch_no):
+    recent = [f"{l['key']}: {l['title']}" for l in log[-300:]]
+    best = sorted(((var[l["id"]], f"{l['key']} [{l.get('layout', '?')}]: {l['title']}") for l in log if var.get(l["id"])), reverse=True)[:15]
     prods = [{k: p[k] for k in ("key", "title", "description", "keywords")} | {"details": re.sub("<[^>]+>", " ", p["body_html"])[:700]}
-             for p in PRODUCTS]
+             for p in PRODUCTS if p["key"] in alloc]
+    n = sum(alloc.values())
     prompt = f"""You are the Pinterest marketing lead for RBK Toolkits (Excel templates by an ESG, HSE and project-controls consultant).
-Write {N} NEW Pinterest pins as variations of these shop listings. Pins per product: {json.dumps(alloc)}.
+Write {n} NEW Pinterest pins (batch {batch_no}) as variations of these shop listings. Pins per product: {json.dumps(alloc)}.
 
 PRODUCTS:
 {json.dumps(prods, ensure_ascii=False)}
 
-RECENT PIN TITLES (do not repeat or closely paraphrase):
-{chr(10).join(recent[-80:]) or '(none yet)'}
+RECENT PIN TITLES (never repeat or closely paraphrase any of these):
+{chr(10).join(recent[-150:]) or '(none yet)'}
 
-BEST PERFORMING PIN TITLES SO FAR (learn from their angle and wording, do not copy):
-{chr(10).join(best) or '(no data yet: test varied angles)'}
+BEST PERFORMING PINS SO FAR (learn from their angle and wording, do not copy):
+{chr(10).join(t for _, t in best) or '(no data yet: test varied angles)'}
 
-Rules: each pin a different angle (pain point, outcome, how-to, checklist, mistake to avoid, who it is for, time saved,
-audit/deadline, comparison, question). Titles 6-12 words, concrete, searchable keywords people type on Pinterest and Google.
-Only claim what the product details say. No prices, no discounts, no fake numbers or testimonials.
-Return ONLY a JSON array of objects: {{"key": product key, "title": pin headline (max 70 chars),
-"kicker": 1-3 word label in capitals, "cta": call to action max 28 chars (e.g. "See the Excel template"),
-"description": 200-400 characters, natural language with 3-5 relevant keywords, ending with a soft call to action,
+Each pin must use a different angle: pain point, outcome, how-to, checklist, mistake to avoid, who it is for, audit or deadline,
+comparison, question, step-by-step, myth vs fact, quick win. Titles 5-11 words, concrete, with words people type into
+Pinterest and Google search. Only claim what the product details say. No prices, discounts, fake numbers or testimonials.
+Return ONLY a JSON array of objects:
+{{"key": product key, "layout": one of {LAYOUTS} (pick the one that suits the angle: checklist for lists of checks,
+steps for how-to, question for question titles, zoom or window for showcasing the sheet),
+"title": headline (max 64 chars; for layout question it must be a question),
+"kicker": 1-3 word label, "points": 3 or 4 short lines (max 44 chars each) that are checks, steps or benefits matching the layout,
+"cta": call to action (max 26 chars), "description": 200-400 characters with 3-5 relevant keywords ending with a soft call to action,
 "alt": short image alt text}}"""
-    r = subprocess.run(["claude", "-p", prompt, "--output-format", "text"], capture_output=True, text=True, timeout=900)
+    r = subprocess.run(["claude", "-p", prompt, "--output-format", "text"], capture_output=True, text=True, timeout=1200)
     m = re.search(r"\[.*\]", r.stdout or "", re.S)
     if r.returncode != 0 or not m:
-        sys.exit("pin writer failed: " + (r.stderr or r.stdout)[-1200:])
-    items = json.loads(m.group(0), strict=False)
+        print("pin writer failed: " + (r.stderr or r.stdout)[-800:])
+        return []
+    try:
+        items = json.loads(m.group(0), strict=False)
+    except Exception as e:
+        print("bad JSON from pin writer:", e)
+        return []
     keys = {p["key"] for p in PRODUCTS}
-    clean = []
+    seen = {l["title"].lower() for l in log}
+    out = []
     for it in items:
-        if it.get("key") in keys and it.get("title"):
-            if re.search(r"[€$£]\s?\d|\d+\s?%\s?off|discount", (it.get("title", "") + it.get("description", "")), re.I):
-                continue
-            clean.append(it)
-    return clean[:N]
+        t = str(it.get("title", "")).strip()
+        if it.get("key") not in keys or not t or t.lower() in seen:
+            continue
+        if re.search(r"[€$£]\s?\d|\d+\s?%\s?off|discount", t + str(it.get("description", "")), re.I):
+            continue
+        seen.add(t.lower())
+        out.append(it)
+    return out
 
 
 def main():
@@ -119,31 +144,50 @@ def main():
     if any(l["date"] == str(TODAY) for l in log) and not os.environ.get("FORCE_PINS"):
         print("pins already made today")
         return
-    prod, var, clicks = performance()
-    alloc = allocate(prod, clicks)
-    print("allocation:", alloc)
-    items = write_variants(alloc, log, var)
+    n = todays_count(log)
+    prod, var, clicks, lay = performance(log)
+    weights = {p["key"]: 1 + prod[p["key"]] + 5 * clicks[p["key"]] for p in PRODUCTS}
+    alloc = allocate(n, weights, floor=max(1, n // 25))
+    print(f"making {n} pins; allocation:", alloc)
+    # batches of about 25 pins keep the writing quality high
+    items, batch, bno = [], {}, 1
+    for k, c in alloc.items():
+        while c > 0:
+            take = min(c, 25 - sum(batch.values()))
+            batch[k] = batch.get(k, 0) + take
+            c -= take
+            if sum(batch.values()) >= 25:
+                items += write_batch(batch, log + [{"id": "", "key": i["key"], "title": i["title"]} for i in items], var, bno)
+                batch, bno = {}, bno + 1
+    if batch:
+        items += write_batch(batch, log + [{"id": "", "key": i["key"], "title": i["title"]} for i in items], var, bno)
+    if not items:
+        sys.exit("no pins written")
+    # layout learning: keep every layout in play, favour what drives visits
+    lw = {l: 1 + lay[l] for l in LAYOUTS}
     rnd = random.Random(str(TODAY))
-    base = len(log)
-    for i, it in enumerate(items):
-        pid = f"{TODAY:%y%m%d}{i:02d}"
-        fn = f"{TODAY}-{i:02d}-{it['key']}.jpg"
-        style = "light" if rnd.random() < 0.45 else "dark"
-        visuals.pin(it["title"][:90], it["key"], os.path.join(IMG, fn), kicker=(it.get("kicker") or "")[:24].upper() or None,
-                    cta=(it.get("cta") or "See the Excel template")[:30], footer="rasoolbuxkhoso.com/templates",
-                    seed=base + i + 17, style=style)
-        from PIL import Image
-        Image.open(os.path.join(IMG, fn)).save(os.path.join(IMG, fn), "JPEG", quality=80, optimize=True, progressive=True)
-        log.append({"id": pid, "date": str(TODAY), "key": it["key"], "title": it["title"][:100], "kicker": it.get("kicker", ""),
-                    "description": it.get("description", "")[:480], "alt": it.get("alt", "")[:120], "image": fn, "style": style})
-    # keep a month of images in the repo (Pinterest keeps its own copy once the pin is created)
-    cutoff = str(TODAY - dt.timedelta(days=KEEP_DAYS))
-    for l in log:
-        if l["date"] < cutoff and l.get("image") and os.path.exists(os.path.join(IMG, l["image"])):
-            os.remove(os.path.join(IMG, l["image"]))
-            l["image"] = ""
+    made = 0
+    for i, it in enumerate(items[:n]):
+        layout = it.get("layout") if it.get("layout") in LAYOUTS else rnd.choices(LAYOUTS, weights=[lw[l] for l in LAYOUTS])[0]
+        if lay and rnd.random() < 0.25:      # some exploration toward better-performing layouts
+            layout = rnd.choices(LAYOUTS, weights=[lw[l] for l in LAYOUTS])[0]
+        pid = f"{TODAY:%y%m%d}{i:03d}"
+        fn = f"{TODAY}-{i:03d}-{it['key']}.jpg"
+        try:
+            pinkit.render({"key": it["key"], "layout": layout, "title": it["title"][:80], "kicker": it.get("kicker", ""),
+                           "points": it.get("points") or [], "cta": it.get("cta", ""), "seed": int(pid) % 100000},
+                          os.path.join(IMG, fn))
+        except Exception as e:
+            print("render failed:", e)
+            continue
+        log.append({"id": pid, "date": str(TODAY), "key": it["key"], "layout": layout, "title": it["title"][:100],
+                    "kicker": it.get("kicker", ""), "description": str(it.get("description", ""))[:480],
+                    "alt": str(it.get("alt", ""))[:120], "image": fn})
+        made += 1
+    cutoff = str(TODAY - dt.timedelta(days=LOG_DAYS))
+    log = [l for l in log if l["date"] >= cutoff]
     json.dump(log, open(LOG, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
-    print(f"made {len(items)} pins")
+    print(f"made {made} pins")
 
 
 if __name__ == "__main__":
