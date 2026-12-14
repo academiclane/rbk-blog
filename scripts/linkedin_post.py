@@ -134,7 +134,7 @@ Write a standalone practical tip post on ONE topic from this list (pick one not 
 No links. Recent posts (avoid repeating):\n{recent_txt}\n{rules}""")
 
 
-PAYHIP_KEY = {"2vCKd": "ghg", "Sp3Fa": "vsme", "B7fAa": "dcma", "S9IRP": "hse", "TYISD": "iso", "xLKG4": "bundle"}
+PAYHIP_KEY = {"2vCKd": "ghg", "Sp3Fa": "vsme", "B7fAa": "dcma", "S9IRP": "hse", "TYISD": "iso", "xLKG4": "bundle", "ged5o": "cbam", "fe3mu": "dma", "EmReA": "evm", "nKh3L": "hira"}
 
 
 def make_visual(text, article):

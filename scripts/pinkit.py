@@ -42,10 +42,16 @@ THEME = {   # jewel tone (dark backgrounds), secondary tone, label
     "bundle": ((30, 33, 40), (11, 13, 17), "THE COMPLETE TOOLKIT"),
     "sbcc":   ((10, 58, 62), (5, 24, 27), "SMALL BUSINESS"),
     "gis":    ((14, 42, 66), (6, 18, 30), "GIS & MAPPING"),
+    "cbam":   ((28, 48, 72), (10, 18, 30), "CBAM & TRADE"),
+    "dma":    ((12, 66, 74), (5, 26, 30), "CSRD / ESRS"),
+    "evm":    ((74, 50, 18), (30, 20, 8), "PROJECT CONTROLS"),
+    "hira":   ((110, 36, 14), (40, 13, 6), "HEALTH & SAFETY"),
 }
 NAMES = {"gis": "GIS map", "ghg": "GHG Inventory Calculator", "vsme": "VSME Report Workbook", "dcma": "DCMA 14-Point Schedule Check",
          "hse": "HSE Incident Register & KPIs", "iso": "ISO 14001 Aspects & Legal Register",
-         "bundle": "ESG, HSE & Planning Toolkit", "sbcc": "Small Business Command Center"}
+         "bundle": "ESG, HSE & Planning Toolkit", "sbcc": "Small Business Command Center",
+         "cbam": "CBAM Emissions & Certificate Calculator", "dma": "Double Materiality Assessment Workbook",
+         "evm": "Earned Value & S-Curve Tracker", "hira": "HSE Risk Assessment Register"}
 FONTFILE = {"serif": "DMSerifDisplay-Regular.ttf", "serif-i": "DMSerifDisplay-Italic.ttf"}
 _fc = {}
 
@@ -450,6 +456,10 @@ HOOKS = {   # honest, expert fallback hooks when a post has no hook of its own
     "bundle": ["Practical, audit-ready, built in the field.", "Tools a practising consultant uses.", "Less formatting. More decisions."],
     "sbcc": ["Know your numbers every Monday.", "Cash runway beats revenue as a signal.", "One sheet. Every number that matters."],
     "gis": ["Answer the site question before you buy.", "A map that supports a decision.", "Constraints first. Then the design."],
+    "cbam": ["Imports now carry a carbon price.", "Actual data usually beats defaults.", "Budget the 2026 CBAM cost now."],
+    "dma": ["Material means it changes decisions.", "Score impacts and risks separately.", "Your auditor will ask how you scored."],
+    "evm": ["Percent complete is not progress.", "SPI and CPI tell the truth early.", "Forecast the finish before the client does."],
+    "hira": ["PPE is the last line, not the first.", "Rate it before work starts.", "Residual risk is what you sign off."],
 }
 
 
@@ -469,25 +479,25 @@ def article_pin(title, key, out, body="", hook=""):
                    "seed": sum(map(ord, title))}, out)
 
 
-def hero_image(title, key, out, hook="", kicker="FREE GUIDE"):
+def hero_image(title, key, out, hook="", kicker="FREE GUIDE", size=(1200, 630)):
     """Blog hero and social share image, 1200x630 (1.91:1, the Open Graph size used by LinkedIn, Facebook and X).
     Left: hook, headline, author; right: drawn visual. Headline stays readable in a 550 px wide link preview."""
     global W, H
     key = key if key in THEME else "bundle"
     hook = hook or pick_hook(key, title)
     pw, ph = W, H
-    W, H = 1200, 630
+    W, H = size
     try:
         rnd = random.Random(sum(map(ord, title)))
         img = background(key, True, rnd)
     finally:
         W, H = pw, ph
-    w, h = 1200 * S, 630 * S
+    w, h = size[0] * S, size[1] * S
     d = ImageDraw.Draw(img)
     m = 22 * S
     d.rectangle([m, m, w - m, h - m], outline=GOLD + (150,), width=max(2, int(1.1 * S)))
     M = 64 * S
-    tw = 640 * S
+    tw = int(640 * S * size[0] / 1200)
     y = 70 * S
     d.rectangle([M, y - 17 * S, M + 34 * S, y + 17 * S], outline=GOLD + (255,), width=2 * S)
     d.text((M + 17 * S, y + 1 * S), "R", font=F("serif", 22), fill=GOLD + (255,), anchor="mm")
@@ -507,7 +517,33 @@ def hero_image(title, key, out, hook="", kicker="FREE GUIDE"):
     vh = min(h - 120 * S, visualkit.height_for(key, vx1 - vx0))
     vy = (h - vh) // 2
     visualkit.draw(img, key, (vx0, vy, vx1, vy + vh), rnd, dark=True, hint=title)
-    img.convert("RGB").resize((1200, 630), Image.LANCZOS).save(out, "JPEG", quality=88, progressive=True)
+    img.convert("RGB").resize(size, Image.LANCZOS).save(out, "JPEG", quality=88, progressive=True)
+
+
+def square_image(title, key, out, hook="", kicker="EXCEL TEMPLATE", size=1000):
+    """Square product thumbnail (shop grids: Gumroad, Payhip). Hook, headline, drawn visual."""
+    global W, H
+    key = key if key in THEME else "bundle"
+    hook = hook or pick_hook(key, title)
+    pw, ph = W, H
+    W, H = size, size
+    try:
+        rnd = random.Random(sum(map(ord, title)))
+        img = background(key, True, rnd)
+        d = ImageDraw.Draw(img)
+        frame(d, True)
+        header(d, kicker, True)
+        M = 68 * S
+        CW = W * S - 2 * M
+        y = _hook(d, M, 140 * S, hook, True, CW, size=34)
+        f, ls, sz = fit(d, title, CW, 3, sizes=(78, 72, 66, 60, 54))
+        y = lines_text(d, M, y, ls, f, IVORY + (255,), int(sz * 1.04 * S)) + 30 * S
+        import visualkit
+        vh = min(H * S - 60 * S - y, visualkit.height_for(key, CW))
+        visualkit.draw(img, key, (M, y, W * S - M, y + vh), rnd, dark=True, hint=title)
+    finally:
+        W, H = pw, ph
+    img.convert("RGB").resize((size, size), Image.LANCZOS).save(out, "JPEG", quality=90, progressive=True)
 
 
 # compatibility helpers used by older callers

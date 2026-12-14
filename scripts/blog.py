@@ -282,7 +282,9 @@ FAQ = [
 TPL_HOOK = {"ghg": "Scope 1, 2 and 3 totals from your own data.", "vsme": "The SME sustainability report, organised.",
             "dcma": "Score your P6 schedule against 14 checks.", "hse": "Incidents in. LTIFR and TRIR out.",
             "iso": "Aspects, significance and legal duties.", "bundle": "Five field-tested workbooks, one download.",
-            "sbcc": "Sales, cash and KPIs on one dashboard."}
+            "sbcc": "Sales, cash and KPIs on one dashboard.",
+            "cbam": "Budget the 2026 CBAM cost now.", "dma": "Material means it changes decisions.",
+            "evm": "SPI and CPI tell the truth early.", "hira": "Rate it before work starts."}
 
 
 def tpl_covers():
@@ -389,7 +391,7 @@ def build_gis(year):
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
 
 
-BOARDS = {"carbon-esg": ["ghg", "vsme"], "hse-iso": ["hse", "iso"], "planning": ["dcma", "bundle"], "business": ["sbcc"]}
+BOARDS = {"carbon-esg": ["ghg", "vsme", "cbam", "dma"], "hse-iso": ["hse", "iso", "hira"], "planning": ["dcma", "evm", "bundle"], "business": ["sbcc"]}
 
 
 # Pin images: installed on the site from the pin-images branch by deploy/pull.php.

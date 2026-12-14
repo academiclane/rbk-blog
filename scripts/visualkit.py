@@ -35,10 +35,12 @@ def F(name, px):
 
 
 TONE = {"ghg": (16, 64, 54), "vsme": (22, 43, 92), "dcma": (50, 26, 74), "hse": (92, 24, 30), "iso": (24, 62, 40),
-        "bundle": (30, 33, 40), "sbcc": (10, 58, 62), "gis": (14, 42, 66)}
+        "bundle": (30, 33, 40), "sbcc": (10, 58, 62), "gis": (14, 42, 66),
+        "cbam": (28, 48, 72), "dma": (12, 66, 74), "evm": (74, 50, 18), "hira": (110, 36, 14)}
 TITLE = {"ghg": "GHG inventory, tCO2e", "vsme": "VSME disclosure tracker", "dcma": "DCMA 14-point scorecard",
          "hse": "Safety KPIs, year to date", "iso": "Aspect significance", "bundle": "The toolkit, 5 workbooks",
-         "sbcc": "Business dashboard", "gis": "Map output"}
+         "sbcc": "Business dashboard", "gis": "Map output", "cbam": "CBAM cost estimate, 2026",
+         "dma": "Double materiality matrix", "evm": "S-curve and EVM status", "hira": "5x5 risk matrix"}
 
 
 def _shadow(img, box, r, blur, alpha, dy):
@@ -255,7 +257,97 @@ def _gis(img, d, box, u, tone, _cache={}):
     img.paste(m, (cx0, cy0))
 
 
+def _cbam(img, d, box, u, tone):
+    cx0, cy0, cx1, cy1 = box
+    tiles = [("Embedded tCO2e", "917"), ("Certificates", "326"), ("Est. cost", "EUR 25.2k")]
+    gap = 16 * u
+    tw = (cx1 - cx0 - 2 * gap) / 3
+    th = min(140 * u, (cy1 - cy0) * 0.5)
+    for i, (k, v) in enumerate(tiles):
+        x = cx0 + i * (tw + gap)
+        d.rounded_rectangle([x, cy0, x + tw, cy0 + th], int(12 * u), fill=(247, 244, 238))
+        d.text((x + 16 * u, cy0 + 28 * u), k, font=F("Medium", 18 * u), fill=MUTE, anchor="lm")
+        d.text((x + 16 * u, cy0 + th - 16 * u), v, font=F("serif", 46 * u), fill=tone, anchor="ls")
+    by0, base = cy0 + th + 34 * u, cy1 - 30 * u
+    if base - by0 > 70 * u:
+        vals = [("Q1", 2571), ("Q2", 15004), ("Q3", 7622), ("Q4", 0)]
+        bw = (cx1 - cx0) / 4
+        d.line([cx0, base, cx1, base], fill=LINE, width=max(1, int(2 * u)))
+        for i, (q, v) in enumerate(vals):
+            x = cx0 + i * bw + bw * 0.3
+            top = base - (base - by0) * v / 15004
+            if v:
+                d.rounded_rectangle([x, top, x + bw * 0.4, base], int(5 * u), fill=GOLD if v == 15004 else tone)
+            d.text((x + bw * 0.2, base + 16 * u), q, font=F("Medium", 17 * u), fill=MUTE, anchor="mm")
+
+
+def _dma(img, d, box, u, tone):
+    cx0, cy0, cx1, cy1 = box
+    sz = min(cx1 - cx0 - 260 * u, cy1 - cy0 - 30 * u)
+    gx, gy = cx0 + 30 * u, cy0
+    d.rectangle([gx, gy, gx + sz, gy + sz], outline=LINE, width=max(1, int(2 * u)))
+    t = 3 / 5
+    d.rectangle([gx + sz * t, gy, gx + sz, gy + sz * (1 - t)], fill=(255, 238, 228))
+    d.line([gx + sz * t, gy, gx + sz * t, gy + sz], fill=GOLD, width=max(1, int(2 * u)))
+    d.line([gx, gy + sz * (1 - t), gx + sz, gy + sz * (1 - t)], fill=GOLD, width=max(1, int(2 * u)))
+    pts = [(3.2, 3.67, 1), (0.5, 3.67, 1), (0.6, 4.33, 1), (1.8, 0.4, 0), (0.4, 1.67, 0), (4.1, 2.2, 1), (2.4, 2.1, 0)]
+    for fx, ix, mat in pts:
+        x, y = gx + sz * fx / 5, gy + sz * (1 - ix / 5)
+        r = 11 * u
+        d.ellipse([x - r, y - r, x + r, y + r], fill=tone if mat else (200, 196, 188))
+    d.text((gx + sz / 2, gy + sz + 18 * u), "Financial materiality", font=F("Medium", 16 * u), fill=MUTE, anchor="mm")
+    tx = gx + sz + 40 * u
+    rows = [("Material topics", "3"), ("IROs assessed", "6"), ("Threshold", "3.0")]
+    _rows(d, (tx, cy0, cx1, cy0 + min(sz, 240 * u)), u, [(a, b, None) for a, b in rows], size=21)
+
+
+def _evm(img, d, box, u, tone):
+    cx0, cy0, cx1, cy1 = box
+    chips = [("SPI", "0.79", "FAIL"), ("CPI", "0.90", "FAIL")]
+    x = cx0
+    for k, v, st in chips:
+        d.text((x, cy0 + 20 * u), k, font=F("Medium", 20 * u), fill=MUTE, anchor="lm")
+        d.text((x + 52 * u, cy0 + 20 * u), v, font=F("serif", 38 * u), fill=RED, anchor="lm")
+        x += 210 * u
+    d.text((cx1, cy0 + 20 * u), "EAC  EUR 5.65m", font=F("SemiBold", 22 * u), fill=INK, anchor="rm")
+    gx0, gy0, gx1, gy1 = cx0, cy0 + 60 * u, cx1, cy1 - 10 * u
+    d.line([gx0, gy1, gx1, gy1], fill=LINE, width=max(1, int(2 * u)))
+    pv = [0.01, 0.11, 0.24, 0.36, 0.53, 0.70, 0.80, 0.87, 0.93, 0.97, 0.99, 1.0]
+    ev = [0.014, 0.08, 0.23, 0.37, 0.46, 0.55]
+    ac = [0.014, 0.077, 0.22, 0.37, 0.51, 0.61]
+    def path(vals, col, w):
+        n = len(pv) - 1
+        p = [(gx0 + (gx1 - gx0) * i / n, gy1 - (gy1 - gy0) * v) for i, v in enumerate(vals)]
+        d.line(p, fill=col, width=max(2, int(w * u)), joint="curve")
+    path(pv, (190, 186, 178), 5)
+    path(ac, RED, 5)
+    path(ev, tone, 6)
+    for i, (lab, col) in enumerate([("Planned", (190, 186, 178)), ("Earned", tone), ("Actual cost", RED)]):
+        lx = gx0 + i * 170 * u
+        d.rounded_rectangle([lx, gy0 + 6 * u, lx + 22 * u, gy0 + 16 * u], int(3 * u), fill=col)
+        d.text((lx + 30 * u, gy0 + 11 * u), lab, font=F("Medium", 16 * u), fill=MUTE, anchor="lm")
+
+
+def _hira(img, d, box, u, tone):
+    cx0, cy0, cx1, cy1 = box
+    sz = min(cy1 - cy0 - 20 * u, (cx1 - cx0) * 0.55)
+    cell = sz / 5
+    cols = {"L": (198, 239, 206), "M": (255, 235, 156), "H": (248, 203, 173), "E": (224, 102, 102)}
+    for li in range(5):
+        L = 5 - li
+        for s in range(1, 6):
+            v = L * s
+            b = "L" if v <= 4 else "M" if v <= 9 else "H" if v <= 16 else "E"
+            x, y = cx0 + (s - 1) * cell, cy0 + li * cell
+            d.rectangle([x, y, x + cell - 3 * u, y + cell - 3 * u], fill=cols[b])
+            d.text((x + cell / 2, y + cell / 2), str(v), font=F("SemiBold", 20 * u), fill=INK, anchor="mm")
+    tx = cx0 + sz + 40 * u
+    rows = [("Extreme risks before", "1", "FAIL"), ("Extreme after", "0", "PASS"), ("Open actions", "3", None), ("Overdue", "1", None)]
+    _rows(d, (tx, cy0, cx1, cy0 + sz), u, rows, size=20)
+
+
 def height_for(key, width):
     """Natural card height for a visual at this card width."""
     u = width / 860.0
-    return int({"dcma": 560, "ghg": 470, "hse": 520, "iso": 440, "vsme": 520, "sbcc": 480, "bundle": 520, "gis": 560}.get(key, 500) * u)
+    return int({"dcma": 560, "ghg": 470, "hse": 520, "iso": 440, "vsme": 520, "sbcc": 480, "bundle": 520, "gis": 560,
+            "cbam": 480, "dma": 470, "evm": 470, "hira": 470}.get(key, 500) * u)

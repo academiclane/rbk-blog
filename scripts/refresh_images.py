@@ -10,7 +10,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from pinkit import article_pin, hero_image  # noqa: E402
 
-KEYS = {"2vCKd": "ghg", "Sp3Fa": "vsme", "B7fAa": "dcma", "S9IRP": "hse", "TYISD": "iso", "xLKG4": "bundle"}
+KEYS = {"2vCKd": "ghg", "Sp3Fa": "vsme", "B7fAa": "dcma", "S9IRP": "hse", "TYISD": "iso", "xLKG4": "bundle", "ged5o": "cbam", "fe3mu": "dma", "EmReA": "evm", "nKh3L": "hira"}
 POSTS = os.path.join(ROOT, "content", "posts")
 IMG = os.path.join(ROOT, "content", "img")
 
