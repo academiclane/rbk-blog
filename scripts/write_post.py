@@ -71,7 +71,9 @@ SEO (the site must rank on Google, so write for search intent, not for search en
   and once to the matching template page /templates/ (no price).
 
 Return ONLY a JSON object, no code fence:
-{{"title": "...", "slug": "lowercase-words-with-hyphens", "description": "one sentence, max 160 chars", "product": "<product key>", "body": "markdown body"}}"""
+{{"title": "...", "slug": "lowercase-words-with-hyphens", "description": "one sentence, max 160 chars",
+"hook": "a short expert line shown above the title on the article images (max 44 chars): a sharp insight or stake, not clickbait, not a question",
+"product": "<product key>", "body": "markdown body"}}"""
     prompt += strategy_note()
     res = subprocess.run(["claude", "-p", prompt, "--output-format", "text", "--allowedTools", "WebSearch,WebFetch"], capture_output=True, text=True, timeout=1200)
     if res.returncode != 0:
@@ -85,10 +87,13 @@ Return ONLY a JSON object, no code fence:
     key = post.get("product") if post.get("product") in PRODUCTS else "bundle"
     pname, purl = PRODUCTS[key]
     img = f"pin_{slug}.jpg"
-    from pinkit import article_pin
-    article_pin(post["title"], key, os.path.join(IMG, img), post["body"])
+    hook = re.sub(r"\s+", " ", str(post.get("hook", ""))).strip()[:60]
+    hero = f"hero_{slug}.jpg"
+    from pinkit import article_pin, hero_image
+    article_pin(post["title"], key, os.path.join(IMG, img), post["body"], hook=hook)
+    hero_image(post["title"], key, os.path.join(IMG, hero), hook=hook)
     fm = (f"---\ntitle: {post['title'].strip()}\nslug: {slug}\ndate: {today}\n"
-          f"description: {post['description'].strip()}\nimage: {img}\nproduct: {purl}\nproduct_name: {pname}\n---\n")
+          f"description: {post['description'].strip()}\nhook: {hook}\nimage: {img}\nhero: {hero}\nproduct: {purl}\nproduct_name: {pname}\n---\n")
     with open(os.path.join(POSTS, f"{today}-{slug}.md"), "w", encoding="utf-8") as f:
         f.write(fm + post["body"].strip() + "\n")
     print("wrote", slug)

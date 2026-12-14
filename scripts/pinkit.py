@@ -231,8 +231,8 @@ def header(d, kicker, dark):
     # monogram
     d.rectangle([x, y - 19 * S, x + 38 * S, y + 19 * S], outline=GOLD + (255,), width=2 * S)
     d.text((x + 19 * S, y + 1 * S), "R", font=F("serif", 26), fill=GOLD + (255,), anchor="mm")
-    spaced(d, (x + 54 * S, y), "RASOOL BUX KHOSO", F("Medium", 14), col + (235,), track=4)
-    spaced(d, (W * S - 70 * S, y), kicker[:28], F("Medium", 13), GOLD + (255,), track=4, anchor="r")
+    spaced(d, (x + 54 * S, y), "RASOOL BUX KHOSO", F("Medium", 17), col + (240,), track=4)
+    spaced(d, (W * S - 70 * S, y), kicker[:24], F("SemiBold", 16), GOLD + (255,), track=4, anchor="r")
 
 
 def hook_line(d, x, y, text, dark, width):
@@ -269,7 +269,7 @@ def stat_block(d, x, y, stat, dark):
     d.text((x, y + 70 * S), v, font=f, fill=GOLD + (255,), anchor="ls")
     vw = d.textlength(v, font=f)
     d.line([x + vw + 26 * S, y - 30 * S, x + vw + 26 * S, y + 64 * S], fill=GOLD + (140,), width=max(1, S))
-    lf = F("Light" if dark else "Regular", 27)
+    lf = F("Regular", 32)
     ls = wrap(d, lab, lf, W * S - x * 2 - vw - 60 * S)[:2]
     ly = y + 17 * S - (len(ls) - 1) * 19 * S
     for k, l in enumerate(ls):
@@ -280,9 +280,9 @@ def stat_block(d, x, y, stat, dark):
 def cta(d, y, text, dark):
     """Gold pill on dark; ink pill with gold text on ivory. Text letter-spaced, with an arrow."""
     text = text.upper()[:26]
-    f = F("SemiBold", 17)
+    f = F("SemiBold", 21)
     tw = sum(d.textlength(c, font=f) for c in text) + 3 * S * (len(text) - 1)
-    w, h = tw + 120 * S, 74 * S
+    w, h = tw + 130 * S, 84 * S
     x = (W * S - w) / 2
     bg, fg = (GOLD, INK) if dark else (INK, GOLD_LT)
     d.rounded_rectangle([x, y, x + w, y + h], h / 2, fill=bg + (255,))
@@ -290,7 +290,7 @@ def cta(d, y, text, dark):
     ax = x + w - 46 * S
     d.line([(ax - 14 * S, y + h / 2), (ax + 8 * S, y + h / 2)], fill=fg + (255,), width=2 * S)
     d.line([(ax, y + h / 2 - 8 * S), (ax + 8 * S, y + h / 2), (ax, y + h / 2 + 8 * S)], fill=fg + (255,), width=2 * S)
-    spaced(d, (W * S / 2, y + h + 40 * S), "RASOOLBUXKHOSO.COM", F("Regular", 13),
+    spaced(d, (W * S / 2, y + h + 42 * S), "RASOOLBUXKHOSO.COM", F("Medium", 16),
            (IVORY if dark else MUTE) + (190,), track=5, anchor="m")
 
 
@@ -316,126 +316,198 @@ def loupe(base, shot_path, centre, radius, rnd):
 LAYOUTS = ["window", "checklist", "zoom", "question", "steps"]
 
 
+def _visual(img, key, x0, y, x1, avail, dark, rnd, hint=""):
+    import visualkit
+    h = min(avail, visualkit.height_for(key, x1 - x0))
+    if h < 260 * S:
+        return y
+    yy = y + min((avail - h) // 2, 30 * S)
+    visualkit.draw(img, key, (x0, yy, x1, yy + h), rnd, dark=dark, hint=hint)
+    return yy + h
+
+
+def _points(d, x, y, items, dark, width, size=34, gap=22):
+    col = IVORY if dark else INK
+    for i, p in enumerate(items, 1):
+        d.text((x, y + 2 * S), f"{i:02d}", font=F("serif", size + 6), fill=GOLD + (255,))
+        f = F("Regular", size)
+        ls = wrap(d, p, f, width - 86 * S)[:2]
+        for k, l in enumerate(ls):
+            d.text((x + 84 * S, y + k * int(size * 1.3 * S)), l, font=f, fill=col + (250,))
+        y += max(int(size * 1.35 * S), len(ls) * int(size * 1.3 * S)) + gap * S
+        if i < len(items):
+            d.line([x + 84 * S, y - gap * S / 2, x + width, y - gap * S / 2], fill=GOLD + (80 if dark else 120,), width=max(1, S))
+    return y
+
+
+def _hook(d, x, y, text, dark, width, size=40):
+    if not text:
+        return y
+    f = F("serif-i", size)
+    ls = wrap(d, text, f, width)[:2]
+    for i, l in enumerate(ls):
+        d.text((x, y + i * int(size * 1.22 * S)), l, font=f, fill=(GOLD_LT if dark else (140, 106, 46)) + (255,))
+    return y + len(ls) * int(size * 1.22 * S) + 22 * S
+
+
 def render(spec, out):
+    """Pin, 1000x1500 (2:3, Pinterest's recommended ratio). Big serif headline readable in the grid,
+    a hook line, a clean drawn visual of the product output, 2-3 short points and one call to action."""
     key = spec.get("key", "bundle")
     key = key if key in THEME else "bundle"
     label = THEME[key][2]
     rnd = random.Random(spec.get("seed", 0))
     layout = spec.get("layout") if spec.get("layout") in LAYOUTS else rnd.choice(LAYOUTS)
-    shots = shots_for(key) or shots_for("bundle")
-    shot = shots[rnd.randrange(len(shots))]
-    title = (spec.get("title") or NAMES[key]).strip()
+    title = clean(spec.get("title") or NAMES[key])
     hook = clean(spec.get("hook") or "")[:60]
     kicker = (spec.get("kicker") or label).upper()
-    pts = [clean(p)[:60] for p in (spec.get("points") or []) if clean(p)][:4] or \
+    pts = [clean(p)[:48] for p in (spec.get("points") or []) if clean(p)][:3] or \
           ["Ready-made Excel workbook", "Formulas and checks built in", "Example rows show the format"]
     stat = spec.get("stat") if isinstance(spec.get("stat"), dict) else None
-    cta_t = (spec.get("cta") or "See the template")[:26]
-    dark = layout in ("window", "zoom", "steps")
-    if layout == "checklist":
-        dark = rnd.random() < 0.35
+    cta_t = (spec.get("cta") or "See the template")[:24]
+    dark = layout in ("window", "zoom", "steps") or (layout == "checklist" and rnd.random() < 0.4)
     img = background(key, dark, rnd)
     d = ImageDraw.Draw(img)
     frame(d, dark)
     header(d, kicker, dark)
-    M = 70 * S
+    M = 68 * S
     CW = W * S - 2 * M
     col = IVORY if dark else INK
-    y = 150 * S
+    y = 140 * S
+    bottom = (H - 215) * S             # top of the call-to-action area
 
-    if layout == "window":
-        y = hook_line(d, M, y, hook, dark, CW)
-        f, ls, sz = fit(d, title, CW, 3, sizes=(74, 68, 62, 56, 52, 48))
-        y = lines_text(d, M, y, ls, f, col + (255,), int(sz * 1.08 * S)) + 34 * S
-        ch = min(470 * S, card_h(shot, CW))
-        card(img, shot, (M, y, W * S - M, y + ch), dark, crop_top=rnd.random() * 0.2)
+    def head(y, sizes=(96, 90, 84, 78, 72, 66), lines=3):
+        f, ls, sz = fit(d, title, CW, lines, sizes=sizes)
+        return lines_text(d, M, y, ls, f, col + (255,), int(sz * 1.04 * S)) + 26 * S
+
+    if layout == "zoom":                     # visual first, then headline
+        y = _hook(d, M, y, hook, dark, CW)
+        y = _visual(img, key, M, y, W * S - M, 560 * S, dark, rnd, title) + 50 * S
         d = ImageDraw.Draw(img)
-        y += ch + 56 * S
-        if stat and y < (H - 420) * S:
-            y = stat_block(d, M, y + 20 * S, stat, dark)
-            pts = [p for p in pts if str(stat.get("value", "")) not in p] or pts
-        room = (H - 230) * S - y
-        n = max(1, min(3, int(room // (78 * S))))
-        numbered(d, M, y, pts[:n], dark, CW, size=24, gap=20, max_lines=1)
-
-    elif layout == "checklist":
-        y = hook_line(d, M, y, hook, dark, CW)
-        f, ls, sz = fit(d, title, CW, 3, sizes=(72, 66, 60, 54, 50, 46))
-        y = lines_text(d, M, y, ls, f, col + (255,), int(sz * 1.08 * S)) + 40 * S
-        for p in pts:
-            bx = 34 * S
-            d.rectangle([M, y, M + bx, y + bx], outline=GOLD + (255,), width=2 * S)
-            d.line([(M + 8 * S, y + 18 * S), (M + 15 * S, y + 25 * S), (M + 28 * S, y + 9 * S)], fill=GOLD + (255,), width=3 * S)
-            fz = F("Light" if dark else "Regular", 26)
-            ls2 = wrap(d, p, fz, CW - 60 * S)[:2]
-            for k, l in enumerate(ls2):
-                d.text((M + 58 * S, y - 2 * S + k * 36 * S), l, font=fz, fill=col + (240,))
-            y += max(54 * S, len(ls2) * 36 * S) + 18 * S
-            d.line([M, y - 10 * S, W * S - M, y - 10 * S], fill=GOLD + (60 if dark else 90,), width=max(1, S))
-        y += 22 * S
-        ch = (H - 250) * S - y
-        if ch > 230 * S:
-            place(img, shot, M + 50 * S, y, W * S - M - 50 * S, ch, dark)
-            d = ImageDraw.Draw(img)
-
-    elif layout == "zoom":
-        y = hook_line(d, M, y, hook, dark, CW)
-        ch = max(380 * S, min(540 * S, card_h(shot, CW - 60 * S)))
-        card(img, shot, (M, y, W * S - M - 60 * S, y + ch), dark)
-        loupe(img, shot, (W * S - M - 120 * S, y + ch - 40 * S), 150 * S, rnd)
-        d = ImageDraw.Draw(img)
-        y += ch + 150 * S
-        f, ls, sz = fit(d, title, CW, 3, sizes=(66, 60, 56, 52, 48, 44))
-        y = lines_text(d, M, y, ls, f, col + (255,), int(sz * 1.08 * S)) + 26 * S
-        room = (H - 240) * S - y
-        n = max(0, min(2, int(room // (72 * S))))
-        if n:
-            numbered(d, M, y, pts[:n], dark, CW, size=23, gap=16, max_lines=1)
-
+        y = head(y, sizes=(84, 78, 72, 66, 60))
+        if bottom - y > 90 * S:
+            _points(d, M, y, pts[:1], dark, CW, size=32)
     elif layout == "question":
-        f, ls, sz = fit(d, title, CW - 40 * S, 4, sizes=(88, 80, 72, 66, 60, 54))
-        y = lines_text(d, M, y + 10 * S, ls, f, col + (255,), int(sz * 1.06 * S)) + 26 * S
-        y = hook_line(d, M, y, hook or "The answer fits in one workbook.", dark, CW) + 6 * S
-        y = numbered(d, M, y, pts[:3], dark, CW, size=24, gap=18, max_lines=1) + 6 * S
-        ch = (H - 250) * S - y
-        if ch > 220 * S:
-            place(img, shot, M, y, W * S - M, ch, dark)
-            d = ImageDraw.Draw(img)
-
-    else:  # steps
-        y = hook_line(d, M, y, hook, dark, CW)
-        f, ls, sz = fit(d, title, CW, 3, sizes=(70, 64, 58, 54, 50, 46))
-        y = lines_text(d, M, y, ls, f, col + (255,), int(sz * 1.08 * S)) + 40 * S
+        y = head(y + 10 * S, sizes=(104, 96, 90, 84, 78, 72), lines=4)
+        y = _hook(d, M, y, hook or "The answer fits in one workbook.", dark, CW)
+        y = _visual(img, key, M, y + 6 * S, W * S - M, min(500 * S, bottom - y - 220 * S), dark, rnd, title) + 50 * S
+        d = ImageDraw.Draw(img)
+        if bottom - y > 80 * S:
+            _points(d, M, y, pts[:max(1, min(3, int((bottom - y) // (76 * S))))], dark, CW, size=32, gap=16)
+    elif layout == "steps":
+        y = _hook(d, M, y, hook, dark, CW)
+        y = head(y) + 10 * S
         for i, p in enumerate(pts[:3], 1):
-            d.text((M, y - 18 * S), f"{i:02d}", font=F("serif", 76), fill=GOLD + (255,))
-            fz = F("Light", 27)
+            d.text((M, y - 16 * S), f"{i:02d}", font=F("serif", 88), fill=GOLD + (255,))
+            fz = F("Regular", 36)
             ls2 = wrap(d, p, fz, CW - 150 * S)[:2]
-            ty = y + (2 - len(ls2)) * 18 * S
             for k, l in enumerate(ls2):
-                d.text((M + 140 * S, ty + k * 38 * S), l, font=fz, fill=IVORY + (245,))
-            y += 112 * S
+                d.text((M + 150 * S, y + 10 * S + k * 46 * S), l, font=fz, fill=IVORY + (250,))
+            y += max(118 * S, len(ls2) * 46 * S + 40 * S)
             if i < len(pts[:3]):
-                d.line([M + 140 * S, y - 20 * S, W * S - M, y - 20 * S], fill=GOLD + (80,), width=max(1, S))
-        y += 10 * S
-        ch = (H - 250) * S - y
-        if ch > 220 * S:
-            place(img, shot, M + 40 * S, y, W * S - M - 40 * S, ch, dark)
-            d = ImageDraw.Draw(img)
+                d.line([M + 150 * S, y - 22 * S, W * S - M, y - 22 * S], fill=GOLD + (90,), width=max(1, S))
+        if bottom - y > 300 * S:
+            _visual(img, key, M + 40 * S, y + 10 * S, W * S - M - 40 * S, bottom - y - 50 * S, dark, rnd, title)
+    elif layout == "checklist":
+        y = _hook(d, M, y, hook, dark, CW)
+        y = head(y) + 10 * S
+        for p in pts[:3]:
+            bx = 42 * S
+            d.rectangle([M, y + 4 * S, M + bx, y + 4 * S + bx], outline=GOLD + (255,), width=3 * S)
+            d.line([(M + 10 * S, y + 26 * S), (M + 19 * S, y + 36 * S), (M + 34 * S, y + 14 * S)], fill=GOLD + (255,), width=4 * S)
+            fz = F("Regular", 36)
+            ls2 = wrap(d, p, fz, CW - 70 * S)[:2]
+            for k, l in enumerate(ls2):
+                d.text((M + 70 * S, y + k * 46 * S), l, font=fz, fill=col + (250,))
+            y += max(64 * S, len(ls2) * 46 * S) + 26 * S
+        if bottom - y > 300 * S:
+            _visual(img, key, M + 30 * S, y + 6 * S, W * S - M - 30 * S, bottom - y - 40 * S, dark, rnd, title)
+    else:  # window: hook, headline, visual, stat or points
+        y = _hook(d, M, y, hook, dark, CW)
+        y = head(y)
+        room = bottom - y
+        vh = min(520 * S, room - (150 * S if (stat or pts) else 0))
+        y = _visual(img, key, M, y, W * S - M, vh, dark, rnd, title) + 44 * S
+        d = ImageDraw.Draw(img)
+        if stat and bottom - y > 120 * S:
+            stat_block(d, M, y, stat, dark)
+        elif bottom - y > 80 * S:
+            n = max(1, min(2, int((bottom - y) // (70 * S))))
+            _points(d, M, y, pts[:n], dark, CW, size=32, gap=16)
 
-    cta(d, (H - 200) * S, cta_t, dark)
+    cta(d, (H - 190) * S, cta_t, dark)
     img = img.convert("RGB").resize((W, H), Image.LANCZOS)
     img.save(out, "JPEG", quality=88, progressive=True)
     return layout
 
 
-def article_pin(title, key, out, body=""):
-    """Cover image for a blog article: real template screenshot (or GIS map) + the article's main sections."""
+HOOKS = {   # honest, expert fallback hooks when a post has no hook of its own
+    "ghg": ["Every tonne should trace back to an invoice.", "Scope 2 has two answers. Report both.", "Carbon numbers that survive an audit."],
+    "vsme": ["What banks and buyers will ask you for.", "The SME ESG report, without the jargon.", "Basic module first. Then Comprehensive."],
+    "dcma": ["What a schedule reviewer checks first.", "Most P6 schedules fail on logic.", "A schedule is only as good as its logic."],
+    "hse": ["The numbers your client reads first.", "Same injuries, different hours, new rate.", "Leading indicators prevent the next one."],
+    "iso": ["What the auditor will ask to see.", "Significance needs written criteria.", "A register is evidence, not paperwork."],
+    "bundle": ["Practical, audit-ready, built in the field.", "Tools a practising consultant uses.", "Less formatting. More decisions."],
+    "sbcc": ["Know your numbers every Monday.", "Cash runway beats revenue as a signal.", "One sheet. Every number that matters."],
+    "gis": ["Answer the site question before you buy.", "A map that supports a decision.", "Constraints first. Then the design."],
+}
+
+
+def pick_hook(key, seed_text):
+    hs = HOOKS.get(key, HOOKS["bundle"])
+    return hs[sum(map(ord, seed_text)) % len(hs)]
+
+
+def article_pin(title, key, out, body="", hook=""):
+    """Pinterest image for a blog article (1000x1500): hook, headline, drawn visual, the article's main sections."""
     heads = [h.strip() for h in re.findall(r"^##\s+(.+)$", body, re.M)
              if not re.match(r"(?i)(frequently asked|faq|conclusion|summary|next step)", h.strip())]
     pts = [(re.sub(r"^(step\s*\d+[:.]\s*)", "", h, flags=re.I))[:44] for h in heads][:3]
-    return render({"key": key if key in THEME else "bundle", "layout": "window", "title": title, "kicker": "FREE GUIDE",
-                   "hook": "A practical guide, with a worked example.", "points": pts, "cta": "Read the guide",
+    key = key if key in THEME else "bundle"
+    return render({"key": key, "layout": "window", "title": title, "kicker": "FREE GUIDE",
+                   "hook": hook or pick_hook(key, title), "points": pts, "cta": "Read the guide",
                    "seed": sum(map(ord, title))}, out)
+
+
+def hero_image(title, key, out, hook="", kicker="FREE GUIDE"):
+    """Blog hero and social share image, 1200x630 (1.91:1, the Open Graph size used by LinkedIn, Facebook and X).
+    Left: hook, headline, author; right: drawn visual. Headline stays readable in a 550 px wide link preview."""
+    global W, H
+    key = key if key in THEME else "bundle"
+    hook = hook or pick_hook(key, title)
+    pw, ph = W, H
+    W, H = 1200, 630
+    try:
+        rnd = random.Random(sum(map(ord, title)))
+        img = background(key, True, rnd)
+    finally:
+        W, H = pw, ph
+    w, h = 1200 * S, 630 * S
+    d = ImageDraw.Draw(img)
+    m = 22 * S
+    d.rectangle([m, m, w - m, h - m], outline=GOLD + (150,), width=max(2, int(1.1 * S)))
+    M = 64 * S
+    tw = 640 * S
+    y = 70 * S
+    d.rectangle([M, y - 17 * S, M + 34 * S, y + 17 * S], outline=GOLD + (255,), width=2 * S)
+    d.text((M + 17 * S, y + 1 * S), "R", font=F("serif", 22), fill=GOLD + (255,), anchor="mm")
+    spaced(d, (M + 48 * S, y), "RASOOL BUX KHOSO", F("Medium", 15), IVORY + (240,), track=4)
+    spaced(d, (M + 48 * S + 290 * S, y), "·  " + kicker.upper(), F("SemiBold", 14), GOLD + (255,), track=4)
+    y = 130 * S
+    hf = F("serif-i", 30)
+    for l in wrap(d, hook, hf, tw)[:1]:
+        d.text((M, y), l, font=hf, fill=GOLD_LT + (255,))
+    y += 56 * S
+    f, ls, sz = fit(d, title, tw, 4, sizes=(62, 58, 54, 50, 46, 42))
+    y = lines_text(d, M, y, ls, f, IVORY + (255,), int(sz * 1.08 * S))
+    d.text((M, h - 70 * S), "Rasool Bux Khoso, PhD", font=F("serif", 26), fill=IVORY + (255,), anchor="ls")
+    spaced(d, (M, h - 46 * S), "ESG · QHSE · PROJECT CONTROLS · GIS", F("Medium", 13), GOLD_LT + (230,), track=3)
+    import visualkit
+    vx0, vx1 = M + tw + 40 * S, w - 56 * S
+    vh = min(h - 120 * S, visualkit.height_for(key, vx1 - vx0))
+    vy = (h - vh) // 2
+    visualkit.draw(img, key, (vx0, vy, vx1, vy + vh), rnd, dark=True, hint=title)
+    img.convert("RGB").resize((1200, 630), Image.LANCZOS).save(out, "JPEG", quality=88, progressive=True)
 
 
 # compatibility helpers used by older callers
@@ -455,6 +527,9 @@ def check(d, x, y, col, size=26):
 
 if __name__ == "__main__":
     os.makedirs("/tmp/pk", exist_ok=True)
+    for k, t in (("iso", "Environmental Aspects and Impacts Register: Worked Example"), ("hse", "How to Calculate LTIFR and TRIR Correctly"),
+                 ("dcma", "Negative Float in Primavera P6: Causes and Fixes"), ("gis", "Solar Site Suitability Mapping With GIS")):
+        hero_image(t, k, f"/tmp/pk/hero_{k}.jpg")
     demo = [
         dict(key="dcma", layout="window", hook="Most P6 schedules fail check five.", title="Run the DCMA 14-Point Check on Your P6 Schedule",
              kicker="Primavera P6", points=["14 checks scored automatically", "Pass or fail against DCMA thresholds", "Paste your XER export"],

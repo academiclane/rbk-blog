@@ -11,7 +11,7 @@ Needs secrets: LINKEDIN_TOKEN (member token with w_member_social, openid, profil
 CLAUDE_CODE_OAUTH_TOKEN. Optional LINKEDIN_PERSON_URN (urn:li:person:xxxx).
 Without LINKEDIN_TOKEN it exits quietly, so the workflow can exist before LinkedIn is connected.
 """
-import datetime as dt, json, os, random, re, subprocess, sys, urllib.request, urllib.error
+import datetime as dt, json, os, random, re, subprocess, sys, urllib.parse, urllib.request, urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(ROOT, "content", "posts")
@@ -117,12 +117,15 @@ def write_post(article, recent):
     about = open(os.path.join(ROOT, "author.md"), encoding="utf-8").read()
     rules = """Rules: first person, professional and warm, no hype, no emojis except at most one, no invented statistics,
 clients, results or quotes; 110-200 words; first line is a short hook that makes sense on its own; short paragraphs;
-end with 3 relevant hashtags on the last line. Do not start with 'I'm excited'. Return only the post text."""
+end with 3 relevant hashtags on the last line (never more than 3). Do not start with 'I'm excited'.
+LinkedIn platform rules: no engagement bait (never ask people to like, comment a keyword, tag or share), no tagging
+of people, no links in the post text, no misleading claims, no prices. Show expertise: one concrete method, number
+or check that only a practitioner would know. Return only the post text."""
     recent_txt = "\n---\n".join(recent[-5:])
     if article:
         return claude(f"""You write LinkedIn posts for this professional:\n{about}\n
-Write a post that shares one practical insight from this article and invites people to read it.
-Put this link on its own line near the end: {BASE}/blog/{article['slug']}/?utm_source=linkedin
+Write a post that shares one practical insight from this article. The full guide link goes in the first comment,
+so you may end with one short line such as "Full guide with the worked example in the first comment." (no URL in the post).
 Article title: {article['title']}\nArticle summary: {article['description']}\nArticle text:\n{article['body']}\n
 Recent posts (do not repeat their hooks or angles):\n{recent_txt}\n{rules}""")
     topics = open(os.path.join(ROOT, "topics.md"), encoding="utf-8").read()
@@ -147,8 +150,9 @@ The design is premium and minimal (serif headline, gold accents), so write like 
 Return ONLY JSON: {{"type": one of checklist|steps|comparison|mistake_fix|formula|key_points,
 "hook": a short scroll-stopping line shown in italics above the headline (max 44 chars): a sharp insight, stake or common mistake, never clickbait,
 "title": headline max 55 chars (not the same as the post's first line, but the same idea),
+"note": one expert takeaway sentence max 110 chars (the insight a senior practitioner would add) or "",
 "subtitle": optional context max 70 chars or "",
-"items": 3-5 short lines max 60 chars each (for formula: the calculation lines, last line = result; empty for comparison/mistake_fix),
+"items": 3-4 short lines max 50 chars each (for formula: the calculation lines, last line = result; empty for comparison/mistake_fix),
 "left": {{"label": "...", "items": [2-3 lines]}} and "right": {{"label": "...", "items": [2-3 lines]}} only for comparison/mistake_fix (labels like "The mistake" / "The fix"),
 "key": the topic area, one of ghg (carbon/GHG), vsme (ESG reporting/CSRD), dcma (P6/scheduling), hse (safety), iso (ISO 14001/45001), gis (GIS/mapping), bundle (other)}}
 Use only facts and numbers that are in the post. No prices.""")
@@ -165,7 +169,17 @@ Use only facts and numbers that are in the post. No prices.""")
     except Exception as e:
         print("visual render failed:", e)
         return None
-    return out, spec.get("title", "")
+    parts = [spec.get("title", "")]
+    if spec.get("type") in ("comparison", "mistake_fix"):
+        for side in ("left", "right"):
+            sd = spec.get(side) or {}
+            parts.append(f"{sd.get('label', '')}: " + "; ".join(map(str, sd.get("items", []))))
+    else:
+        parts.append("; ".join(map(str, spec.get("items") or [])))
+    if spec.get("note"):
+        parts.append(str(spec["note"]))
+    alt = ("Infographic by Rasool Bux Khoso. " + ". ".join(p for p in parts if p))[:300]
+    return out, spec.get("title", ""), alt
 
 
 def upload_image(urn, path):
@@ -213,7 +227,7 @@ def main():
         img = upload_image(urn, vis[0])
         if img:
             body["content"] = {"media": {"id": img, "title": (vis[1] or (article or {}).get("title", ""))[:200],
-                                         "altText": (vis[1] or "Infographic")[:300]}}
+                                         "altText": vis[2]}}
     elif article and article["image"] and os.path.exists(os.path.join(IMG, article["image"])):
         img = upload_image(urn, os.path.join(IMG, article["image"]))
         if img:
@@ -223,6 +237,11 @@ def main():
         sys.exit(f"post failed ({st}): {js}")
     pid = hd.get("x-restli-id") or hd.get("X-RestLi-Id") or ""
     print("posted", pid)
+    if article and pid:      # link in the first comment keeps the post itself link-free
+        cm = {"actor": urn, "object": pid,
+              "message": {"text": f"Full guide with the worked example: {BASE}/blog/{article['slug']}/?utm_source=linkedin&utm_medium=comment"}}
+        cst, cjs, _ = api("POST", "https://api.linkedin.com/rest/socialActions/" + urllib.parse.quote(pid, safe="") + "/comments", cm)
+        print("first comment", cst if cst in (200, 201) else f"failed {cst} {cjs}")
     log["posts"].append({"date": today, "slot": slot, "id": pid, "slug": article["slug"] if article else None, "text": text})
     log["posts"] = log["posts"][-60:]
     if article:

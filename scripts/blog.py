@@ -34,15 +34,16 @@ header a{color:#fff;text-decoration:none;font-weight:600}.brand{display:flex;ali
 nav a{margin-left:18px;opacity:.9;font-weight:500}main{padding:42px 22px 60px}
 h1{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:2.3rem;line-height:1.15;margin:.2em 0 .4em}
 h2{font-family:"IBM Plex Sans Condensed",Arial,sans-serif;font-size:1.5rem;margin:1.6em 0 .4em}
-.meta{color:var(--mute);font-size:.95rem}.hero{display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:start}
-.hero img{width:100%;border-radius:14px;box-shadow:0 20px 40px -24px #0006}
+.meta{color:var(--mute);font-size:.95rem}.hero img{display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:16px;box-shadow:0 24px 48px -28px #0008;margin:18px 0 8px}
+.pinsave{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:center;margin:2.2em 0;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fff}.pinsave img{width:200px;height:auto;border-radius:10px}
 .cta{margin:2.2em 0;padding:22px;border-radius:16px;background:#fff;border:1px solid var(--line)}
 .btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:10px 18px;border-radius:999px;margin:6px 8px 0 0}
 .btn.b2{background:var(--deep)}.list{display:grid;gap:18px;margin-top:24px}
-.card{display:grid;grid-template-columns:110px 1fr;gap:18px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit}
-.card img{width:110px;border-radius:10px}.card h3{margin:.1em 0 .3em;font-size:1.2rem}
+.card{display:grid;grid-template-columns:240px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:inherit}
+.card img{width:240px;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px}.card h3{margin:.1em 0 .3em;font-size:1.2rem}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}footer .in{padding:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.hero img{max-width:260px}h1{font-size:1.8rem}nav a{margin-left:12px}}
+.brand{white-space:nowrap}
+@media(max-width:700px){.card,.pinsave{grid-template-columns:1fr}.card img{width:100%}.pinsave img{width:160px}h1{font-size:1.8rem}header .in{flex-wrap:wrap;padding-top:8px;padding-bottom:8px}nav{display:flex;flex-wrap:wrap;gap:4px 14px}nav a{margin-left:0;font-size:.92rem}}
 """
 
 HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -180,7 +181,8 @@ def build():
     year = dt.date.today().year
     for p in posts:
         url = f"{BASE}/blog/{p['slug']}/"
-        img = f"{BASE}/blog/img/{p['image']}"
+        hero = p.get("hero") if p.get("hero") and os.path.exists(os.path.join(IMG, p["hero"])) else p["image"]
+        img = f"{BASE}/blog/img/{hero}"
         cta = ""
         prod = PROD_BY_URL.get((p.get("product") or "").strip())
         if prod:
@@ -210,19 +212,23 @@ def build():
                 {"@type": "ListItem", "position": 2, "name": "Insights", "item": BASE + "/blog/"},
                 {"@type": "ListItem", "position": 3, "name": p["title"], "item": url}]}]})
         page = (head(extra=schema, title=html.escape(p["title"]), desc=html.escape(p["description"]), url=url, img=img, ogtype="article", base=BASE, css=CSS)
-                + f'<article><div class="hero"><div><p class="meta">{p["dt"].strftime("%d %B %Y")} · Rasool Bux Khoso</p>'
-                f'<h1>{html.escape(p["title"])}</h1><p class="meta">{html.escape(p["description"])}</p></div>'
-                f'<img src="/blog/img/{p["image"]}" alt="{html.escape(p["title"])}"></div>'
-                f'{md(p["body"])}{cta}{rel}</article>' + FOOT.format(year=year))
+                + f'<article><div class="hero"><p class="meta">{p["dt"].strftime("%d %B %Y")} · Rasool Bux Khoso, PhD</p>'
+                f'<h1>{html.escape(p["title"])}</h1><p class="meta">{html.escape(p["description"])}</p>'
+                f'<img src="/blog/img/{hero}" width="1200" height="630" alt="{html.escape(p["title"])}: guide by Rasool Bux Khoso"></div>'
+                f'{md(p["body"])}{cta}'
+                f'<div class="pinsave"><img src="/blog/img/{p["image"]}" width="1000" height="1500" loading="lazy" '
+                f'alt="{html.escape(p["title"])} (Pinterest image)" data-pin-description="{html.escape(p["description"])}">'
+                f'<div><strong>Save this guide for later.</strong><br>Pin it to your board so it is there when you need it.</div></div>'
+                f'{rel}</article>' + FOOT.format(year=year))
         os.makedirs(os.path.join(OUT, p["slug"]), exist_ok=True)
         open(os.path.join(OUT, p["slug"], "index.html"), "w", encoding="utf-8").write(page)
     cards = "".join(
-        f'<a class="card" href="/blog/{p["slug"]}/"><img src="/blog/img/{p["image"]}" alt=""><div>'
+        f'<a class="card" href="/blog/{p["slug"]}/"><img src="/blog/img/{p.get("hero") if p.get("hero") and os.path.exists(os.path.join(IMG, p["hero"])) else p["image"]}" alt="" loading="lazy"><div>'
         f'<p class="meta">{p["dt"].strftime("%d %b %Y")}</p><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["description"])}</p></div></a>'
         for p in posts)
     idx = (head(title="Insights — ESG, carbon, HSE and planning | Rasool Bux Khoso",
                        desc="Practical guides on ESG reporting, carbon footprints, HSE, ISO 14001 and project planning, with free tips and ready-made Excel templates.",
-                       url=f"{BASE}/blog/", img=f"{BASE}/blog/img/{posts[0]['image']}" if posts else "", ogtype="website", base=BASE, css=CSS)
+                       url=f"{BASE}/blog/", img=f"{BASE}/blog/img/{posts[0].get('hero') or posts[0]['image']}" if posts else "", ogtype="website", base=BASE, css=CSS)
            + '<h1>Insights</h1><p class="meta">Practical guides on ESG reporting, carbon, HSE, ISO 14001 and project planning.</p>'
            + f'<div class="list">{cards}</div>' + FOOT.format(year=year))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(idx)
@@ -361,6 +367,10 @@ def build_gis(year):
 BOARDS = {"carbon-esg": ["ghg", "vsme"], "hse-iso": ["hse", "iso"], "planning": ["dcma", "bundle"], "business": ["sbcc"]}
 
 
+# Pin images: installed on the site from the pin-images branch by deploy/pull.php.
+PIN_IMG_BASE = os.environ.get("PIN_IMG_BASE", BASE + "/blog/pins/img")
+
+
 def build_pin_feeds():
     log_f = os.path.join(ROOT, "content", "pins", "log.json")
     if not os.path.exists(log_f):
@@ -374,7 +384,7 @@ def build_pin_feeds():
         items = []
         for l in [l for l in log if l["key"] in keys and l.get("image") and l["date"] >= recent][-120:]:
             link = f"{BASE}/templates/{slug[l['key']]}/?utm_source=pinterest&utm_medium=pin&utm_content={l['id']}"
-            img = f"{BASE}/blog/pins/img/{l['image']}"
+            img = f"{PIN_IMG_BASE}/{l['image']}"
             when = dt.datetime.strptime(l["date"], "%Y-%m-%d").replace(hour=7, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=(int(l["id"][6:]) * 13) % 900)
             desc = html.escape(f'<img src="{img}" alt="{html.escape(l.get("alt") or l["title"])}"/><p>{html.escape(l.get("description") or l["title"])}</p>')
             items.append(f"<item><title>{html.escape(l['title'])}</title><link>{html.escape(link)}</link>"

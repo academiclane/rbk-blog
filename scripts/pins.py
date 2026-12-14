@@ -110,14 +110,15 @@ Pinterest and Google search. Tone: premium, calm, expert, like a luxury consulta
 Return ONLY a JSON array of objects:
 {{"key": product key, "layout": one of {LAYOUTS} (pick the one that suits the angle: checklist for lists of checks,
 steps for how-to, question for question titles, zoom or window for showcasing the sheet),
-"title": headline (max 64 chars; for layout question it must be a question),
+"title": headline (max 50 chars, 4-8 words, readable on a phone grid; for layout question it must be a question),
 "hook": a short scroll-stopping line shown in elegant italics above the title (max 44 chars): a sharp insight, a common
 mistake, a stake or a surprising truth, e.g. "Most P6 schedules fail check five." or "Auditors read this page first." Never clickbait, never a question
 when the title is a question, never repeating the title,
-"kicker": 1-3 word label, "points": 3 or 4 short lines (max 44 chars each) that are checks, steps or benefits matching the layout,
+"kicker": 1-3 word label, "points": 3 short lines (max 34 chars each) that are checks, steps or benefits matching the layout,
 "stat": optional {{"value": a short number that is TRUE per the product details (e.g. "14", "11", "3"), "label": what it counts (max 40 chars)}} or null,
-"cta": call to action (max 26 chars), "description": 200-400 characters with 3-5 relevant keywords ending with a soft call to action,
-"alt": short image alt text}}"""
+"cta": call to action (max 22 chars), "description": 200-400 characters with 3-5 relevant keywords in natural sentences ending with a soft call to action (no hashtag lists),
+"alt": image alt text that describes what the pin shows (max 120 chars)}}
+Pinterest rules: no misleading or exaggerated claims, no clickbait, no fake urgency, no prices, the pin must match the page it links to."""
     r = subprocess.run(["claude", "-p", prompt, "--output-format", "text"], capture_output=True, text=True, timeout=1200)
     m = re.search(r"\[.*\]", r.stdout or "", re.S)
     if r.returncode != 0 or not m:
