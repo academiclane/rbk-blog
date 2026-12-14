@@ -9,6 +9,7 @@ spec (written by Claude from the post text):
   left, right            for comparison / mistake_fix: {"label": "...", "items": [...]}
   key       optional product theme (ghg, vsme, dcma, hse, iso, bundle, sbcc) for colours and a template screenshot
 """
+import re
 import os, random, sys
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -63,6 +64,8 @@ def render(spec, out, author="Rasool Bux Khoso · ESG, QHSE & Project Planning")
     cx0, cy = card[0] + 50 * S, card[1] + 50 * S
     cw = card[2] - card[0] - 100 * S
     items = [str(i)[:110] for i in (spec.get("items") or [])][:5]
+    if typ in ("steps", "checklist", "key_points"):
+        items = [re.sub(r"^\s*(?:\d+[.)]|[-*\u2022\u2713])\s*", "", i) for i in items]
 
     if typ in ("comparison", "mistake_fix"):
         L, R = spec.get("left") or {}, spec.get("right") or {}

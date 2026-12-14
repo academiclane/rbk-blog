@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """Pinterest pin designs built around REAL screenshots of the Excel templates.
 
@@ -172,7 +173,7 @@ def render(spec, out):
     shot = shots[rnd.randrange(len(shots))]
     title = (spec.get("title") or NAMES[key]).strip()
     kicker = (spec.get("kicker") or label).upper()[:26]
-    pts = [p.strip()[:60] for p in (spec.get("points") or []) if p.strip()][:4] or \
+    pts = [re.sub(r"^\s*(?:\d+[.)]|[-*\u2022\u2713])\s*", "", p).strip()[:60] for p in (spec.get("points") or []) if p.strip()][:4] or \
           ["Ready-made Excel workbook", "Formulas and checks built in", "Example rows show the format"]
     cta = (spec.get("cta") or "See the Excel template")[:30]
     M = 70 * S
