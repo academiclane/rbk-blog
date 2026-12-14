@@ -237,7 +237,10 @@ def build():
                "description": p["description"],
                "image": f"/blog/img/{(p.get('hero') if p.get('hero') and os.path.exists(os.path.join(IMG, p['hero'])) else p['image'])}?v={VER}"}
               for p in posts[:3]]
-    open(os.path.join(OUT, "latest.json"), "w", encoding="utf-8").write(json.dumps(latest, ensure_ascii=False))
+    open(os.path.join(OUT, "latest.xml"), "w", encoding="utf-8").write(
+        '<?xml version="1.0" encoding="UTF-8"?><posts>' + "".join(
+            f'<post><title>{html.escape(x["title"])}</title><url>{html.escape(x["url"])}</url><date>{x["date"]}</date>'
+            f'<image>{html.escape(x["image"])}</image></post>' for x in latest) + "</posts>")
     items = []
     for p in posts[:30]:
         url = f"{BASE}/blog/{p['slug']}/"
