@@ -1,0 +1,32 @@
+name: Pin release (US peak hours)
+
+# Started every hour by tick.py. Lists the pins whose release time (US Eastern peak scrolling windows, set by
+# scripts/pins.py) has passed in the Pinterest RSS feeds, commits the feeds when they change and installs them.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build feeds with the pins that are due
+        run: python3 scripts/pin_feeds.py
+      - name: Commit and install when new pins were released
+        run: |
+          if git diff --quiet -- site/blog/pins; then echo "no new pins due this hour"; exit 0; fi
+          git config user.name "rbk-blog-bot"
+          git config user.email "rbk-blog-bot@users.noreply.github.com"
+          git add site/blog/pins
+          git commit -qm "Release pins $(date -u +%FT%HZ)"
+          git pull --rebase -q && git push -q
+          sleep 15
+          curl -fsS --max-time 200 https://rasoolbuxkhoso.com/_deploy/pull.php || echo "install call failed (the hourly tick retries)"

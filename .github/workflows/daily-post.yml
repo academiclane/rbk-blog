@@ -33,6 +33,10 @@ jobs:
         run: |
           pip install pillow
           npm install -g @anthropic-ai/claude-code
+      - name: Sync shop listings (new Gumroad/Payhip products join the catalogue and every promotion)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: python scripts/sync_shop.py || echo "shop sync failed, continuing with the current catalogue"
       - name: Write today's post
         if: inputs.write != 'false'
         env:
