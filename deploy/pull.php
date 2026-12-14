@@ -45,7 +45,7 @@ for ($i = 0; $i < $zip->numFiles; $i++) {
     if (strpos($name, $prefix) !== 0 || substr($name, -1) === '/') { continue; }
     $rel = substr($name, strlen($prefix));
     if (strpos($rel, '..') !== false || !preg_match('#^(blog/[A-Za-z0-9._/-]+|templates/[A-Za-z0-9._/-]+|gis/[A-Za-z0-9._/-]+|privacy\.html|sitemap\.xml|robots\.txt)$#', $rel)) { continue; }
-    if (!preg_match('#\.(html|xml|jpg|jpeg|png|webp|css|txt)$#i', $rel)) { continue; }
+    if (!preg_match('#\.(html|xml|json|jpg|jpeg|png|webp|css|txt)$#i', $rel)) { continue; }
     $dest = $tmp . '/' . $rel;
     @mkdir(dirname($dest), 0755, true);
     file_put_contents($dest, $zip->getFromIndex($i));
