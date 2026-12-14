@@ -269,8 +269,10 @@ def build():
 
 
 PROD_FILE = os.path.join(ROOT, "content", "products.json")
-PRODUCTS = json.load(open(PROD_FILE, encoding="utf-8")) if os.path.exists(PROD_FILE) else []
-PROD_BY_URL = {p["payhip"]: p for p in PRODUCTS if p.get("payhip")}
+ALL_PRODUCTS = json.load(open(PROD_FILE, encoding="utf-8")) if os.path.exists(PROD_FILE) else []
+# products that do not fit the consulting brand (sync_shop.py sets "site": false) are promoted on Pinterest only
+PRODUCTS = [p for p in ALL_PRODUCTS if p.get("site", True)]
+PROD_BY_URL = {u: p for p in PRODUCTS for u in (p.get("payhip"), p.get("gumroad")) if u}
 TPL = os.path.join(ROOT, "site", "templates")
 FAQ = [
     ("What do I receive?", "An Excel workbook (.xlsx) delivered as an instant download, with a guide sheet and example entries."),
@@ -293,7 +295,7 @@ def tpl_covers():
     os.makedirs(os.path.join(TPL, "img"), exist_ok=True)
     for p in PRODUCTS:
         pinkit.hero_image(pinkit.NAMES.get(p["key"], p["title"]), p["key"], os.path.join(TPL, "img", f"tpl_{p['key']}.jpg"),
-                          hook=TPL_HOOK.get(p["key"], ""), kicker="EXCEL TEMPLATE")
+                          hook=TPL_HOOK.get(p["key"]) or p.get("hook", ""), kicker="EXCEL TEMPLATE")
 
 
 def build_templates(posts, year):
@@ -391,39 +393,10 @@ def build_gis(year):
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
 
 
-BOARDS = {"carbon-esg": ["ghg", "vsme", "cbam", "dma"], "hse-iso": ["hse", "iso", "hira"], "planning": ["dcma", "evm", "bundle"], "business": ["sbcc"]}
-
-
-# Pin images: installed on the site from the pin-images branch by deploy/pull.php.
-PIN_IMG_BASE = os.environ.get("PIN_IMG_BASE", BASE + "/blog/pins/img")
-
-
 def build_pin_feeds():
-    log_f = os.path.join(ROOT, "content", "pins", "log.json")
-    if not os.path.exists(log_f):
-        return
-    log = json.load(open(log_f, encoding="utf-8"))
-    os.makedirs(os.path.join(OUT, "pins"), exist_ok=True)
-    # pin images live on the 'pin-images' branch (today and yesterday); only list pins whose image is still published
-    recent = str(dt.date.today() - dt.timedelta(days=1))
-    slug = {p["key"]: p["slug"] for p in PRODUCTS}
-    for board, keys in BOARDS.items():
-        items = []
-        for l in [l for l in log if l["key"] in keys and l.get("image") and l["date"] >= recent][-120:]:
-            link = f"{BASE}/templates/{slug[l['key']]}/?utm_source=pinterest&utm_medium=pin&utm_content={l['id']}"
-            img = f"{PIN_IMG_BASE}/{l['image']}"
-            when = dt.datetime.strptime(l["date"], "%Y-%m-%d").replace(hour=7, tzinfo=dt.timezone.utc) + dt.timedelta(minutes=(int(l["id"][6:]) * 13) % 900)
-            desc = html.escape(f'<img src="{img}" alt="{html.escape(l.get("alt") or l["title"])}"/><p>{html.escape(l.get("description") or l["title"])}</p>')
-            items.append(f"<item><title>{html.escape(l['title'])}</title><link>{html.escape(link)}</link>"
-                         f"<guid isPermaLink=\"false\">rbk-pin-{l['id']}</guid>"
-                         f"<pubDate>{email.utils.format_datetime(when)}</pubDate><description>{desc}</description>"
-                         f"<media:content url=\"{img}\" medium=\"image\" type=\"image/jpeg\"/>"
-                         f"<enclosure url=\"{img}\" type=\"image/jpeg\" length=\"0\"/></item>")
-        feed = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
-                f'<title>RBK Toolkits pins: {board}</title><link>{BASE}/templates/</link><description>Excel templates by Rasool Bux Khoso</description>'
-                f'<language>en</language><atom:link href="{BASE}/blog/pins/{board}.xml" rel="self" type="application/rss+xml"/>'
-                + "".join(reversed(items)) + "</channel></rss>")
-        open(os.path.join(OUT, "pins", f"{board}.xml"), "w", encoding="utf-8").write(feed)
+    """Pinterest RSS feeds: scripts/pin_feeds.py (pins appear in the feeds at their US peak release times)."""
+    import pin_feeds
+    print("pins listed in feeds:", pin_feeds.build())
 
 
 def build_sitemap(posts):

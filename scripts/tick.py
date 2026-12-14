@@ -50,6 +50,8 @@ print(f"tick at {now:%Y-%m-%d %H:%M} UTC (weekday {DOW})")
 start(PRIVATE, "inbox.yml", priv)                                      # every hour
 if H == 6:
     start(PUBLIC, "daily-post.yml", pub, window=90)                    # 07:xx Rome
+if H >= 11 or H <= 5:
+    start(PUBLIC, "pin-release.yml", pub, window=40)                   # releases pins in US peak hours (ET)
 if H in (7, 11, 16):
     start(PUBLIC, "linkedin.yml", pub, ["force=false"], window=120)     # 3 slots, plan picks 1-2
 if DOW <= 5 and H == 13:

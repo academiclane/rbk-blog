@@ -20,16 +20,40 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import pinkit  # noqa: E402
+import catalog  # noqa: E402
+from zoneinfo import ZoneInfo  # noqa: E402
 
-PRODUCTS = json.load(open(os.path.join(ROOT, "content", "products.json"), encoding="utf-8"))
+PRODUCTS = catalog.load()
 PDIR = os.path.join(ROOT, "content", "pins")
 IMG = os.path.join(PDIR, "img")
 LOG = os.path.join(PDIR, "log.json")
 TODAY = dt.date.today()
 TARGET = int(os.environ.get("PINS_TARGET", "100"))
-START, STEP = 40, 15          # ramp: 40, 55, 70, 85, 100 ... protects a young account from spam flags
+START, STEP = 40, 30          # short ramp for a new account, then the full daily target (100) every day
 LAYOUTS = ["window", "checklist", "zoom", "question", "steps"]
 LOG_DAYS = 45
+US = ZoneInfo("America/New_York")
+# When US Pinterest users scroll most (US Eastern time). Pins are released into the RSS feeds in these windows,
+# so fresh pins are waiting whenever Pinterest reads the feeds. (start hour, end hour, share of the day's pins)
+PEAK = {"weekday": [(6, 8, .08), (12, 14, .12), (14, 16, .15), (20, 23, .55), (23, 24, .10)],
+        "weekend": [(9, 11, .20), (14, 16, .15), (20, 23, .55), (23, 24, .10)]}
+
+
+def release_times(n, day=None):
+    """n release moments (UTC, ISO) spread over today's US peak scrolling windows."""
+    day = day or TODAY
+    wins = PEAK["weekend" if day.weekday() >= 5 else "weekday"]
+    counts = [int(n * w) for _, _, w in wins]
+    i = 0
+    while sum(counts) < n:
+        counts[[3, 2, 0, 1][i % 4] if len(wins) == 4 else [3, 2, 1, 4, 0][i % 5]] += 1
+        i += 1
+    out = []
+    for (a, b, _), c in zip(wins, counts):
+        for k in range(c):
+            t = dt.datetime.combine(day, dt.time(0), US) + dt.timedelta(minutes=a * 60 + (b - a) * 60 * (k + 0.5) / max(c, 1))
+            out.append(t.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return sorted(out)[:n]
 
 
 def load_log():
@@ -151,8 +175,18 @@ def main():
         return
     n = todays_count(log)
     prod, var, clicks, lay = performance(log)
-    weights = {p["key"]: 1 + prod[p["key"]] + 5 * clicks[p["key"]] for p in PRODUCTS}
+    # new products (added to Gumroad/Payhip in the last 3 weeks) get a launch boost and a bigger minimum share
+    weights = {p["key"]: (1 + prod[p["key"]] + 5 * clicks[p["key"]]) * (4 if catalog.is_launch(p) else 1) for p in PRODUCTS}
     alloc = allocate(n, weights, floor=max(1, n // 25))
+    for p in PRODUCTS:
+        if catalog.is_launch(p) and alloc[p["key"]] < n // 12:
+            top = max(alloc, key=alloc.get)
+            give = min(n // 12 - alloc[p["key"]], alloc[top] - 1)
+            alloc[top] -= give
+            alloc[p["key"]] += give
+    launched = [p["key"] for p in PRODUCTS if catalog.is_launch(p)]
+    if launched:
+        print("launch boost for new products:", launched)
     print(f"making {n} pins; allocation:", alloc)
     # batches of about 25 pins keep the writing quality high
     items, batch, bno = [], {}, 1
@@ -172,6 +206,7 @@ def main():
     lw = {l: 1 + lay[l] for l in LAYOUTS}
     rnd = random.Random(str(TODAY))
     made = 0
+    rel = release_times(min(n, len(items)))
     for i, it in enumerate(items[:n]):
         layout = it.get("layout") if it.get("layout") in LAYOUTS else rnd.choices(LAYOUTS, weights=[lw[l] for l in LAYOUTS])[0]
         if lay and rnd.random() < 0.25:      # some exploration toward better-performing layouts
@@ -188,7 +223,7 @@ def main():
             continue
         log.append({"id": pid, "date": str(TODAY), "key": it["key"], "layout": layout, "title": it["title"][:100],
                     "kicker": it.get("kicker", ""), "hook": str(it.get("hook", ""))[:80], "description": str(it.get("description", ""))[:480],
-                    "alt": str(it.get("alt", ""))[:120], "image": fn})
+                    "alt": str(it.get("alt", ""))[:120], "image": fn, "release": rel[made] if made < len(rel) else rel[-1]})
         made += 1
     cutoff = str(TODAY - dt.timedelta(days=LOG_DAYS))
     log = [l for l in log if l["date"] >= cutoff]

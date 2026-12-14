@@ -52,6 +52,21 @@ NAMES = {"gis": "GIS map", "ghg": "GHG Inventory Calculator", "vsme": "VSME Repo
          "bundle": "ESG, HSE & Planning Toolkit", "sbcc": "Small Business Command Center",
          "cbam": "CBAM Emissions & Certificate Calculator", "dma": "Double Materiality Assessment Workbook",
          "evm": "Earned Value & S-Curve Tracker", "hira": "HSE Risk Assessment Register"}
+def _load_catalog_themes():
+    """Products added automatically from the shops (scripts/sync_shop.py) carry their own colours and names."""
+    try:
+        import catalog
+        for p in catalog.load():
+            if p["key"] in THEME or not p.get("tone"):
+                continue
+            t = tuple(int(c) for c in p["tone"][:3])
+            THEME[p["key"]] = (t, tuple(int(c * 0.42) for c in t), (p.get("label") or "EXCEL TEMPLATE").upper())
+            NAMES[p["key"]] = p.get("name") or p["title"][:38]
+    except Exception as e:
+        print("catalogue themes not loaded:", e)
+
+
+_load_catalog_themes()
 FONTFILE = {"serif": "DMSerifDisplay-Regular.ttf", "serif-i": "DMSerifDisplay-Italic.ttf"}
 _fc = {}
 

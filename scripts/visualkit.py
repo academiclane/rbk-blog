@@ -73,14 +73,38 @@ def draw(img, key, box, rnd=None, dark=True, label=True, hint=""):
     tone = TONE.get(key, TONE["bundle"])
     p = 34 * u
     # card header
-    d.text((x0 + p, y0 + 44 * u), TITLE.get(key, ""), font=F("SemiBold", 30 * u), fill=INK, anchor="lm")
-    if label and key not in ("gis", "bundle"):
+    d.text((x0 + p, y0 + 44 * u), TITLE.get(key) or _name(key), font=F("SemiBold", 30 * u), fill=INK, anchor="lm")
+    if label and key not in ("gis", "bundle") and ("_" + key) in globals():
         d.text((x1 - p, y0 + 44 * u), "SAMPLE DATA", font=F("Medium", 15 * u), fill=MUTE, anchor="rm")
     d.line([x0 + p, y0 + 82 * u, x1 - p, y0 + 82 * u], fill=LINE, width=max(1, int(2 * u)))
     cx0, cy0, cx1, cy1 = x0 + p, y0 + 104 * u, x1 - p, y1 - p
     cw, ch = cx1 - cx0, cy1 - cy0
-    fn = globals().get("_" + key, _bundle)
-    fn(img, d, (cx0, cy0, cx1, cy1), u, tone)
+    fn = globals().get("_" + key)
+    if fn is None and _cover_for(key):
+        _cover(img, d, (cx0, cy0, cx1, cy1), u, key)
+    else:
+        (fn or _bundle)(img, d, (cx0, cy0, cx1, cy1), u, tone)
+
+
+def _cover_for(key):
+    try:
+        import catalog
+        return catalog.cover_path(key)
+    except Exception:
+        return None
+
+
+def _cover(img, d, box, u, key):
+    """Products added automatically from the shops: show their real shop cover inside the card."""
+    from PIL import Image
+    cx0, cy0, cx1, cy1 = [int(v) for v in box]
+    im = Image.open(_cover_for(key)).convert("RGB")
+    w, h = cx1 - cx0, cy1 - cy0
+    sc = min(w / im.width, h / im.height)
+    im = im.resize((max(1, int(im.width * sc)), max(1, int(im.height * sc))), Image.LANCZOS)
+    x, y = cx0 + (w - im.width) // 2, cy0 + (h - im.height) // 2
+    img.paste(im, (x, y))
+    d.rectangle([x, y, x + im.width - 1, y + im.height - 1], outline=LINE, width=max(1, int(1.5 * u)))
 
 
 def _rows(d, box, u, rows, size=26):
@@ -344,6 +368,14 @@ def _hira(img, d, box, u, tone):
     tx = cx0 + sz + 40 * u
     rows = [("Extreme risks before", "1", "FAIL"), ("Extreme after", "0", "PASS"), ("Open actions", "3", None), ("Overdue", "1", None)]
     _rows(d, (tx, cy0, cx1, cy0 + sz), u, rows, size=20)
+
+
+def _name(key):
+    try:
+        import catalog
+        return next((p.get("name") or p["title"][:38] for p in catalog.load() if p["key"] == key), "")
+    except Exception:
+        return ""
 
 
 def height_for(key, width):

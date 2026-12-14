@@ -13,6 +13,9 @@ Without LINKEDIN_TOKEN it exits quietly, so the workflow can exist before Linked
 """
 import datetime as dt, json, os, random, re, subprocess, sys, urllib.parse, urllib.request, urllib.error
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import catalog  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(ROOT, "content", "posts")
 IMG = os.path.join(ROOT, "content", "img")
@@ -134,7 +137,32 @@ Write a standalone practical tip post on ONE topic from this list (pick one not 
 No links. Recent posts (avoid repeating):\n{recent_txt}\n{rules}""")
 
 
-PAYHIP_KEY = {"2vCKd": "ghg", "Sp3Fa": "vsme", "B7fAa": "dcma", "S9IRP": "hse", "TYISD": "iso", "xLKG4": "bundle", "ged5o": "cbam", "fe3mu": "dma", "EmReA": "evm", "nKh3L": "hira"}
+
+
+def next_spotlight(log):
+    """A product added to the shop in the last 3 weeks that has not had its LinkedIn spotlight yet."""
+    done = set(log.get("spotlighted", []))
+    for p in catalog.launches():
+        if p.get("linkedin", True) and p.get("site", True) and p["key"] not in done:
+            return p
+    return None
+
+
+def write_spotlight(p, recent):
+    about = open(os.path.join(ROOT, "author.md"), encoding="utf-8").read()
+    details = re.sub("<[^>]+>", " ", p["body_html"])[:1500]
+    recent_txt = "\n---\n".join(recent[-5:])
+    return claude(f"""You write LinkedIn posts for this professional:\n{about}\n
+He has just released a new Excel template. Write a post that is useful on its own: open with the real problem
+practitioners face (a sharp, specific insight a senior practitioner would know), explain the method or check that
+solves it in 3-4 short lines, then mention in one or two sentences that he built a template that does this, and that
+the link is in the first comment. No price, no discount, no hard sell.
+Template: {p['title']}\nWhat it does: {p['description']}\nDetails (only use these facts): {details}\n
+Recent posts (do not repeat their hooks or angles):\n{recent_txt}\n
+Rules: first person, professional and warm, no hype, no emojis except at most one, no invented statistics or client
+stories, 120-220 words, short paragraphs, end with 3 relevant hashtags on the last line (never more than 3).
+LinkedIn platform rules: no engagement bait, no tagging, no links in the post text, no misleading claims, no prices.
+Return only the post text.""")
 
 
 def make_visual(text, article):
@@ -142,8 +170,7 @@ def make_visual(text, article):
     import postcard
     key = None
     if article:
-        m = re.search(r"payhip\.com/b/(\w+)", article.get("product", "") or "")
-        key = PAYHIP_KEY.get(m.group(1)) if m else None
+        key = catalog.key_for_url(article.get("product", ""), default=None)
     raw = claude(f"""Turn this LinkedIn post into ONE infographic that shows its core idea visually.
 Post:\n{text}\n
 The design is premium and minimal (serif headline, gold accents), so write like a luxury consultancy: calm, sharp, expert.
@@ -217,12 +244,20 @@ def main():
         return
     urn = person_urn()
     rnd = random.Random(f"{today}-{slot}")
-    article = latest_unshared(log) if rnd.random() < 0.7 else None
-    text = write_post(article, [p["text"] for p in log["posts"]])
+    # a newly launched product gets one spotlight post (at most one spotlight a day), otherwise article or tip
+    spot = next_spotlight(log)
+    if spot and any(p["date"] == today and p.get("spotlight") for p in log["posts"]):
+        spot = None
+    if spot:
+        article = None
+        text = write_spotlight(spot, [p["text"] for p in log["posts"]])
+    else:
+        article = latest_unshared(log) if rnd.random() < 0.7 else None
+        text = write_post(article, [p["text"] for p in log["posts"]])
     body = {"author": urn, "commentary": text, "visibility": "PUBLIC",
             "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
             "lifecycleState": "PUBLISHED", "isReshareDisabledByAuthor": False}
-    vis = make_visual(text, article)
+    vis = make_visual(text, article or ({"product": catalog.shop_url(spot)} if spot else None))
     if vis:
         img = upload_image(urn, vis[0])
         if img:
@@ -242,7 +277,15 @@ def main():
               "message": {"text": f"Full guide with the worked example: {BASE}/blog/{article['slug']}/?utm_source=linkedin&utm_medium=comment"}}
         cst, cjs, _ = api("POST", "https://api.linkedin.com/rest/socialActions/" + urllib.parse.quote(pid, safe="") + "/comments", cm)
         print("first comment", cst if cst in (200, 201) else f"failed {cst} {cjs}")
-    log["posts"].append({"date": today, "slot": slot, "id": pid, "slug": article["slug"] if article else None, "text": text})
+    if spot and pid:
+        cm = {"actor": urn, "object": pid,
+              "message": {"text": f"The template: {BASE}/templates/{spot['slug']}/?utm_source=linkedin&utm_medium=comment"}}
+        cst, cjs, _ = api("POST", "https://api.linkedin.com/rest/socialActions/" + urllib.parse.quote(pid, safe="") + "/comments", cm)
+        print("first comment", cst if cst in (200, 201) else f"failed {cst} {cjs}")
+    log["posts"].append({"date": today, "slot": slot, "id": pid, "slug": article["slug"] if article else None, "text": text,
+                         "spotlight": spot["key"] if spot else None})
+    if spot:
+        log.setdefault("spotlighted", []).append(spot["key"])
     log["posts"] = log["posts"][-60:]
     if article:
         log["shared_slugs"].append(article["slug"])

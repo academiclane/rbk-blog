@@ -11,15 +11,27 @@ IMG = os.path.join(ROOT, "content", "img")
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from visuals import pin  # noqa: E402
 
-PRODUCTS = {
-    "ghg": ("GHG Inventory Calculator", "https://payhip.com/b/2vCKd"),
-    "vsme": ("VSME Sustainability Report Workbook", "https://payhip.com/b/Sp3Fa"),
-    "dcma": ("Schedule Health Check (DCMA 14-point)", "https://payhip.com/b/B7fAa"),
-    "hse": ("HSE Incident Register & KPI Dashboard", "https://payhip.com/b/S9IRP"),
-    "iso": ("ISO 14001 Aspects & Legal Register", "https://payhip.com/b/TYISD"),
-    "bundle": ("Compliance & Planning Toolkit (all 5)", "https://payhip.com/b/xLKG4"),
-    "gis": ("GIS mapping and spatial analysis services", "/gis/"),
-}
+import catalog  # noqa: E402
+
+# every product in the shop catalogue (new Gumroad/Payhip listings are added by sync_shop.py), plus the GIS service
+CATALOG = [p for p in catalog.load() if p.get("site", True)]
+PRODUCTS = {p["key"]: (p.get("name") or p["title"], catalog.shop_url(p)) for p in CATALOG}
+PRODUCTS["gis"] = ("GIS mapping and spatial analysis services", "/gis/")
+
+
+def launch_note():
+    """New products get articles first: the writer is asked to cover one that has no article yet."""
+    covered = set()
+    for f in os.listdir(POSTS):
+        m = re.search(r"^product:\s*(.+)$", open(os.path.join(POSTS, f), encoding="utf-8").read(), re.M)
+        if m:
+            covered.add(m.group(1).strip())
+    new = [p for p in CATALOG if catalog.is_launch(p) and catalog.shop_url(p) not in covered]
+    if not new:
+        return ""
+    lines = "\n".join(f"- {p['key']}: {p['title']} | {p['description']} | idea: {p.get('topic', '')}" for p in new)
+    return ("\n\nNEW PRODUCTS just launched in the shop with no article yet. Write today's article for one of these "
+            "(a real search-intent topic the product helps with), unless the strategy note says otherwise:\n" + lines)
 
 
 def existing_titles():
@@ -52,6 +64,8 @@ About the author:
 Topic pool (topic | product key):
 {open(os.path.join(ROOT, 'topics.md'), encoding='utf-8').read()}
 
+All product keys you can link (key: name): {json.dumps({k: v[0] for k, v in PRODUCTS.items()}, ensure_ascii=False)}
+
 Titles already published (do NOT repeat or closely duplicate):
 {json.dumps(existing_titles(), ensure_ascii=False)}
 
@@ -74,7 +88,7 @@ Return ONLY a JSON object, no code fence:
 {{"title": "...", "slug": "lowercase-words-with-hyphens", "description": "one sentence, max 160 chars",
 "hook": "a short expert line shown above the title on the article images (max 44 chars): a sharp insight or stake, not clickbait, not a question",
 "product": "<product key>", "body": "markdown body"}}"""
-    prompt += strategy_note()
+    prompt += launch_note() + strategy_note()
     res = subprocess.run(["claude", "-p", prompt, "--output-format", "text", "--allowedTools", "WebSearch,WebFetch"], capture_output=True, text=True, timeout=1200)
     if res.returncode != 0:
         sys.exit("claude failed: " + res.stderr[-2000:])

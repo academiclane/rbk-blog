@@ -9,8 +9,8 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from pinkit import article_pin, hero_image  # noqa: E402
+import catalog  # noqa: E402
 
-KEYS = {"2vCKd": "ghg", "Sp3Fa": "vsme", "B7fAa": "dcma", "S9IRP": "hse", "TYISD": "iso", "xLKG4": "bundle", "ged5o": "cbam", "fe3mu": "dma", "EmReA": "evm", "nKh3L": "hira"}
 POSTS = os.path.join(ROOT, "content", "posts")
 IMG = os.path.join(ROOT, "content", "img")
 
@@ -20,7 +20,7 @@ for f in sorted(os.listdir(POSTS)):
     title = re.search(r"^title:\s*(.+)$", s, re.M).group(1).strip()
     slug = re.search(r"^slug:\s*(.+)$", s, re.M).group(1).strip()
     prod = (re.search(r"^product:\s*(.+)$", s, re.M) or [None, ""])[1]
-    key = "gis" if "/gis/" in prod else next((v for k, v in KEYS.items() if k in prod), "bundle")
+    key = "gis" if "/gis/" in prod else catalog.key_for_url(prod)
     hook = (re.search(r"^hook:\s*(.+)$", s, re.M) or [None, ""])[1].strip()
     img = f"pin_{slug}.jpg"
     hero = f"hero_{slug}.jpg"
