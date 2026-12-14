@@ -75,21 +75,6 @@
   "gumroad": "https://rbktoolkits.gumroad.com/l/vyhup"
  },
  {
-  "key": "bundle",
-  "slug": "esg-hse-planning-excel-toolkit",
-  "title": "ESG, HSE & Project Planning Excel Toolkit (5 Templates)",
-  "description": "All five templates in one download: GHG calculator, VSME report workbook, DCMA schedule check, HSE incident register and ISO 14001 registers.",
-  "keywords": [
-   "esg excel templates",
-   "hse templates bundle",
-   "compliance toolkit excel",
-   "project controls templates"
-  ],
-  "body_html": "<p>GHG Inventory Calculator, VSME Report Workbook, DCMA Schedule Health Check, HSE Incident Register and ISO 14001 Aspects &amp; Legal Register in one download (.zip of 5 .xlsx files).</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
-  "payhip": "https://payhip.com/b/xLKG4",
-  "gumroad": "https://rbktoolkits.gumroad.com/l/lvlcrf"
- },
- {
   "key": "sbcc",
   "slug": "small-business-dashboard-excel",
   "title": "Small Business Dashboard in Excel: Finance, Cash Flow & KPIs",
@@ -103,5 +88,80 @@
   "body_html": "<p>A ready-to-use Excel workbook for tracking a small business's finances and performance in one place.</p><p><strong>What it contains</strong></p><ul><li>13 worksheets: Settings, Dashboard, Sales, Expenses, Customers, Inventory, Budget vs Actual, Cash Flow, Tax Reserve, Pricing, KPI Targets and Lists</li><li>Tracking: revenue, expenses, net profit and margin, orders and average order value, outstanding invoices, monthly trends, sales by channel, customer lifetime value, and inventory with reorder alerts</li><li>Planning: monthly budget vs actual, a 12-month cash-flow forecast against actual cash, tax-reserve planning, pricing and break-even suggestions, KPI targets vs actual</li><li>Colour-coded inputs, a fully populated demo workbook and an 11-page Quick Start Guide</li><li>Room for 500 sales rows, 500 expense rows, 200 customers, 200 inventory items and 30 pricing scenarios</li></ul><p><strong>Who it is for:</strong> freelancers, service businesses, online sellers, agencies and side businesses that have outgrown basic income and expense tracking.</p><p><em>Microsoft Excel (.xlsx). A management and planning tool, not accounting, tax or legal advice.</em></p>",
   "payhip": "",
   "gumroad": "https://rbktoolkits.gumroad.com/l/small-business-command-center"
+ },
+ {
+  "key": "cbam",
+  "slug": "cbam-calculator-excel",
+  "title": "CBAM Calculator Excel: Embedded Emissions & Certificate Cost (2026)",
+  "description": "Estimate CBAM embedded emissions, free allocation adjustment, certificates and cost per quarter, and check the 50-tonne threshold, in one Excel workbook.",
+  "keywords": [
+   "cbam calculator excel",
+   "cbam certificate cost",
+   "embedded emissions calculator",
+   "cbam 50 tonne threshold"
+  ],
+  "body_html": "<p><strong>Know your CBAM cost before your customs broker asks.</strong> Since 1 January 2026 the EU Carbon Border Adjustment Mechanism is in its definitive period: importers of iron and steel, aluminium, cement, fertilisers and hydrogen must account for the emissions embedded in their goods and buy CBAM certificates for them from February 2027. This Excel calculator turns your import data into embedded emissions, certificates and a cost estimate per quarter.</p><h3>What it calculates</h3><ul><li>Embedded emissions per consignment from actual supplier data or default values (direct and, for cement and fertilisers, indirect emissions)</li><li>Free allocation adjustment: net mass x CBAM benchmark x CBAM factor x cross-sectoral correction factor</li><li>Deduction for carbon price paid in the country of origin</li><li>Number of CBAM certificates and estimated cost with the published 2026 quarterly prices (Q1 75.36, Q2 75.28, Q3 82.32 EUR per tCO2e)</li><li>De minimis check against the 50-tonne annual threshold</li><li>Totals by quarter and by sector, average intensity, share of imports on default values, and a cost chart</li></ul><h3>What is inside</h3><ul><li>Import log for up to 400 consignments with drop-downs and worked examples</li><li>Settings with the CBAM factor schedule (97.5% in 2026 falling to 0 in 2034), default value mark-ups and certificate prices, each with its source</li><li>Supplier data request sheet: the 10 data points to ask your non-EU suppliers for</li><li>Start-here guide with the formulas explained</li></ul><h3>Who it is for</h3><p>EU importers and purchasing teams, customs representatives, finance teams budgeting the 2026 CBAM cost, and non-EU producers who need to show customers their embedded emissions.</p><h3>Questions</h3><p><strong>Does it replace the CBAM registry declaration?</strong> No. It prepares and checks your numbers and helps you budget; you file the declaration in the CBAM registry.</p><p><strong>Are default values included?</strong> You enter the default value for your CN code and country from the Commission's implementing act; the workbook applies it to your mass.</p><p><strong>Format?</strong> Microsoft Excel (.xlsx). Instant download.</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "https://payhip.com/b/ged5o",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/cbam-calculator-excel"
+ },
+ {
+  "key": "dma",
+  "slug": "double-materiality-assessment-template-excel",
+  "title": "Double Materiality Assessment Template Excel (CSRD / ESRS)",
+  "description": "Score impacts, risks and opportunities by ESRS topic, apply thresholds and get material topics, a materiality matrix and an audit trail, in Excel.",
+  "keywords": [
+   "double materiality assessment template",
+   "csrd double materiality excel",
+   "esrs materiality assessment",
+   "materiality matrix template"
+  ],
+  "body_html": "<p><strong>Run a double materiality assessment your auditor can follow.</strong> The ESRS require you to assess sustainability matters from two angles: your impacts on people and the environment, and the financial risks and opportunities for your company. This workbook gives you a clear scoring method, thresholds, the list of material ESRS topics and a materiality matrix, with every judgement documented.</p><h3>What it does</h3><ul><li>IRO register for up to 150 impacts, risks and opportunities, tagged by ESRS topic (E1-E5, S1-S4, G1 or entity-specific), value chain stage and time horizon</li><li>Impact materiality: scale, scope, irremediability and likelihood on 1-5 scales, with severity taking precedence for potential human rights impacts</li><li>Financial materiality: magnitude x likelihood</li><li>Your thresholds, applied automatically: material or not material for each IRO and each topic</li><li>Materiality matrix chart and material-IROs-by-topic chart for board and auditor packs</li><li>Stakeholder engagement log linked to IRO IDs</li></ul><h3>Who it is for</h3><p>Sustainability managers, CFO teams, consultants and SMEs preparing CSRD reports, voluntary ESRS or VSME reports, or answering customer and bank ESG questionnaires. Works for the top-down (topic first) or bottom-up approach allowed by the revised ESRS.</p><h3>What is inside</h3><ul><li>Scoring scales with definitions you can adapt</li><li>ESRS topic list with sub-topic examples</li><li>Six worked example IROs showing the format</li><li>Start-here guide explaining each formula</li></ul><h3>Questions</h3><p><strong>Is the scoring method mandated?</strong> No: the ESRS let you set your own method and thresholds. This workbook gives you a transparent, documented one you can adjust.</p><p><strong>Format?</strong> Microsoft Excel (.xlsx). Instant download.</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "https://payhip.com/b/fe3mu",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/double-materiality-assessment-template-excel"
+ },
+ {
+  "key": "evm",
+  "slug": "earned-value-s-curve-excel-template",
+  "title": "Earned Value Management Excel Template with S-Curve (SPI, CPI, EAC)",
+  "description": "Track planned value, earned value and actual cost, get SPI, CPI, EAC, VAC, TCPI and a forecast finish date, with an automatic S-curve chart.",
+  "keywords": [
+   "earned value management excel template",
+   "s curve excel template",
+   "spi cpi calculator",
+   "project progress tracker excel"
+  ],
+  "body_html": "<p><strong>See if your project is late and over budget before the client does.</strong> Percent complete alone hides problems. Earned value compares what you planned, what you have actually achieved and what it cost, so schedule and cost overruns show up months earlier. This Excel tracker does the calculations and draws the S-curve for your monthly report.</p><h3>What it calculates</h3><ul><li>Planned value (PV), earned value (EV) and actual cost (AC) by activity and in total</li><li>Schedule and cost variance (SV, CV), SPI and CPI, with red flags below 0.95</li><li>Estimate at completion (EAC), estimate to complete (ETC), variance at completion (VAC) and TCPI</li><li>Forecast duration and forecast finish date</li><li>Monthly planned S-curve built automatically from activity dates and budgets, with earned and actual curves you update each month</li></ul><h3>What is inside</h3><ul><li>Activity sheet for up to 200 activities or WBS elements</li><li>36-month S-curve with chart</li><li>Dashboard with each KPI explained in plain words</li><li>Worked example: a 12 MW solar plant EPC project</li></ul><h3>Who it is for</h3><p>Project managers, planners and project controls engineers on EPC, construction, engineering, energy and IT projects; works alongside Primavera P6 or MS Project exports.</p><h3>Questions</h3><p><strong>Do I need Primavera P6?</strong> No. Enter budgets and dates directly or paste them from a P6 or MS Project export.</p><p><strong>Format?</strong> Microsoft Excel (.xlsx). Instant download.</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "https://payhip.com/b/EmReA",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/earned-value-s-curve-excel-template"
+ },
+ {
+  "key": "hira",
+  "slug": "risk-assessment-template-excel-5x5",
+  "title": "Risk Assessment Template Excel: 5x5 HSE Risk Register (HIRA / JSA)",
+  "description": "Rate hazards on a 5x5 matrix, plan controls with the hierarchy of controls, track residual risk, owners and overdue actions, in one Excel register.",
+  "keywords": [
+   "risk assessment template excel",
+   "5x5 risk matrix template",
+   "hse risk register excel",
+   "hazard identification risk assessment"
+  ],
+  "body_html": "<p><strong>A risk assessment that actually drives action.</strong> Identify hazards, rate them with a 5x5 likelihood x severity matrix, record existing controls, add further controls using the hierarchy of controls and track the residual risk, owner and due date until the action is closed.</p><h3>What it does</h3><ul><li>Register for up to 300 task and hazard rows with drop-downs</li><li>Initial and residual risk scores and colour-coded bands (Low, Medium, High, Extreme)</li><li>Control type picked from the hierarchy: elimination, substitution, engineering, administrative, PPE</li><li>Owners, due dates, status and automatic OVERDUE flags</li><li>Dashboard: risk profile before and after controls, open and overdue actions, High or Extreme risks still open, controls by type</li><li>Editable 5x5 matrix and band thresholds to match your procedure</li></ul><h3>Who it is for</h3><p>HSE managers, site supervisors, contractors preparing RAMS and method statements, and companies building an ISO 45001 system (clause 6.1.2) or answering client prequalification.</p><h3>What is inside</h3><ul><li>Worked examples: work at height, grinding, forklift traffic, display screen work</li><li>Start-here guide with the scoring rules</li></ul><h3>Questions</h3><p><strong>Can I change the matrix?</strong> Yes: band thresholds and action wording are editable.</p><p><strong>Format?</strong> Microsoft Excel (.xlsx). Instant download.</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "https://payhip.com/b/nKh3L",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/risk-assessment-template-excel-5x5"
+ },
+ {
+  "key": "bundle",
+  "slug": "esg-hse-planning-excel-toolkit",
+  "title": "ESG, HSE & Project Planning Excel Toolkit (5 Templates)",
+  "description": "All five templates in one download: GHG calculator, VSME report workbook, DCMA schedule check, HSE incident register and ISO 14001 registers.",
+  "keywords": [
+   "esg excel templates",
+   "hse templates bundle",
+   "compliance toolkit excel",
+   "project controls templates"
+  ],
+  "body_html": "<p>GHG Inventory Calculator, VSME Report Workbook, DCMA Schedule Health Check, HSE Incident Register and ISO 14001 Aspects &amp; Legal Register in one download (.zip of 5 .xlsx files).</p><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "https://payhip.com/b/xLKG4",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/lvlcrf"
  }
 ]
