@@ -154,6 +154,36 @@
   "added": "2026-12-14"
  },
  {
+  "key": "kidsfin",
+  "slug": "kids-financial-literacy-printable-pack-ages-7-12",
+  "title": "Kids Financial Literacy Pack Printable (Ages 7-12)",
+  "description": "Printable financial literacy pack for kids ages 7-12. Teaches money skills through hands-on activities, without the lecture. For parents and teachers.",
+  "keywords": [
+   "kids financial literacy printable",
+   "money skills for kids ages 7-12",
+   "financial literacy activities for kids",
+   "printable money worksheets for kids",
+   "teach kids about money"
+  ],
+  "body_html": "<p><strong>Money Explorers</strong> is a hands-on, printable financial literacy journey for kids ages 7-12. It teaches money skills without turning them into a lecture.</p><h3>Who it is for</h3><ul><li>Parents teaching money skills at home</li><li>Teachers and educators working with children ages 7-12</li></ul><h3>What it does</h3><ul><li>Builds money skills through hands-on activities</li><li>Keeps learning practical and engaging rather than lecture-style</li></ul><h3>Format</h3><ul><li>Printable pack, ready to print and use</li></ul><p><em>All templates: licensed for use within the buying organisation. Templates support your work; they are not legal, audit or professional advice. Need a custom version or the work done for you? info@rasoolbuxkhoso.com</em></p>",
+  "payhip": "",
+  "gumroad": "https://rbktoolkits.gumroad.com/l/money-explorers-kids-financial-literacy",
+  "added": "2026-12-14",
+  "auto": true,
+  "board": "business",
+  "site": false,
+  "linkedin": false,
+  "name": "Money Explorers Kids Finance Pack",
+  "label": "KIDS FINANCE",
+  "hook": "Hands-on money skills for ages 7-12",
+  "tone": [
+   60,
+   34,
+   70
+  ],
+  "topic": "How to teach kids about money: practical financial literacy activities for ages 7-12"
+ },
+ {
   "key": "bundle",
   "slug": "esg-hse-planning-excel-toolkit",
   "title": "ESG, HSE & Project Planning Excel Toolkit (5 Templates)",
