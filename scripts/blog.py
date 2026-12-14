@@ -279,14 +279,30 @@ FAQ = [
 ]
 
 
+TPL_HOOK = {"ghg": "Scope 1, 2 and 3 totals from your own data.", "vsme": "The SME sustainability report, organised.",
+            "dcma": "Score your P6 schedule against 14 checks.", "hse": "Incidents in. LTIFR and TRIR out.",
+            "iso": "Aspects, significance and legal duties.", "bundle": "Five field-tested workbooks, one download.",
+            "sbcc": "Sales, cash and KPIs on one dashboard."}
+
+
+def tpl_covers():
+    """Draw a 1200x630 cover per template in the site's design (no cropping anywhere: cards and pages use this ratio)."""
+    import pinkit
+    os.makedirs(os.path.join(TPL, "img"), exist_ok=True)
+    for p in PRODUCTS:
+        pinkit.hero_image(pinkit.NAMES.get(p["key"], p["title"]), p["key"], os.path.join(TPL, "img", f"tpl_{p['key']}.jpg"),
+                          hook=TPL_HOOK.get(p["key"], ""), kicker="EXCEL TEMPLATE")
+
+
 def build_templates(posts, year):
     if os.path.exists(TPL):
         shutil.rmtree(TPL)
     os.makedirs(TPL)
     covers = os.path.join(ROOT, "content", "covers")
+    tpl_covers()
     for p in PRODUCTS:
         url = f"{BASE}/templates/{p['slug']}/"
-        img = f"{BASE}/templates/img/{p['key']}.jpg" if os.path.exists(os.path.join(covers, p["key"] + ".jpg")) else ""
+        img = f"{BASE}/templates/img/tpl_{p['key']}.jpg?v={VER}"
         guides = [q for q in posts if PROD_BY_URL.get((q.get("product") or "").strip(), {}).get("key") == p["key"]][:6]
         gl = ("<h2>Free guides on this topic</h2><ul>" + "".join(f'<li><a href="/blog/{q["slug"]}/">{html.escape(q["title"])}</a></li>' for q in guides) + "</ul>") if guides else ""
         btns = "".join(f'<a class="btn{c}" href="{u}">{lab}</a>' for u, lab, c in
@@ -305,7 +321,7 @@ def build_templates(posts, year):
                      ogtype="product", base=BASE, css=CSS)
                 + f'<article><p class="meta"><a href="/templates/">Templates</a> · Excel</p><h1>{html.escape(p["title"])}</h1>'
                 + f'<p class="meta">{html.escape(p["description"])}</p>'
-                + (f'<img src="/templates/img/{p["key"]}.jpg" alt="{html.escape(p["title"])}" style="width:100%;border-radius:14px;margin:12px 0">' if img else "")
+                + f'<img src="/templates/img/tpl_{p["key"]}.jpg?v={VER}" width="1200" height="630" alt="{html.escape(p["title"])}" style="display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:14px;margin:12px 0">'
                 + f'<div class="cta">{btns}<a class="btn b2" href="/#contact">Need it customised? Free 20-min call</a></div>'
                 + p["body_html"] + gl + "<h2>Questions</h2>" + faq + "<h2>Other templates</h2><ul>" + others + "</ul></article>"
                 + FOOT.format(year=year))
@@ -316,11 +332,11 @@ def build_templates(posts, year):
         for f in os.listdir(covers):
             shutil.copy(os.path.join(covers, f), os.path.join(TPL, "img", f))
     cards = "".join(f'<a class="card" href="/templates/{p["slug"]}/">'
-                    + (f'<img src="/templates/img/{p["key"]}_sq.jpg" alt="">' if os.path.exists(os.path.join(covers, p["key"] + "_sq.jpg")) else "<span></span>")
+                    + f'<img src="/templates/img/tpl_{p["key"]}.jpg?v={VER}" width="1200" height="630" alt="" loading="lazy">'
                     + f'<div><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["description"])}</p></div></a>' for p in PRODUCTS)
     idx = (head(title="Excel templates for ESG, carbon, HSE, ISO 14001 and project controls | RBK Toolkits",
                 desc="Ready-to-use Excel templates: GHG Scope 1-3 calculator, VSME report workbook, DCMA 14-point schedule check, HSE incident register, ISO 14001 registers.",
-                url=f"{BASE}/templates/", img="", ogtype="website", base=BASE, css=CSS)
+                url=f"{BASE}/templates/", img=f"{BASE}/templates/img/tpl_bundle.jpg?v={VER}", ogtype="website", base=BASE, css=CSS)
            + "<h1>Excel templates</h1><p class=\"meta\">Built by a practising ESG, HSE and project-controls consultant. Instant download.</p>"
            + f'<div class="list">{cards}</div>' + FOOT.format(year=year))
     open(os.path.join(TPL, "index.html"), "w", encoding="utf-8").write(idx)
