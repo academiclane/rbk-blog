@@ -44,7 +44,7 @@ for ($i = 0; $i < $zip->numFiles; $i++) {
     $name = $zip->getNameIndex($i);
     if (strpos($name, $prefix) !== 0 || substr($name, -1) === '/') { continue; }
     $rel = substr($name, strlen($prefix));
-    if (strpos($rel, '..') !== false || !preg_match('#^(blog/[A-Za-z0-9._/-]+|templates/[A-Za-z0-9._/-]+|privacy\.html|sitemap\.xml|robots\.txt)$#', $rel)) { continue; }
+    if (strpos($rel, '..') !== false || !preg_match('#^(blog/[A-Za-z0-9._/-]+|templates/[A-Za-z0-9._/-]+|gis/[A-Za-z0-9._/-]+|privacy\.html|sitemap\.xml|robots\.txt)$#', $rel)) { continue; }
     if (!preg_match('#\.(html|xml|jpg|jpeg|png|webp|css|txt)$#i', $rel)) { continue; }
     $dest = $tmp . '/' . $rel;
     @mkdir(dirname($dest), 0755, true);
@@ -67,6 +67,13 @@ if (is_dir($www . '/blog')) { rename($www . '/blog', $old); }
 if (!rename($tmp . '/blog', $www . '/blog')) { if (is_dir($old)) rename($old, $www . '/blog'); say('swap failed'); exit(1); }
 if (file_exists($tmp . '/privacy.html')) { copy($tmp . '/privacy.html', $www . '/privacy.html'); }
 foreach (['sitemap.xml', 'robots.txt'] as $rf) { if (file_exists("$tmp/$rf")) { copy("$tmp/$rf", "$www/$rf"); } }
+foreach (['gis'] as $sec) {
+    if (!is_dir("$tmp/$sec")) { continue; }
+    $so = "$www/{$sec}_old"; rrm($so);
+    if (is_dir("$www/$sec")) { rename("$www/$sec", $so); }
+    if (!rename("$tmp/$sec", "$www/$sec")) { if (is_dir($so)) rename($so, "$www/$sec"); say("$sec swap failed"); }
+    rrm($so);
+}
 if (is_dir($tmp . '/templates')) {
     $told = $www . '/templates_old';
     rrm($told);
@@ -84,6 +91,32 @@ if ($home !== false && strlen($home) > 50000 && stripos($home, '</html>') !== fa
         say('homepage updated');
     }
 }
+// Pinterest pin images: published on the 'pin-images' branch (last few days only)
+$pz = $here . '/pins.zip';
+$pok = false;
+if (function_exists('curl_init')) {
+    $fh = fopen($pz, 'w');
+    $c = curl_init('https://codeload.github.com/academiclane/rbk-blog/zip/refs/heads/pin-images');
+    curl_setopt_array($c, [CURLOPT_FILE => $fh, CURLOPT_FOLLOWLOCATION => true, CURLOPT_TIMEOUT => 150, CURLOPT_USERAGENT => 'rbk-blog-pull']);
+    $pok = curl_exec($c) && curl_getinfo($c, CURLINFO_HTTP_CODE) == 200;
+    curl_close($c);
+    fclose($fh);
+}
+$pn = 0;
+if ($pok && filesize($pz) > 1000) {
+    $z = new ZipArchive();
+    if ($z->open($pz) === true) {
+        @mkdir($www . '/blog/pins/img', 0755, true);
+        for ($i = 0; $i < $z->numFiles; $i++) {
+            $name = $z->getNameIndex($i);
+            if (!preg_match('#^rbk-blog-pin-images/img/([0-9]{4}-[0-9]{2}-[0-9]{2}-[A-Za-z0-9_-]+\.jpg)$#', $name, $mm)) { continue; }
+            file_put_contents($www . '/blog/pins/img/' . $mm[1], $z->getFromIndex($i));
+            $pn++;
+        }
+        $z->close();
+    }
+    @unlink($pz);
+}
 rrm($old);
 rrm($tmp);
-say("ok, $n files installed");
+say("ok, $n files installed, $pn pin images");
