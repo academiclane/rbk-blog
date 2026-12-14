@@ -143,11 +143,13 @@ def make_visual(text, article):
         key = PAYHIP_KEY.get(m.group(1)) if m else None
     raw = claude(f"""Turn this LinkedIn post into ONE infographic that shows its core idea visually.
 Post:\n{text}\n
+The design is premium and minimal (serif headline, gold accents), so write like a luxury consultancy: calm, sharp, expert.
 Return ONLY JSON: {{"type": one of checklist|steps|comparison|mistake_fix|formula|key_points,
+"hook": a short scroll-stopping line shown in italics above the headline (max 44 chars): a sharp insight, stake or common mistake, never clickbait,
 "title": headline max 55 chars (not the same as the post's first line, but the same idea),
 "subtitle": optional context max 70 chars or "",
 "items": 3-5 short lines max 60 chars each (for formula: the calculation lines, last line = result; empty for comparison/mistake_fix),
-"left": {{"label": "...", "items": [2-3 lines]}} and "right": {{"label": "...", "items": [2-3 lines]}} only for comparison/mistake_fix,
+"left": {{"label": "...", "items": [2-3 lines]}} and "right": {{"label": "...", "items": [2-3 lines]}} only for comparison/mistake_fix (labels like "The mistake" / "The fix"),
 "key": the topic area, one of ghg (carbon/GHG), vsme (ESG reporting/CSRD), dcma (P6/scheduling), hse (safety), iso (ISO 14001/45001), gis (GIS/mapping), bundle (other)}}
 Use only facts and numbers that are in the post. No prices.""")
     try:

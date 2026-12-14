@@ -106,12 +106,16 @@ BEST PERFORMING PINS SO FAR (learn from their angle and wording, do not copy):
 
 Each pin must use a different angle: pain point, outcome, how-to, checklist, mistake to avoid, who it is for, audit or deadline,
 comparison, question, step-by-step, myth vs fact, quick win. Titles 5-11 words, concrete, with words people type into
-Pinterest and Google search. Only claim what the product details say. No prices, discounts, fake numbers or testimonials.
+Pinterest and Google search. Tone: premium, calm, expert, like a luxury consultancy, never shouty. Only claim what the product details say. No prices, discounts, fake numbers or testimonials.
 Return ONLY a JSON array of objects:
 {{"key": product key, "layout": one of {LAYOUTS} (pick the one that suits the angle: checklist for lists of checks,
 steps for how-to, question for question titles, zoom or window for showcasing the sheet),
 "title": headline (max 64 chars; for layout question it must be a question),
+"hook": a short scroll-stopping line shown in elegant italics above the title (max 44 chars): a sharp insight, a common
+mistake, a stake or a surprising truth, e.g. "Most P6 schedules fail check five." or "Auditors read this page first." Never clickbait, never a question
+when the title is a question, never repeating the title,
 "kicker": 1-3 word label, "points": 3 or 4 short lines (max 44 chars each) that are checks, steps or benefits matching the layout,
+"stat": optional {{"value": a short number that is TRUE per the product details (e.g. "14", "11", "3"), "label": what it counts (max 40 chars)}} or null,
 "cta": call to action (max 26 chars), "description": 200-400 characters with 3-5 relevant keywords ending with a soft call to action,
 "alt": short image alt text}}"""
     r = subprocess.run(["claude", "-p", prompt, "--output-format", "text"], capture_output=True, text=True, timeout=1200)
@@ -175,13 +179,14 @@ def main():
         fn = f"{TODAY}-{i:03d}-{it['key']}.jpg"
         try:
             pinkit.render({"key": it["key"], "layout": layout, "title": it["title"][:80], "kicker": it.get("kicker", ""),
-                           "points": it.get("points") or [], "cta": it.get("cta", ""), "seed": int(pid) % 100000},
+                           "points": it.get("points") or [], "cta": it.get("cta", ""), "seed": int(pid) % 100000,
+                           "hook": it.get("hook", ""), "stat": it.get("stat") if isinstance(it.get("stat"), dict) else None},
                           os.path.join(IMG, fn))
         except Exception as e:
             print("render failed:", e)
             continue
         log.append({"id": pid, "date": str(TODAY), "key": it["key"], "layout": layout, "title": it["title"][:100],
-                    "kicker": it.get("kicker", ""), "description": str(it.get("description", ""))[:480],
+                    "kicker": it.get("kicker", ""), "hook": str(it.get("hook", ""))[:80], "description": str(it.get("description", ""))[:480],
                     "alt": str(it.get("alt", ""))[:120], "image": fn})
         made += 1
     cutoff = str(TODAY - dt.timedelta(days=LOG_DAYS))
