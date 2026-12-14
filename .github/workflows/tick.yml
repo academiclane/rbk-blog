@@ -18,7 +18,7 @@ concurrency:
 jobs:
   tick:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v5
       - name: Start what is due
@@ -26,3 +26,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           DISPATCH_TOKEN: ${{ secrets.DISPATCH_TOKEN }}
         run: python3 scripts/tick.py
+      - name: Make sure the website has the latest build (retries a failed install every hour)
+        continue-on-error: true
+        run: |
+          live=$(curl -fsS --max-time 40 "https://rasoolbuxkhoso.com/blog/latest.xml?t=$(date +%s)" || echo "unreachable")
+          if [ "$live" = "unreachable" ]; then echo "site not reachable this hour"; exit 0; fi
+          if [ -f site/blog/latest.xml ] && [ "$live" != "$(cat site/blog/latest.xml)" ]; then
+            echo "site is behind the repo, installing"
+            curl -fsS --max-time 200 https://rasoolbuxkhoso.com/_deploy/pull.php || echo "install call failed"
+          else
+            echo "site is up to date"
+          fi
