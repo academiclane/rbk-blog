@@ -58,3 +58,6 @@ Each line: topic | product key
 - CBAM reporting for small importers: embedded emissions step by step | ghg
 - ISO 14001 and ISO 45001 together: shared clauses for a small integrated system | iso
 - Monthly Primavera P6 update checklist before you issue the progress report | dcma
+- CBAM declarant authorisation and the 50-tonne threshold: what a small importer must do first | ghg
+- Primavera P6 schedule log: how to read it and fix the warnings before baselining | dcma
+- ISO 45001 management review agenda for a small contractor: inputs, outputs and evidence | iso
