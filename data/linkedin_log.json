@@ -1,6 +1,7 @@
 {
  "shared_slugs": [
-  "environmental-aspects-and-impacts-register-example"
+  "environmental-aspects-and-impacts-register-example",
+  "cbam-small-importers-embedded-emissions"
  ],
  "posts": [
   {
@@ -39,6 +40,14 @@
    "slug": null,
    "text": "A double materiality assessment rarely fails at the scoring. It fails when the auditor asks why a topic is in or out.\n\nMost teams can produce a table of scores. The harder part is showing how each score was reached, because the reasoning often sits in one person's head.\n\nThese are the checks I use:\n\n1. Score the two angles separately. For impacts, use scale, scope, irremediability and likelihood. For financial risks and opportunities, use magnitude x likelihood.\n2. Set your thresholds before you score. Then apply them the same way to every impact, risk and opportunity.\n3. For potential human rights impacts, let severity take precedence over likelihood. A rare event can still be material.\n4. Tag each item by ESRS topic, value chain stage and time horizon. Log which stakeholders informed it.\n\nThe ESRS don't mandate one scoring method. What matters is that yours is clear, consistent and documented.\n\nI built an Excel template that does this. It has an IRO register, thresholds applied automatically, a materiality matrix and a stakeholder log linked to IRO IDs.\n\nThe template:\nhttps://rasoolbuxkhoso.com/templates/double-materiality-assessment-template-excel/?ref=linkedin\n\n#CSRD #ESRS #DoubleMateriality",
    "spotlight": "dma"
+  },
+  {
+   "date": "2026-12-15",
+   "slot": 2,
+   "id": "urn:li:share:7538635684526587904",
+   "slug": "cbam-small-importers-embedded-emissions",
+   "text": "The CBAM 50-tonne threshold has nothing to do with how much you spend.\n\nIt counts net mass, and that is where small importers often miscount.\n\nThree checks before you decide whether you are in scope:\n\n1. Use tonnes of net mass from the customs lines, not invoice value. A small order of a heavy product can cross the line.\n2. Add all CBAM goods together. The threshold is not applied product by product. Confirm each CN code is in Annex I first.\n3. Re-check during the year. If you cross 50 tonnes, you need authorised declarant status before further imports.\n\nIf you are over, the estimate follows a simple order. Here is an illustrative example, with assumed figures. You import 120 tonnes of steel at 2.0 tCO2e per tonne, which gives 240 tCO2e. A free allocation equivalent of 150 tCO2e, deducted at 97.5%, takes off 146.25. That leaves 93.75 certificates.\n\nActual supplier data usually beats default values on cost, so ask for installation-level data early.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/cbam-small-importers-embedded-emissions/?ref=linkedin\n\n#CBAM #CarbonBorderAdjustment #ESG",
+   "spotlight": null
   }
  ],
  "spotlighted": [
