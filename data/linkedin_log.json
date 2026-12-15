@@ -31,9 +31,18 @@
    "slug": null,
    "text": "Your CBAM bill is not embedded emissions multiplied by a carbon price. Most first estimates get this wrong.\n\nSince 1 January 2026, importers of iron and steel, aluminium, cement, fertilisers and hydrogen are in the definitive period. Certificates for these goods are bought from February 2027. The cost is worked out in several steps, and each one changes the number.\n\nThe check I use, per consignment:\n\n1. Start with embedded emissions, from actual supplier data where you have it and default values where you don't. Track how much of your import volume sits on defaults, because that is where the estimate is weakest.\n2. Subtract the free allocation adjustment: net mass x CBAM benchmark x CBAM factor x cross-sectoral correction factor. The CBAM factor is 97.5% in 2026 and falls to 0 in 2034.\n3. Deduct any carbon price paid in the country of origin.\n4. Convert the result to certificates and cost using the quarterly prices, and test your annual imports against the 50-tonne threshold first.\n\nI built an Excel template that runs these steps from an import log, with totals by quarter and by sector. It also includes a sheet listing the data points to request from your non-EU suppliers.\n\nThe link is in the first comment.\n\n#CBAM #CarbonBorderAdjustment #ESG",
    "spotlight": "cbam"
+  },
+  {
+   "date": "2026-12-15",
+   "slot": 0,
+   "id": "urn:li:share:7538502101237223424",
+   "slug": null,
+   "text": "A double materiality assessment rarely fails at the scoring. It fails when the auditor asks why a topic is in or out.\n\nMost teams can produce a table of scores. The harder part is showing how each score was reached, because the reasoning often sits in one person's head.\n\nThese are the checks I use:\n\n1. Score the two angles separately. For impacts, use scale, scope, irremediability and likelihood. For financial risks and opportunities, use magnitude x likelihood.\n2. Set your thresholds before you score. Then apply them the same way to every impact, risk and opportunity.\n3. For potential human rights impacts, let severity take precedence over likelihood. A rare event can still be material.\n4. Tag each item by ESRS topic, value chain stage and time horizon. Log which stakeholders informed it.\n\nThe ESRS don't mandate one scoring method. What matters is that yours is clear, consistent and documented.\n\nI built an Excel template that does this. It has an IRO register, thresholds applied automatically, a materiality matrix and a stakeholder log linked to IRO IDs.\n\nThe template:\nhttps://rasoolbuxkhoso.com/templates/double-materiality-assessment-template-excel/?ref=linkedin\n\n#CSRD #ESRS #DoubleMateriality",
+   "spotlight": "dma"
   }
  ],
  "spotlighted": [
-  "cbam"
+  "cbam",
+  "dma"
  ]
 }
