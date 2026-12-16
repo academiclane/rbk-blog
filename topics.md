@@ -61,3 +61,6 @@ Each line: topic | product key
 - CBAM declarant authorisation and the 50-tonne threshold: what a small importer must do first | ghg
 - Primavera P6 schedule log: how to read it and fix the warnings before baselining | dcma
 - ISO 45001 management review agenda for a small contractor: inputs, outputs and evidence | iso
+- Power BI vs Excel for an HSE incident dashboard: what a small company needs | hse
+- LTIFR vs TRIR vs LTIR: the differences and which one to report | hse
+- Scope 3 category 2 capital goods: how a small company can estimate it | ghg
