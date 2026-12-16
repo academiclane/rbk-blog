@@ -1,4 +1,4 @@
-Last updated: 12 December 2026
+Last updated: 16 December 2026
 
 ## Who is responsible
 Rasool Bux Khoso, environmental, ESG and planning consultant, Turin, Italy. Contact: [info@rasoolbuxkhoso.com](mailto:info@rasoolbuxkhoso.com).
@@ -16,8 +16,12 @@ I do not sell your data and I do not send you marketing emails unless you ask to
 - **GitHub** runs the automation that sends replies and keeps a simple enquiry log.
 - **Google Fonts** delivers the fonts on this site, which means your browser connects to Google servers.
 - **Payhip and Gumroad** process purchases of templates under their own privacy policies.
+- **YouTube (Google)** hosts my videos. My own automation uses YouTube API Services only to upload my videos to my own channel and to read the channel's upload status; it does not access, collect or store data about viewers or other YouTube users.
 
 Some of these providers may process data outside the EU under the safeguards required by the GDPR, such as standard contractual clauses.
+
+## YouTube API Services
+My channel automation uses YouTube API Services. By watching or interacting with my videos on YouTube you are also subject to the [YouTube Terms of Service](https://www.youtube.com/t/terms) and the [Google Privacy Policy](https://policies.google.com/privacy). The automation acts only on my own account; it requests no access to anyone else's Google or YouTube account. If you ever authorize an app that uses YouTube API Services, you can review or revoke its access at any time in your [Google security settings](https://security.google.com/settings/security/permissions).
 
 ## Visit statistics
 To learn which articles are useful, the site counts page views and clicks to the shop, LinkedIn and Pinterest without cookies. Only the date, the page, the kind of source (for example LinkedIn, Pinterest, search) and the referring website name are recorded; no IP address, device identifier or other personal data is stored. Legal basis: legitimate interest in improving the site (GDPR art. 6(1)(f)).
