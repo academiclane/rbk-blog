@@ -225,3 +225,25 @@ if __name__ == "__main__":
     for i, im in enumerate(ims):
         o.paste(im, (i * 480, 0))
     o.save("/tmp/pc/sheet.jpg")
+
+
+
+# ---------------------------------------------------------------- Explorer design (Dec 2026)
+# LinkedIn infographics now use scripts/explorer.py (the approved design for every platform), 1080x1350.
+import explorer as _X  # noqa: E402
+
+_TYPES = {"checklist": "checklist", "steps": "steps", "comparison": "compare", "mistake_fix": "compare",
+          "compare": "compare", "formula": "formula", "key_points": "points", "points": "points"}
+
+
+def render(spec, out, author="Rasool Bux Khoso, PhD", role="ESG · QHSE · PROJECT CONTROLS · GIS"):
+    key = spec.get("key") if spec.get("key") in _X.SERIES else "bundle"
+    typ = _TYPES.get(spec.get("type"), "points")
+    steps = (spec.get("steps") or [{"title": i, "text": ""} for i in (spec.get("items") or []) if i])[:4]
+    ex = {"key": key, "type": typ, "title": spec.get("title", ""), "accent": spec.get("accent", ""),
+          "subtitle": spec.get("subtitle") or spec.get("hook", ""), "steps": steps, "formula": spec.get("formula"),
+          "left": spec.get("left"), "right": spec.get("right"), "note": spec.get("note", ""),
+          "tagline": spec.get("tagline", ""), "badge": spec.get("badge") or ["Save", "This"], "visual": False}
+    if typ == "formula" and not (spec.get("formula") or {}).get("terms"):
+        ex["type"] = "points"
+    _X.safe_poster(ex, out, (1080, 1350))

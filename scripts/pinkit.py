@@ -604,3 +604,82 @@ if __name__ == "__main__":
     for i, im in enumerate(ims):
         o.paste(im, ((i % 3) * 400, (i // 3) * 600))
     o.save("/tmp/pk/sheet.jpg")
+
+
+# =====================================================================================================
+# Explorer design (approved by the owner, Dec 2026): every image is now drawn by scripts/explorer.py.
+# The functions below replace the older ones with the same names and signatures, so every caller
+# (pins.py, write_post.py, refresh_images.py, blog.py) switches to the new design automatically.
+# explorer.safe_poster() checks every image: text inside its box, nothing overlapping, else re-layout.
+# =====================================================================================================
+import explorer as _X  # noqa: E402
+
+_LEGACY = {"window": "showcase", "zoom": "showcase", "question": "steps"}
+
+
+def _badge_words(kicker, default):
+    w = [x for x in re.split(r"\s+", clean(kicker or "")) if x][:2]
+    return [x.capitalize() for x in w] if len(w) == 2 else default
+
+
+def _ex_spec(spec):
+    """Accept both the new Explorer spec and the older pin spec (layout/points/hook/stat)."""
+    key = spec.get("key") if spec.get("key") in THEME else "bundle"
+    typ = spec.get("type") or _LEGACY.get(spec.get("layout"), spec.get("layout")) or "steps"
+    if typ not in ("steps", "checklist", "points", "formula", "compare", "showcase"):
+        typ = "steps"
+    steps = spec.get("steps")
+    if not steps:
+        steps = [{"title": p, "text": ""} for p in (spec.get("points") or []) if p]
+    out = {"key": key, "type": typ, "title": spec.get("title", ""), "accent": spec.get("accent", ""),
+           "subtitle": spec.get("subtitle") or spec.get("hook", ""), "steps": steps, "formula": spec.get("formula"),
+           "left": spec.get("left"), "right": spec.get("right"), "tagline": spec.get("tagline") or "",
+           "note": spec.get("note") or "", "badge": spec.get("badge") or ["Excel", "Template"],
+           "name": NAMES.get(key, ""), "visual": typ in ("steps", "checklist", "points") and spec.get("visual", True),
+           "series": spec.get("series"), "topic": spec.get("topic")}
+    if typ == "formula" and not (spec.get("formula") or {}).get("terms"):
+        out["type"] = "steps"
+    if typ == "compare" and not (spec.get("left") and spec.get("right")):
+        out["type"] = "checklist"
+    if not out["series"]:
+        out["series"], out["topic"] = _X.SERIES.get(key, (THEME[key][2] if key in THEME else "RBK TOOLKIT", ""))
+    return out
+
+
+def render(spec, out):
+    _X.safe_poster(_ex_spec(spec), out, (1000, 1500))
+
+
+def _article_steps(body):
+    steps = []
+    for m in re.finditer(r"^##\s+(.+)$\n+((?:(?!^#).*\n?)*)", body or "", re.M):
+        head = re.sub(r"^\d+[.)]\s*", "", m.group(1)).strip()
+        para = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", m.group(2))                 # links -> text
+        para = re.sub(r"(?m)^\s*(?:[-*+]|\d+[.)])\s+", "", para)                    # list markers
+        para = re.sub(r"\s+", " ", re.sub(r"[|*_`>#]", "", para)).strip()
+        first = re.split(r"(?<=[.!?])\s", para)[0] if para else ""
+        if head and not re.match(r"(?i)(faq|frequently|sources|references|conclusion|get the template)", head):
+            steps.append({"title": _X.trim(head, 60), "text": _X.trim(first, 95)})
+    return steps[:4]
+
+
+def article_pin(title, key, out, body="", hook=""):
+    key = key if key in THEME else "bundle"
+    steps = _article_steps(body)
+    spec = _ex_spec({"key": key, "type": "steps" if len(steps) >= 3 else "showcase", "title": title,
+                     "subtitle": hook or pick_hook(key, title), "steps": steps, "tagline": "Full guide on the blog"})
+    spec.update({"badge": ["Free", "Guide"], "visual": False})
+    _X.safe_poster(spec, out, (1000, 1500))
+
+
+def hero_image(title, key, out, hook="", kicker="FREE GUIDE", size=(1200, 630)):
+    key = key if key in THEME else "bundle"
+    spec = _ex_spec({"key": key, "title": title, "subtitle": hook, "badge": _badge_words(kicker, ["Free", "Guide"])})
+    _X.safe_poster(spec, out, size)
+
+
+def square_image(title, key, out, hook="", kicker="EXCEL TEMPLATE", size=1000):
+    key = key if key in THEME else "bundle"
+    spec = _ex_spec({"key": key, "title": title, "accent": hook if len(hook or "") <= 28 else "",
+                     "badge": _badge_words(kicker, ["Excel", "Template"])})
+    _X.safe_poster(spec, out, (size, size))

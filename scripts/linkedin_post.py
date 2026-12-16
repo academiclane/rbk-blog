@@ -188,15 +188,19 @@ def make_visual(text, article):
         key = catalog.key_for_url(article.get("product", ""), default=None)
     raw = claude(f"""Turn this LinkedIn post into ONE infographic that shows its core idea visually.
 Post:\n{text}\n
-The design is premium and minimal (serif headline, gold accents), so write like a luxury consultancy: calm, sharp, expert.
-Return ONLY JSON: {{"type": one of checklist|steps|comparison|mistake_fix|formula|key_points,
-"hook": a short scroll-stopping line shown in italics above the headline (max 44 chars): a sharp insight, stake or common mistake, never clickbait,
-"title": headline max 55 chars (not the same as the post's first line, but the same idea),
-"note": one expert takeaway sentence max 110 chars (the insight a senior practitioner would add) or "",
-"subtitle": optional context max 70 chars or "",
-"items": 3-4 short lines max 50 chars each (for formula: the calculation lines, last line = result; empty for comparison/mistake_fix),
-"left": {{"label": "...", "items": [2-3 lines]}} and "right": {{"label": "...", "items": [2-3 lines]}} only for comparison/mistake_fix (labels like "The mistake" / "The fix"),
-"key": the topic area, one of ghg (carbon/GHG), vsme (ESG reporting/CSRD), dcma (P6/scheduling), hse (safety), iso (ISO 14001/45001), gis (GIS/mapping), bundle (other)}}
+The design is fixed (cream paper, navy ribbon banner, big rounded navy headline, coral accent line, numbered cards with
+icons, navy footer). Write SHORT, clear text that reads on a phone, in an expert and friendly tone.
+Return ONLY JSON: {{"type": one of steps|checklist|points|formula|compare,
+"title": headline 3-7 words, max 42 chars (same idea as the post, not its first line),
+"accent": short coloured second line max 24 chars (e.g. "Step by Step", "4 Checks", "Mistake vs Fix"),
+"subtitle": one sentence max 95 chars,
+"steps": for steps/checklist/points: 3-4 objects {{"title": max 22 chars, "text": max 62 chars}},
+"formula": for formula only (when the post has a real calculation): {{"terms": [3 terms max 16 chars], "ops": ["-" or "+" or "x", "="],
+  "example": max 30 chars, "columns": [3 x {{"caption": max 32 chars, "lines": [["label max 14", "value max 8"], ...max 3], "result": max 10 chars}}]}},
+"left"/"right": for compare only: {{"label": max 18 chars, "items": [3 lines max 44 chars]}},
+"note": one expert takeaway, handwritten style, max 60 chars, or "",
+"tagline": max 32 chars, e.g. "Check it before you submit.",
+"key": the topic area, one of ghg (carbon/GHG), vsme (ESG reporting/CSRD), dcma (P6/scheduling), hse (safety), iso (ISO 14001/45001), gis (GIS/mapping), cbam, dma, evm, hira, bundle (other)}}
 Use only facts and numbers that are in the post. No prices.""")
     try:
         spec = json.loads(re.search(r"\{.*\}", raw, re.S).group(0), strict=False)
@@ -212,12 +216,12 @@ Use only facts and numbers that are in the post. No prices.""")
         print("visual render failed:", e)
         return None
     parts = [spec.get("title", "")]
-    if spec.get("type") in ("comparison", "mistake_fix"):
+    if spec.get("type") in ("comparison", "mistake_fix", "compare"):
         for side in ("left", "right"):
             sd = spec.get(side) or {}
             parts.append(f"{sd.get('label', '')}: " + "; ".join(map(str, sd.get("items", []))))
     else:
-        parts.append("; ".join(map(str, spec.get("items") or [])))
+        parts.append("; ".join((s.get("title", "") if isinstance(s, dict) else str(s)) for s in (spec.get("steps") or spec.get("items") or [])))
     if spec.get("note"):
         parts.append(str(spec["note"]))
     alt = ("Infographic by Rasool Bux Khoso. " + ". ".join(p for p in parts if p))[:300]

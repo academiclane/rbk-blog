@@ -30,7 +30,7 @@ LOG = os.path.join(PDIR, "log.json")
 TODAY = dt.date.today()
 TARGET = int(os.environ.get("PINS_TARGET", "100"))
 START, STEP = 40, 30          # short ramp for a new account, then the full daily target (100) every day
-LAYOUTS = ["window", "checklist", "zoom", "question", "steps"]
+LAYOUTS = ["steps", "checklist", "formula", "compare", "showcase"]
 LOG_DAYS = 45
 US = ZoneInfo("America/New_York")
 # When US Pinterest users scroll most (US Eastern time). Pins are released into the RSS feeds in these windows,
@@ -129,18 +129,23 @@ BEST PERFORMING PINS SO FAR (learn from their angle and wording, do not copy):
 {chr(10).join(t for _, t in best) or '(no data yet: test varied angles)'}
 
 Each pin must use a different angle: pain point, outcome, how-to, checklist, mistake to avoid, who it is for, audit or deadline,
-comparison, question, step-by-step, myth vs fact, quick win. Titles 5-11 words, concrete, with words people type into
-Pinterest and Google search. Tone: premium, calm, expert, like a luxury consultancy, never shouty. Only claim what the product details say. No prices, discounts, fake numbers or testimonials.
+comparison, step-by-step, myth vs fact, quick win, simple formula. Titles use words people type into Pinterest and Google.
+DESIGN (fixed brand style: cream paper, navy ribbon banner, big rounded navy headline, coral accent line, numbered
+cards with icons): write SHORT text so it reads on a phone. Tone: clear, friendly, expert. Only claim what the product
+details say. No prices, discounts, fake numbers or testimonials.
 Return ONLY a JSON array of objects:
-{{"key": product key, "layout": one of {LAYOUTS} (pick the one that suits the angle: checklist for lists of checks,
-steps for how-to, question for question titles, zoom or window for showcasing the sheet),
-"title": headline (max 50 chars, 4-8 words, readable on a phone grid; for layout question it must be a question),
-"hook": a short scroll-stopping line shown in elegant italics above the title (max 44 chars): a sharp insight, a common
-mistake, a stake or a surprising truth, e.g. "Most P6 schedules fail check five." or "Auditors read this page first." Never clickbait, never a question
-when the title is a question, never repeating the title,
-"kicker": 1-3 word label, "points": 3 short lines (max 34 chars each) that are checks, steps or benefits matching the layout,
-"stat": optional {{"value": a short number that is TRUE per the product details (e.g. "14", "11", "3"), "label": what it counts (max 40 chars)}} or null,
-"cta": call to action (max 22 chars), "description": 200-400 characters with 3-5 relevant keywords in natural sentences ending with a soft call to action (no hashtag lists),
+{{"key": product key,
+"type": one of {LAYOUTS}: steps (how-to, 4-5 steps), checklist (4-5 checks), formula (only when the product details
+  give a real calculation with true example numbers), compare (mistake vs fix, before vs after), showcase (show the sheet),
+"title": headline, 3-7 words, max 42 chars (e.g. "From Import Log to CBAM Cost"),
+"accent": short coloured second line, max 24 chars (e.g. "Step by Step", "5 Quick Checks", "Mistake vs Fix"),
+"subtitle": one sentence, max 95 chars, saying who it helps and the outcome,
+"steps": for steps/checklist/showcase: 3-5 objects {{"title": max 22 chars, "text": max 62 chars}} (showcase: 3 benefits, text ""),
+"formula": for formula only: {{"terms": [3 terms max 16 chars], "ops": ["-" or "+" or "x", "="], "example": max 30 chars,
+  "columns": [3 x {{"caption": max 32 chars, "lines": [["label max 14", "value max 8"], ... max 3], "result": max 10 chars}}]}},
+"left"/"right": for compare only: {{"label": max 18 chars, "items": [3 lines max 44 chars]}},
+"tagline": max 32 chars (e.g. "Track it. Budget it early."), "note": optional handwritten note max 60 chars or "",
+"description": 200-400 characters with 3-5 relevant keywords in natural sentences ending with a soft call to action (no hashtag lists),
 "alt": image alt text that describes what the pin shows (max 120 chars)}}
 Pinterest rules: no misleading or exaggerated claims, no clickbait, no fake urgency, no prices, the pin must match the page it links to."""
     r = subprocess.run(["claude", "-p", prompt, "--output-format", "text"], capture_output=True, text=True, timeout=1200)
@@ -208,21 +213,18 @@ def main():
     made = 0
     rel = release_times(min(n, len(items)))
     for i, it in enumerate(items[:n]):
-        layout = it.get("layout") if it.get("layout") in LAYOUTS else rnd.choices(LAYOUTS, weights=[lw[l] for l in LAYOUTS])[0]
-        if lay and rnd.random() < 0.25:      # some exploration toward better-performing layouts
-            layout = rnd.choices(LAYOUTS, weights=[lw[l] for l in LAYOUTS])[0]
+        layout = it.get("type") if it.get("type") in LAYOUTS else "steps"     # the writer picks the type that fits the content
         pid = f"{TODAY:%y%m%d}{i:03d}"
         fn = f"{TODAY}-{i:03d}-{it['key']}.jpg"
         try:
-            pinkit.render({"key": it["key"], "layout": layout, "title": it["title"][:80], "kicker": it.get("kicker", ""),
-                           "points": it.get("points") or [], "cta": it.get("cta", ""), "seed": int(pid) % 100000,
-                           "hook": it.get("hook", ""), "stat": it.get("stat") if isinstance(it.get("stat"), dict) else None},
-                          os.path.join(IMG, fn))
+            spec = {k: it.get(k) for k in ("key", "title", "accent", "subtitle", "steps", "formula", "left", "right", "tagline", "note")}
+            spec["type"] = layout
+            pinkit.render(spec, os.path.join(IMG, fn))
         except Exception as e:
             print("render failed:", e)
             continue
         log.append({"id": pid, "date": str(TODAY), "key": it["key"], "layout": layout, "title": it["title"][:100],
-                    "kicker": it.get("kicker", ""), "hook": str(it.get("hook", ""))[:80], "description": str(it.get("description", ""))[:480],
+                    "kicker": str(it.get("accent", ""))[:40], "hook": str(it.get("subtitle", ""))[:100], "description": str(it.get("description", ""))[:480],
                     "alt": str(it.get("alt", ""))[:120], "image": fn, "release": rel[made] if made < len(rel) else rel[-1]})
         made += 1
     cutoff = str(TODAY - dt.timedelta(days=LOG_DAYS))
