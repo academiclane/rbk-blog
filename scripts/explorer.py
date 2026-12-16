@@ -71,9 +71,20 @@ def font(fam, px):
 
 
 def cmap(fam):
+    """Characters each font can draw. Read from fonts/cmaps.json (made once with fontTools), so the build
+    servers need no extra library; falls back to fontTools, then to 'assume printable ASCII + Latin-1'."""
     if fam not in _cmaps:
-        from fontTools.ttLib import TTFont
-        _cmaps[fam] = set(TTFont(os.path.join(FONTS, FONTFILE[fam])).getBestCmap())
+        cm = None
+        try:
+            import json
+            cm = set(json.load(open(os.path.join(FONTS, "cmaps.json")))[FONTFILE[fam]])
+        except Exception:
+            try:
+                from fontTools.ttLib import TTFont
+                cm = set(TTFont(os.path.join(FONTS, FONTFILE[fam])).getBestCmap())
+            except Exception:
+                cm = set(range(32, 127)) | set(range(160, 256))
+        _cmaps[fam] = cm
     return _cmaps[fam]
 
 
