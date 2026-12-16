@@ -48,10 +48,19 @@
    "slug": "cbam-small-importers-embedded-emissions",
    "text": "The CBAM 50-tonne threshold has nothing to do with how much you spend.\n\nIt counts net mass, and that is where small importers often miscount.\n\nThree checks before you decide whether you are in scope:\n\n1. Use tonnes of net mass from the customs lines, not invoice value. A small order of a heavy product can cross the line.\n2. Add all CBAM goods together. The threshold is not applied product by product. Confirm each CN code is in Annex I first.\n3. Re-check during the year. If you cross 50 tonnes, you need authorised declarant status before further imports.\n\nIf you are over, the estimate follows a simple order. Here is an illustrative example, with assumed figures. You import 120 tonnes of steel at 2.0 tCO2e per tonne, which gives 240 tCO2e. A free allocation equivalent of 150 tCO2e, deducted at 97.5%, takes off 146.25. That leaves 93.75 certificates.\n\nActual supplier data usually beats default values on cost, so ask for installation-level data early.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/cbam-small-importers-embedded-emissions/?ref=linkedin\n\n#CBAM #CarbonBorderAdjustment #ESG",
    "spotlight": null
+  },
+  {
+   "date": "2026-12-16",
+   "slot": 0,
+   "id": "urn:li:share:7538865268568014848",
+   "slug": null,
+   "text": "Percent complete tells you how much work is done. It doesn't tell you whether you are late or over budget.\n\nA project can report 40% complete and still be in trouble. If you planned to be at 50% by now, you are behind. If that 40% cost you what should have bought 55%, you are over budget too. One number can't show both.\n\nEarned value separates the three things:\n\n1. Planned value (PV): the budgeted cost of the work you meant to finish by this date.\n2. Earned value (EV): the budgeted cost of the work you actually finished.\n3. Actual cost (AC): what that work really cost.\n\nThen two ratios do the job. SPI = EV / PV for schedule, and CPI = EV / AC for cost. Below 1.0 means behind or over. I treat anything under 0.95 as a flag worth explaining in the monthly report.\n\nFrom there, EAC, VAC and TCPI show where the budget will land and how efficient the remaining work must be to hold it. The S-curve puts planned, earned and actual side by side, so the gap is visible months before the client raises it.\n\nI built an Excel template that does these calculations by activity and in total, forecasts the finish date and draws the S-curve automatically. It works alongside Primavera P6 or MS Project exports, but doesn't need either.\n\nThe template:\nhttps://rasoolbuxkhoso.com/templates/earned-value-s-curve-excel-template/?ref=linkedin\n\n#EarnedValue #ProjectControls #ProjectManagement",
+   "spotlight": "evm"
   }
  ],
  "spotlighted": [
   "cbam",
-  "dma"
+  "dma",
+  "evm"
  ]
 }
