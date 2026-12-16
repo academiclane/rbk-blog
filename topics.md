@@ -64,3 +64,5 @@ Each line: topic | product key
 - Power BI vs Excel for an HSE incident dashboard: what a small company needs | hse
 - LTIFR vs TRIR vs LTIR: the differences and which one to report | hse
 - Scope 3 category 2 capital goods: how a small company can estimate it | ghg
+- Power BI vs Excel for an HSE incident dashboard: which one a small company needs | hse
+- Scope 3 emissions calculator in Excel: a simple category-by-category setup | ghg
