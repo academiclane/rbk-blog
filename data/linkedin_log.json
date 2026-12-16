@@ -1,7 +1,8 @@
 {
  "shared_slugs": [
   "environmental-aspects-and-impacts-register-example",
-  "cbam-small-importers-embedded-emissions"
+  "cbam-small-importers-embedded-emissions",
+  "double-materiality-assessment-manufacturing-example"
  ],
  "posts": [
   {
@@ -56,6 +57,14 @@
    "slug": null,
    "text": "Percent complete tells you how much work is done. It doesn't tell you whether you are late or over budget.\n\nA project can report 40% complete and still be in trouble. If you planned to be at 50% by now, you are behind. If that 40% cost you what should have bought 55%, you are over budget too. One number can't show both.\n\nEarned value separates the three things:\n\n1. Planned value (PV): the budgeted cost of the work you meant to finish by this date.\n2. Earned value (EV): the budgeted cost of the work you actually finished.\n3. Actual cost (AC): what that work really cost.\n\nThen two ratios do the job. SPI = EV / PV for schedule, and CPI = EV / AC for cost. Below 1.0 means behind or over. I treat anything under 0.95 as a flag worth explaining in the monthly report.\n\nFrom there, EAC, VAC and TCPI show where the budget will land and how efficient the remaining work must be to hold it. The S-curve puts planned, earned and actual side by side, so the gap is visible months before the client raises it.\n\nI built an Excel template that does these calculations by activity and in total, forecasts the finish date and draws the S-curve automatically. It works alongside Primavera P6 or MS Project exports, but doesn't need either.\n\nThe template:\nhttps://rasoolbuxkhoso.com/templates/earned-value-s-curve-excel-template/?ref=linkedin\n\n#EarnedValue #ProjectControls #ProjectManagement",
    "spotlight": "evm"
+  },
+  {
+   "date": "2026-12-16",
+   "slot": 2,
+   "id": "urn:li:share:7539002211717148672",
+   "slug": "double-materiality-assessment-manufacturing-example",
+   "text": "A topic can score 1 on financial risk and still be material.\n\nTeams often miss this in a double materiality assessment. Either lens is enough. If your company has a significant impact on people or the environment, the topic is in, even when it never touches your P&L.\n\nHere is a short example from a 60-person metal-parts manufacturer. Each criterion is scored 1 to 5, with a threshold of 3 on either lens:\n\n- Value chain workers: metal from high-risk regions scores 3 on impact and 2 on financial. Material, on impact alone.\n- Business conduct: customer audits and anti-bribery clauses score 2 on impact and 4 on financial. Material, on the financial lens.\n- Water: low use and no stressed catchment, so 1 and 1. Not material.\n\nThree checks I apply:\n\n1. Define the scales and the cut-off before you score. ESRS gives no fixed number, so yours must be written down.\n2. Apply the same threshold to every topic.\n3. Record who scored, on what evidence, and who approved.\n\nThese scores are illustrative. Yours must come from your own data, interviews and documents.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/double-materiality-assessment-manufacturing-example/?ref=linkedin\n\n#CSRD #ESRS #DoubleMateriality",
+   "spotlight": null
   }
  ],
  "spotlighted": [
