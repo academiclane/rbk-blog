@@ -121,7 +121,9 @@ Return ONLY a JSON object:
 "strategy_md": full new strategy_public.md, under 2,000 characters. First line "# Content strategy (updated by the daily review)",
   second line "Updated: {TODAY}". It is published in a PUBLIC repository: write guidance only (themes to double down on,
   formats, hooks, calls to action, which product to point to, what to test next). NO numbers of any kind, no sales, no visitor
-  counts, no names of people or companies, no prices.
+  counts, no names of people or companies, no prices. Calls to action must follow platform rules: on LinkedIn never ask
+  people to comment a keyword, like, tag or share (engagement bait); the matching template or article link is added on
+  its own line automatically, so the CTA is simply to open it or send a message.
 "refresh": [] or ONE object {{"slug": "...", "title": "...", "description": "..."}} for an article at least 10 days old that gets
   no search visits: a better title (max 60 chars) and meta description (max 155 chars) matching what people search, based on a
   quick web search of the topic (what ranks, People also ask). Keep the topic; never invent facts.
