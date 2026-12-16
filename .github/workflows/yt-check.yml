@@ -1,0 +1,36 @@
+name: YouTube token check (read-only)
+
+# Confirms the YouTube token works and shows which channel it belongs to. Uploads nothing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Which channel does YT_REFRESH_TOKEN belong to?
+        env:
+          CID: ${{ secrets.GSC_CLIENT_ID }}
+          CSEC: ${{ secrets.GSC_CLIENT_SECRET }}
+          RTOK: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          CID=$(echo "$CID" | tr -d '[:space:]'); CSEC=$(echo "$CSEC" | tr -d '[:space:]'); RTOK=$(echo "$RTOK" | tr -d '[:space:]')
+          resp=$(curl -s https://oauth2.googleapis.com/token --data-urlencode client_id="$CID" --data-urlencode client_secret="$CSEC" \
+                 --data-urlencode refresh_token="$RTOK" -d grant_type=refresh_token)
+          tok=$(echo "$resp" | python3 -c "import sys,json;print(json.load(sys.stdin).get('access_token',''))")
+          [ -n "$tok" ] && echo "::add-mask::$tok"
+          echo "$resp" | python3 -c "import sys,json;d=json.load(sys.stdin);print('Google says:', d.get('error','ok'), d.get('error_description',''), '| scopes:', d.get('scope',''))"
+          [ -z "$tok" ] && exit 1
+          curl -s -H "Authorization: Bearer $tok" "https://www.googleapis.com/youtube/v3/channels?part=snippet,statistics&mine=true" \
+          | python3 -c "
+          import sys,json
+          d=json.load(sys.stdin)
+          if 'error' in d: print('YouTube error:', d['error'].get('message')); sys.exit(1)
+          items=d.get('items',[])
+          if not items: print('NO CHANNEL on this account: the token was made with an account that has no YouTube channel'); sys.exit(1)
+          for c in items: print('CHANNEL:', c['snippet']['title'], '| id', c['id'], '| handle', c['snippet'].get('customUrl',''), '| videos', c['statistics'].get('videoCount'))
+          "
