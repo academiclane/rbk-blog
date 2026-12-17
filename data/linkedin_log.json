@@ -65,11 +65,20 @@
    "slug": "double-materiality-assessment-manufacturing-example",
    "text": "A topic can score 1 on financial risk and still be material.\n\nTeams often miss this in a double materiality assessment. Either lens is enough. If your company has a significant impact on people or the environment, the topic is in, even when it never touches your P&L.\n\nHere is a short example from a 60-person metal-parts manufacturer. Each criterion is scored 1 to 5, with a threshold of 3 on either lens:\n\n- Value chain workers: metal from high-risk regions scores 3 on impact and 2 on financial. Material, on impact alone.\n- Business conduct: customer audits and anti-bribery clauses score 2 on impact and 4 on financial. Material, on the financial lens.\n- Water: low use and no stressed catchment, so 1 and 1. Not material.\n\nThree checks I apply:\n\n1. Define the scales and the cut-off before you score. ESRS gives no fixed number, so yours must be written down.\n2. Apply the same threshold to every topic.\n3. Record who scored, on what evidence, and who approved.\n\nThese scores are illustrative. Yours must come from your own data, interviews and documents.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/double-materiality-assessment-manufacturing-example/?ref=linkedin\n\n#CSRD #ESRS #DoubleMateriality",
    "spotlight": null
+  },
+  {
+   "date": "2026-12-17",
+   "slot": 2,
+   "id": "urn:li:share:7539362110284288000",
+   "slug": null,
+   "text": "Most risk registers fail after the assessment, not during it.\n\nThe scoring gets done, the matrix is coloured in, and then the file sits in a folder. Nobody can say which controls are still open, who owns them, or whether the residual risk ever came down.\n\nThese are the checks I use to keep a register working:\n\n1. Score each hazard twice: initial risk before new controls, residual risk after. If the two numbers are the same, the controls added nothing.\n2. Choose further controls by the hierarchy: elimination, substitution, engineering, administrative, PPE. If a row relies on PPE alone, ask why the higher levels were ruled out.\n3. Give every action one owner and one due date. An action without both is a wish.\n4. Review High and Extreme risks that are still open first, and flag anything past its due date.\n\nThis is also what ISO 45001 clause 6.1.2 expects: hazards identified, risks assessed, and controls decided and tracked.\n\nI built an Excel template that does this. It has a 5x5 register for up to 300 rows, with colour-coded bands, automatic OVERDUE flags and a dashboard showing risk before and after controls. The matrix and band thresholds are editable to match your procedure.\n\nThe template:\nhttps://rasoolbuxkhoso.com/templates/risk-assessment-template-excel-5x5/?ref=linkedin\n\n#RiskAssessment #HSE #ISO45001",
+   "spotlight": "hira"
   }
  ],
  "spotlighted": [
   "cbam",
   "dma",
-  "evm"
+  "evm",
+  "hira"
  ]
 }
