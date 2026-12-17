@@ -66,3 +66,6 @@ Each line: topic | product key
 - Scope 3 category 2 capital goods: how a small company can estimate it | ghg
 - Power BI vs Excel for an HSE incident dashboard: which one a small company needs | hse
 - Scope 3 emissions calculator in Excel: a simple category-by-category setup | ghg
+- Aspects and impacts register template in Excel: columns, scoring and legal links | iso
+- Scope 2 location-based vs market-based: which figure to report and why | ghg
+- Earned value forecasting: EAC formulas compared and when to use each | dcma
