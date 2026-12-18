@@ -3,7 +3,8 @@
   "environmental-aspects-and-impacts-register-example",
   "cbam-small-importers-embedded-emissions",
   "double-materiality-assessment-manufacturing-example",
-  "5x5-risk-assessment-matrix-example"
+  "5x5-risk-assessment-matrix-example",
+  "how-to-calculate-spi-cpi-excel-earned-value"
  ],
  "posts": [
   {
@@ -81,6 +82,14 @@
    "id": "urn:li:share:7539652971991724033",
    "slug": "5x5-risk-assessment-matrix-example",
    "text": "Most risk matrices stop at the initial score. The residual score is where the judgment shows.\n\nTake a trench dug near buried services. Old drawings, no marked cables, mechanical excavation. Likelihood 4, severity 5, so 20: extreme.\n\nNow add controls from the top of the hierarchy: reroute the trench, hand dig inside the tolerance zone, locate and mark services with a detector, and use a safe-dig permit.\n\nLikelihood falls to 2. Severity stays at 5, because a cable strike is still potentially fatal. Residual risk is 2 x 5 = 10, which is high, not low.\n\nThat still needs a named owner and management acceptance. Many teams assume any control brings the risk down to green. Controls usually reduce likelihood. They rarely change severity, unless you eliminate the hazard itself.\n\nTwo checks I apply:\n\n1. Write what each band triggers. A score with no required action is decoration.\n2. If severity never changes between initial and residual, ask whether you have really removed the hazard or only made it less likely.\n\nThe scales are not fixed by ISO 45001, so define yours and use them the same way everywhere.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/5x5-risk-assessment-matrix-example/?ref=linkedin\n\n#RiskAssessment #HSE #ISO45001",
+   "spotlight": null
+  },
+  {
+   "date": "2026-12-18",
+   "slot": 2,
+   "id": "urn:li:share:7539726397456683008",
+   "slug": "how-to-calculate-spi-cpi-excel-earned-value",
+   "text": "A project can be 14% over budget on cost efficiency and still show a budget you are told to hold.\n\nThe check that exposes it is the gap between CPI and TCPI.\n\nHere is a worked example from the article. BAC is 500,000 and the project is at month 4 of 10. PV is 200,000, EV is 180,000 and AC is 210,000. That gives SPI 0.90 and CPI 0.86.\n\nTCPI = (BAC − EV) / (BAC − AC) = 320,000 / 290,000 ≈ 1.10.\n\nSo the remaining work must be done at 1.10 efficiency to finish on the original budget, and the team has delivered 0.86 so far. If the TCPI is well above the CPI you have achieved, treat the original budget as at risk. Say so in the report, and show the EAC (BAC / CPI ≈ 583,333) beside it.\n\nOne more habit: read the two indices together. A CPI above 1 with an SPI below 1 often means work is not happening, not that it is cheap.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/how-to-calculate-spi-cpi-excel-earned-value/?ref=linkedin\n\n#EarnedValue #ProjectControls #CostManagement",
    "spotlight": null
   }
  ],
