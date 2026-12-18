@@ -69,3 +69,6 @@ Each line: topic | product key
 - Aspects and impacts register template in Excel: columns, scoring and legal links | iso
 - Scope 2 location-based vs market-based: which figure to report and why | ghg
 - Earned value forecasting: EAC formulas compared and when to use each | dcma
+- Excel template for a first Scope 1 and 2 carbon footprint: step by step | ghg
+- ISO 45001 legal and other requirements register: a worked example | iso
+- Monthly HSE KPI report template: what to include and how to lay it out | hse

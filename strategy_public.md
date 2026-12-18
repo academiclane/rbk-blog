@@ -1,26 +1,25 @@
 # Content strategy (updated by the daily review)
-Updated: 2026-12-17
+Updated: 2026-12-18
 
-Status: the site is new and search data is thin. A few queries show impressions deep in the results and none has produced a click yet. Keep changes small and do not rewrite pages that have not settled. The refresh slot stays empty until an article is old enough.
+Status: the site is new and search data is still thin. No article has earned a search visit yet, and the newest pages have not had time to settle. Keep changes small, avoid rewriting young pages and refresh only the oldest page with a clear mismatch.
 
 Themes to double down on
-- Environmental aspects and impacts registers. Real queries already appear here, so support the worked example with a template-style follow-up and an audit preparation post.
-- Scope emissions (the explainer and its Scope three gaps follow-up), HSE incident KPIs, VSME tools, P6 negative float and the schedule health check.
-- Tool-intent queries (Excel calculator, template, register example, dashboard) match the templates directly. Answer them and link the matching template.
-- Comparison queries (LTIFR versus TRIR): add missing definitions to the existing page before writing a new one.
-- Pages ranking just off page one: put the direct answer near the top, add a short FAQ in the exact question wording, and add internal links. Retitle only after a fair window.
+- Tool-intent topics that match a template directly: calculators, registers, checklists, dashboards and worked examples. Answer the question fully, then link the matching template.
+- Scope emissions, VSME and CSRD for suppliers, CBAM for small importers, HSE KPIs, ISO 14001 and 45001 registers, P6 schedule quality. Prefer narrow, specific questions over broad explainers.
+- Support each cluster with a follow-up that links back to its anchor article, so related pages reinforce each other.
 
 Formats
 - Rotate practical checklist, mistake and fix, and short worked example.
 - Symptom-led titles: why X happens and how to fix it, how to calculate X correctly.
-- LinkedIn: open with a blunt, counter-intuitive claim, then a few short points. Close with a plain invitation to open the article or send a message. Never ask for comments, likes, tags or shares. Tag every post with its article slug, because many recent posts lack one.
+- Put the direct answer in the first paragraph, add a short FAQ in the exact question wording and use titles that name the search phrase.
+- LinkedIn: open with a blunt, counter-intuitive claim, then a few short points. Close with a plain invitation to open the article or send a message. Never ask for comments, likes, tags or shares. Tag every post with its article slug.
 - Pinterest: clear title text on the pin, one idea per pin, checklist style.
 
 Calls to action
 - Link each article to its matching template. Mention the bundle once a week. Never mention prices.
-- Keep internal links tight: negative float with the DCMA check, the Scope explainer with the Scope three gaps post, LTIFR with leading versus lagging indicators, the aspects register with audit preparation, double materiality with the VSME checklist, and the earned value post with the schedule health check.
+- Keep internal links tight: negative float with the DCMA check, the Scope explainer with the Scope three gaps post, LTIFR with leading versus lagging indicators, the aspects register with audit preparation, double materiality with the VSME checklist, earned value with the schedule health check, the risk matrix with the hazard register.
 
 To test next
 - Whether tool-intent and comparison articles earn the first search clicks sooner than explainers.
-- Which channel sends the first real visits. Email and direct lead, so keep newsletter links consistent. Pinterest is slow, so favour what works.
+- Which channel sends the first real visits. Email and direct lead, so keep newsletter links consistent.
 - When articles are old enough, refresh titles of pages with no search visits and retire topics that attract nothing.

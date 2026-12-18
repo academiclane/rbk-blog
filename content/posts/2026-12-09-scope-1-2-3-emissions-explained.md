@@ -1,12 +1,13 @@
 ---
-title: Scope 1, 2 and 3 emissions explained for small companies
+title: Scope 1, 2 and 3 Emissions Explained for Small Business
 slug: scope-1-2-3-emissions-explained
 date: 2026-12-09
-description: What counts in each scope, which data you need and how to turn invoices into tonnes of CO2e in an afternoon.
+description: Scope 1, 2 and 3 emissions in plain terms: what counts in each scope, what data to collect and how to turn invoices into tonnes of CO2e.
 image: pin_scope-1-2-3-emissions-explained.jpg
 hero: hero_scope-1-2-3-emissions-explained.jpg
 product: https://payhip.com/b/2vCKd
 product_name: GHG Inventory Calculator
+updated: 2026-12-18
 ---
 Banks, insurers and large customers now ask even small suppliers for a carbon footprint. The good news: for most SMEs the first inventory is a few hours of work, not a consultancy project. It starts with sorting your activities into the three scopes of the GHG Protocol.
 
