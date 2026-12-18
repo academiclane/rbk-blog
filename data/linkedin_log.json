@@ -2,7 +2,8 @@
  "shared_slugs": [
   "environmental-aspects-and-impacts-register-example",
   "cbam-small-importers-embedded-emissions",
-  "double-materiality-assessment-manufacturing-example"
+  "double-materiality-assessment-manufacturing-example",
+  "5x5-risk-assessment-matrix-example"
  ],
  "posts": [
   {
@@ -73,6 +74,14 @@
    "slug": null,
    "text": "Most risk registers fail after the assessment, not during it.\n\nThe scoring gets done, the matrix is coloured in, and then the file sits in a folder. Nobody can say which controls are still open, who owns them, or whether the residual risk ever came down.\n\nThese are the checks I use to keep a register working:\n\n1. Score each hazard twice: initial risk before new controls, residual risk after. If the two numbers are the same, the controls added nothing.\n2. Choose further controls by the hierarchy: elimination, substitution, engineering, administrative, PPE. If a row relies on PPE alone, ask why the higher levels were ruled out.\n3. Give every action one owner and one due date. An action without both is a wish.\n4. Review High and Extreme risks that are still open first, and flag anything past its due date.\n\nThis is also what ISO 45001 clause 6.1.2 expects: hazards identified, risks assessed, and controls decided and tracked.\n\nI built an Excel template that does this. It has a 5x5 register for up to 300 rows, with colour-coded bands, automatic OVERDUE flags and a dashboard showing risk before and after controls. The matrix and band thresholds are editable to match your procedure.\n\nThe template:\nhttps://rasoolbuxkhoso.com/templates/risk-assessment-template-excel-5x5/?ref=linkedin\n\n#RiskAssessment #HSE #ISO45001",
    "spotlight": "hira"
+  },
+  {
+   "date": "2026-12-18",
+   "slot": 1,
+   "id": "urn:li:share:7539652971991724033",
+   "slug": "5x5-risk-assessment-matrix-example",
+   "text": "Most risk matrices stop at the initial score. The residual score is where the judgment shows.\n\nTake a trench dug near buried services. Old drawings, no marked cables, mechanical excavation. Likelihood 4, severity 5, so 20: extreme.\n\nNow add controls from the top of the hierarchy: reroute the trench, hand dig inside the tolerance zone, locate and mark services with a detector, and use a safe-dig permit.\n\nLikelihood falls to 2. Severity stays at 5, because a cable strike is still potentially fatal. Residual risk is 2 x 5 = 10, which is high, not low.\n\nThat still needs a named owner and management acceptance. Many teams assume any control brings the risk down to green. Controls usually reduce likelihood. They rarely change severity, unless you eliminate the hazard itself.\n\nTwo checks I apply:\n\n1. Write what each band triggers. A score with no required action is decoration.\n2. If severity never changes between initial and residual, ask whether you have really removed the hazard or only made it less likely.\n\nThe scales are not fixed by ISO 45001, so define yours and use them the same way everywhere.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/5x5-risk-assessment-matrix-example/?ref=linkedin\n\n#RiskAssessment #HSE #ISO45001",
+   "spotlight": null
   }
  ],
  "spotlighted": [
