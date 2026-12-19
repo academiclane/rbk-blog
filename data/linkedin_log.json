@@ -91,6 +91,14 @@
    "slug": "how-to-calculate-spi-cpi-excel-earned-value",
    "text": "A project can be 14% over budget on cost efficiency and still show a budget you are told to hold.\n\nThe check that exposes it is the gap between CPI and TCPI.\n\nHere is a worked example from the article. BAC is 500,000 and the project is at month 4 of 10. PV is 200,000, EV is 180,000 and AC is 210,000. That gives SPI 0.90 and CPI 0.86.\n\nTCPI = (BAC − EV) / (BAC − AC) = 320,000 / 290,000 ≈ 1.10.\n\nSo the remaining work must be done at 1.10 efficiency to finish on the original budget, and the team has delivered 0.86 so far. If the TCPI is well above the CPI you have achieved, treat the original budget as at risk. Say so in the report, and show the EAC (BAC / CPI ≈ 583,333) beside it.\n\nOne more habit: read the two indices together. A CPI above 1 with an SPI below 1 often means work is not happening, not that it is cheap.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/how-to-calculate-spi-cpi-excel-earned-value/?ref=linkedin\n\n#EarnedValue #ProjectControls #CostManagement",
    "spotlight": null
+  },
+  {
+   "date": "2026-12-19",
+   "slot": 2,
+   "id": "urn:li:share:7540086789588422657",
+   "slug": null,
+   "text": "Total float is not yours to spend. It belongs to the whole path.\n\nTake Activity A: 5 days, finishing on day 10. Its successor B can't start before day 14, because B is also waiting on another predecessor. Total float on A is 9 days. Free float on A is 4 days.\n\n- Free float is the delay A can absorb without moving the early start of B. Here, 4 days.\n- Total float is the delay A can absorb without moving the project finish date. Here, 9 days.\n- Slip A by 6 days and the project date is still safe. But you have used up B's float, and everyone downstream of B now has less room.\n\nChecks I run before telling a team they have float:\n\n1. Read free float first when you are reviewing one activity's slack. Total float is shared with every activity on the same path.\n2. Check how total float is calculated (start float, finish float or smallest of). The setting changes the numbers, and different schedulers on the same file can disagree.\n3. Check what your critical definition is. Many teams use total float of 0 or less, but some set a longer-float threshold.\n\nI cover this with a worked example in the article on my website.\n\n#PrimaveraP6 #ProjectControls #Scheduling",
+   "spotlight": null
   }
  ],
  "spotlighted": [
