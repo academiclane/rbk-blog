@@ -72,3 +72,5 @@ Each line: topic | product key
 - Excel template for a first Scope 1 and 2 carbon footprint: step by step | ghg
 - ISO 45001 legal and other requirements register: a worked example | iso
 - Monthly HSE KPI report template: what to include and how to lay it out | hse
+- Answering a customer's ESG questionnaire as a small supplier: a worked example | vsme
+- Missing predecessors and successors in Primavera P6: how to find and fix them | dcma
