@@ -4,7 +4,8 @@
   "cbam-small-importers-embedded-emissions",
   "double-materiality-assessment-manufacturing-example",
   "5x5-risk-assessment-matrix-example",
-  "how-to-calculate-spi-cpi-excel-earned-value"
+  "how-to-calculate-spi-cpi-excel-earned-value",
+  "where-to-find-emission-factors-ghg-inventory"
  ],
  "posts": [
   {
@@ -98,6 +99,14 @@
    "id": "urn:li:share:7540086789588422657",
    "slug": null,
    "text": "Total float is not yours to spend. It belongs to the whole path.\n\nTake Activity A: 5 days, finishing on day 10. Its successor B can't start before day 14, because B is also waiting on another predecessor. Total float on A is 9 days. Free float on A is 4 days.\n\n- Free float is the delay A can absorb without moving the early start of B. Here, 4 days.\n- Total float is the delay A can absorb without moving the project finish date. Here, 9 days.\n- Slip A by 6 days and the project date is still safe. But you have used up B's float, and everyone downstream of B now has less room.\n\nChecks I run before telling a team they have float:\n\n1. Read free float first when you are reviewing one activity's slack. Total float is shared with every activity on the same path.\n2. Check how total float is calculated (start float, finish float or smallest of). The setting changes the numbers, and different schedulers on the same file can disagree.\n3. Check what your critical definition is. Many teams use total float of 0 or less, but some set a longer-float threshold.\n\nI cover this with a worked example in the article on my website.\n\n#PrimaveraP6 #ProjectControls #Scheduling",
+   "spotlight": null
+  },
+  {
+   "date": "2026-12-20",
+   "slot": 2,
+   "id": "urn:li:share:7540448152206643200",
+   "slug": "where-to-find-emission-factors-ghg-inventory",
+   "text": "Most emission factor errors come from mixing sources, not from picking a bad one.\n\nI see it often in small-company inventories. Diesel from one spreadsheet, travel from another, electricity from a third, and no note of which year or version each came from. Nobody can reproduce the number a year later.\n\nThe method I use is simple:\n\n1. Choose one source per category. The UK DEFRA/DESNZ conversion factors work for fuels, travel, materials and waste.\n2. For location-based electricity, use the national grid factor. In Italy, that means ISPRA.\n3. For market-based electricity with no guarantees of origin, use the AIB European Residual Mix. It avoids counting renewable electricity twice.\n4. Write down the source, year and version next to every factor.\n\nBefore you apply any factor, check four things: the unit matches (litres vs kWh vs kg), the fuel or material type matches, well-to-tank emissions are either separated or handled by one consistent rule, and the GWP basis (AR5 or AR6) is the same across the whole inventory.\n\nIf you only have spend data for Scope 3, a spend-based database gives a rough estimate. Label it as one.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/where-to-find-emission-factors-ghg-inventory/?ref=linkedin\n\n#GHGInventory #EmissionFactors #CarbonAccounting",
    "spotlight": null
   }
  ],
