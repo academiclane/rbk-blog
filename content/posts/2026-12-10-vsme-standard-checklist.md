@@ -1,12 +1,13 @@
 ---
-title: The VSME standard: a practical checklist for SMEs asked for ESG data
+title: VSME Checklist for SMEs: Basic and Comprehensive Modules
 slug: vsme-standard-checklist
 date: 2026-12-10
-description: What the Basic and Comprehensive modules ask for, which data to collect first and how to avoid starting from a blank page.
+description: A practical VSME checklist for SMEs: what the Basic and Comprehensive modules ask for, what data to collect first and how to answer ESG requests.
 image: pin_vsme-standard-checklist.jpg
 hero: hero_vsme-standard-checklist.jpg
 product: https://payhip.com/b/Sp3Fa
 product_name: VSME Sustainability Report Workbook
+updated: 2026-12-20
 ---
 If a bank, an insurer or a large customer has sent you an ESG questionnaire, the VSME standard is the simplest way to answer it once and reuse the answers. EFRAG published it in December 2024 as a voluntary reporting standard for small and medium-sized companies.
 

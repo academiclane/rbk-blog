@@ -74,3 +74,6 @@ Each line: topic | product key
 - Monthly HSE KPI report template: what to include and how to lay it out | hse
 - Answering a customer's ESG questionnaire as a small supplier: a worked example | vsme
 - Missing predecessors and successors in Primavera P6: how to find and fix them | dcma
+- Scope 3 supplier data requests: a short template suppliers will answer | ghg
+- VSME Basic module: a first-week data collection plan for SMEs | vsme
+- HSE leading indicators for contractors: weekly checks that predict harm | hse
