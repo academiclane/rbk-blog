@@ -1,0 +1,78 @@
+"""Shared site header: every generated page carries the homepage header bar
+(logo -> /, explicit Home, full nav, 8-language select, theme toggle, mobile
+menu), theme/language persistence keys match the homepage, dark palette is
+light-dark()-based, no prices leak into blog pages, homepage keeps its 10% box
+and gains the Home link. Run after `python scripts/blog.py`."""
+import os, re, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SITE = os.path.join(ROOT, "site")
+
+REQUIRED = [
+    '<nav id="nav">', '<a class="brand" href="/">', '<use href="#logo"/>',
+    '<a href="/">Home</a>', '<a href="/#solutions">Solutions</a>',
+    '<a href="/#services">Services</a>', '<a href="/#portfolio">Portfolio</a>',
+    '<a href="/#about">About</a>', '<a href="/gis/">GIS</a>',
+    '<a href="/blog/">Blog</a>', '<a href="/templates/">Shop</a>',
+    '<select id="lang">', 'id="themeBtn"', 'id="menuBtn"',
+    'aria-expanded="false"', 'aria-controls="navLinks"',
+    "localStorage.getItem('rbk-theme')", "localStorage.setItem('rbk-theme'",
+    "localStorage.getItem('rbk-lang')", "localStorage.setItem('rbk-lang'",
+    'prefers-color-scheme: dark', 'light-dark(', 'class="skip"',
+    'Back to top', 'Contact now', 'translate.google.com',
+]
+LANGS = ["en", "it", "zh", "ar", "es", "fr", "de", "nl"]
+
+
+def pages():
+    out = []
+    for root, _dirs, files in os.walk(SITE):
+        for f in files:
+            if f.endswith(".html"):
+                out.append(os.path.join(root, f))
+    return sorted(out)
+
+
+class TestSharedHeader(unittest.TestCase):
+    def test_pages_exist(self):
+        self.assertGreaterEqual(len(pages()), 30)
+
+    def test_every_page_has_shared_header(self):
+        for p in pages():
+            s = open(p, encoding="utf-8").read()
+            for needle in REQUIRED:
+                self.assertIn(needle, s, f"{needle!r} missing in {p}")
+            for lang in LANGS:
+                self.assertIn(f'<option value="{lang}">', s, f"lang {lang} missing in {p}")
+
+    def test_no_prices_in_blog_pages(self):
+        price = re.compile(r"[€$£]\s?\d")
+        for p in pages():
+            if f"{os.sep}blog{os.sep}" not in p:
+                continue
+            s = re.sub(r"<style.*?</style>", "", open(p, encoding="utf-8").read(), flags=re.S)
+            self.assertIsNone(price.search(s), f"price found in {p}")
+
+    def test_internal_links_resolve(self):
+        for p in pages():
+            s = open(p, encoding="utf-8").read()
+            for href in re.findall(r'href="(/[^"#]*)', s):
+                path = href.split("?")[0]
+                if path == "/":
+                    continue
+                cand = SITE + path
+                ok = (os.path.exists(cand)
+                      or os.path.exists(cand.rstrip("/") + "/index.html")
+                      or os.path.exists(cand + "index.html"))
+                self.assertTrue(ok, f"{path} linked from {p} does not resolve")
+
+    def test_homepage_home_link_and_offer(self):
+        h = open(os.path.join(ROOT, "home", "index.html"), encoding="utf-8").read()
+        self.assertIn('<a class="brand" href="/">', h)
+        self.assertIn('<a href="/" data-l="n_home">Home</a>', h)
+        self.assertIn("10% off", h)
+        self.assertIn("when you book two or more services", h)
+
+
+if __name__ == "__main__":
+    unittest.main()
