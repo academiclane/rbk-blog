@@ -17,8 +17,8 @@ REQUIRED = [
     '<a href="/templates/">', '<a href="/blog/">', '<a href="/gis/">',
     'href="/favicon.svg"', 'href="/favicon-32.png"',
     'href="/apple-touch-icon.png"', 'href="/favicon.ico"', '<a href="/#portfolio">Portfolio</a>',
-    '<a href="/#about">About</a>', '<a href="/gis/">GIS</a>',
-    '<a href="/blog/">Blog</a>', '<a href="/templates/">Shop</a>',
+    '<a href="/#about">About</a>', '<a href="/blog/">Blog</a>',
+    '<b>Shop — Excel templates</b>', '<b>GIS services</b>', "mouseenter", "mouseleave",
     '<select id="lang">', 'id="themeBtn"', 'id="menuBtn"',
     'aria-expanded="false"', 'aria-controls="navLinks"',
     "localStorage.getItem('rbk-theme')", "localStorage.setItem('rbk-theme'",
@@ -49,6 +49,19 @@ class TestSharedHeader(unittest.TestCase):
                 self.assertIn(needle, s, f"{needle!r} missing in {p}")
             for lang in LANGS:
                 self.assertIn(f'<option value="{lang}">', s, f"lang {lang} missing in {p}")
+
+    def test_no_top_level_shop_or_gis(self):
+        for p in pages():
+            s = open(p, encoding="utf-8").read()
+            nav = s[s.find('id="navLinks"'):s.find('<div class="nr">')]
+            self.assertNotIn('<a href="/gis/">GIS</a>', nav, p)
+            self.assertNotIn('<a href="/templates/">Shop</a>', nav, p)
+            self.assertIn('<a href="/templates/"><b>Shop', nav, p)  # inside Solutions
+            self.assertIn('<a href="/gis/"><b>GIS services</b>', nav, p)  # inside menus
+        h = open(os.path.join(ROOT, "home", "index.html"), encoding="utf-8").read()
+        nav = h[h.find('id="navLinks"'):h.find('<div class="nr">')]
+        self.assertNotIn('<a href="/gis/">GIS</a>', nav)
+        self.assertNotIn('data-l="n_shop">Shop</a>', nav)
 
     def test_no_prices_in_blog_pages(self):
         price = re.compile(r"[€$£]\s?\d")
