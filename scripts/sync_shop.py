@@ -61,21 +61,33 @@ def listing(url, shop):
 
 
 def store_links():
-    found = []
+    """Return (found, errors). An unreadable store or a store page with zero product links is
+    an error, never silently the same as "no new products": that silent-empty failure is how
+    the CEO review reported an empty Gumroad list while products.json held 12 products
+    (2026-12-19/20). Callers must surface errors instead of treating empty as success."""
+    found, errors = [], {}
     try:
         h = get(GUMROAD_STORE)
         host = re.escape(GUMROAD_STORE.split("//")[1].strip("/"))
-        for s in dict.fromkeys(re.findall(r"https://" + host + r"/l/([A-Za-z0-9_-]+)", h)):
-            found.append(("gumroad", f"https://{GUMROAD_STORE.split('//')[1].strip('/')}/l/{s}", s))
+        links = [("gumroad", f"https://{GUMROAD_STORE.split('//')[1].strip('/')}/l/{s}", s)
+                 for s in dict.fromkeys(re.findall(r"https://" + host + r"/l/([A-Za-z0-9_-]+)", h))]
+        if links:
+            found += links
+        else:
+            errors["gumroad"] = "store page read but no product links found (empty list is not success)"
     except Exception as e:
-        print("gumroad store not readable:", e)
+        errors["gumroad"] = f"store not readable: {e}"
     try:
         h = get(PAYHIP_STORE)
-        for s in dict.fromkeys(re.findall(r"payhip\.com/b/([A-Za-z0-9]+)", h)):
-            found.append(("payhip", f"https://payhip.com/b/{s}", s))
+        links = [("payhip", f"https://payhip.com/b/{s}", s)
+                 for s in dict.fromkeys(re.findall(r"payhip\.com/b/([A-Za-z0-9]+)", h))]
+        if links:
+            found += links
+        else:
+            errors["payhip"] = "store page read but no product links found (empty list is not success)"
     except Exception as e:
-        print("payhip store not readable:", e)
-    return found
+        errors["payhip"] = f"store not readable: {e}"
+    return found, errors
 
 
 def norm(t):
@@ -169,10 +181,18 @@ def main():
     products = catalog.load()
     known = catalog.url_key_map(products)
     state = json.load(open(STATE)) if os.path.exists(STATE) else {"ignored": []}
-    new = [(shop, url, sid) for shop, url, sid in store_links() if sid not in known and sid not in state.get("ignored", [])]
+    links, errors = store_links()
+    for shop, msg in sorted(errors.items()):
+        print(f"WARNING shop sync: {shop} {msg}")
+    if len(errors) == 2:
+        # Both shops unreadable/empty: fail loudly, touch nothing. Never report this as
+        # "no new products" and never let an empty read look like an empty shop.
+        print("ERROR shop sync: neither Gumroad nor Payhip could be read; catalogue left unchanged")
+        return 2
+    new = [(shop, url, sid) for shop, url, sid in links if sid not in known and sid not in state.get("ignored", [])]
     if not new:
-        print("shop sync: no new products")
-        return
+        print("shop sync: no new products" + (" (one shop unreadable, see warning above)" if errors else ""))
+        return 0
     items = []
     for shop, url, sid in new:
         try:
@@ -201,4 +221,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)

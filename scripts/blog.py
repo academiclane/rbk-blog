@@ -263,6 +263,7 @@ def build():
         open(os.path.join(ROOT, "site", "privacy.html"), "w", encoding="utf-8").write(page)
     build_templates(posts, year)
     build_gis(year)
+    build_personas(posts, year)
     build_pin_feeds()
     build_sitemap(posts)
     print(f"built {len(posts)} posts -> {OUT}")
@@ -342,7 +343,11 @@ def build_templates(posts, year):
                 desc="Ready-to-use Excel templates: GHG Scope 1-3 calculator, VSME report workbook, DCMA 14-point schedule check, HSE incident register, ISO 14001 registers.",
                 url=f"{BASE}/templates/", img=f"{BASE}/templates/img/tpl_bundle.jpg?v={VER}", ogtype="website", base=BASE, css=CSS)
            + "<h1>Excel templates</h1><p class=\"meta\">Built by a practising ESG, HSE and project-controls consultant. Instant download.</p>"
-           + f'<div class="list">{cards}</div>' + FOOT.format(year=year))
+           + f'<div class="list">{cards}</div>'
+           + ("<h2>Start from your situation</h2><ul>" + "".join(
+               f'<li><a href="/{p["slug"]}/">{html.escape(p["title"])}</a></li>' for p in load_personas()) + "</ul>"
+              if load_personas() else "")
+           + FOOT.format(year=year))
     open(os.path.join(TPL, "index.html"), "w", encoding="utf-8").write(idx)
 
 
@@ -393,6 +398,67 @@ def build_gis(year):
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
 
 
+PERSONA_FILE = os.path.join(ROOT, "content", "personas.json")
+
+
+def load_personas():
+    if not os.path.exists(PERSONA_FILE):
+        return []
+    return json.load(open(PERSONA_FILE, encoding="utf-8")).get("personas", [])
+
+
+def build_personas(posts, year):
+    """Persona landing pages (content/personas.json -> site/<slug>/): problem/deadline, free
+    checklist, matching templates from products.json, named diagnostic, enquiry CTA.
+    No prices on these pages, same rule as blog/pins/LinkedIn."""
+    personas = load_personas()
+    by_key = {p["key"]: p for p in PRODUCTS}
+    post_by_slug = {p["slug"]: p for p in posts}
+    for per in personas:
+        slug = per["slug"]
+        url = f"{BASE}/{slug}/"
+        prods = [by_key[k] for k in per.get("products", []) if k in by_key]
+        img = f"{BASE}/templates/img/tpl_{prods[0]['key']}.jpg?v={VER}" if prods else ""
+        cards = "".join(f'<a class="card" href="/templates/{p["slug"]}/">'
+                        + f'<img src="/templates/img/tpl_{p["key"]}.jpg?v={VER}" width="1200" height="630" alt="" loading="lazy">'
+                        + f'<div><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["description"])}</p></div></a>' for p in prods)
+        guides = [post_by_slug[g] for g in per.get("guides", []) if g in post_by_slug]
+        gl = ("<h2>Free guides</h2><ul>" + "".join(
+            f'<li><a href="/blog/{q["slug"]}/">{html.escape(q["title"])}</a></li>' for q in guides) + "</ul>") if guides else ""
+        others = "".join(f'<li><a href="/{o["slug"]}/">{html.escape(o["title"])}</a></li>'
+                         for o in personas if o["slug"] != slug)
+        subj = html.escape(per.get("enquiry_subject", "Enquiry").replace(" ", "%20"))
+        diag = per["diagnostic"]
+        schema = ld({"@context": "https://schema.org", "@graph": [
+            {"@type": "Service", "name": diag["name"], "description": per["description"],
+             "provider": PERSON, "areaServed": "Worldwide", "url": url},
+            {"@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": per["title"], "item": url}]}]})
+        page = (head(extra=schema, title=html.escape(per["title"]) + " | Rasool Bux Khoso",
+                     desc=html.escape(per["description"]), url=url, img=img, ogtype="website", base=BASE, css=CSS)
+                + f'<article><p class="meta">{html.escape(per["kicker"])}</p><h1>{html.escape(per["title"])}</h1>'
+                + "".join(f"<p>{html.escape(t)}</p>" for t in per["problem"])
+                + f'<h2>The deadline</h2><p>{html.escape(per["deadline"])}</p>'
+                + f'<div class="cta" id="free-checklist"><strong>{html.escape(per["checklist_title"])}</strong><ul>'
+                + "".join(f"<li>{html.escape(c)}</li>" for c in per["checklist"]) + "</ul>"
+                + f'<a class="btn" href="{html.escape(per["lead_magnet"]["href"])}">{html.escape(per["lead_magnet"]["label"])}</a>'
+                + f'<a class="btn b2" href="mailto:info@rasoolbuxkhoso.com?subject={subj}%20-%20free%20checklist">Email me the checklist</a></div>'
+                + f'<h2>Templates that do the heavy lifting</h2><div class="list">{cards}</div>'
+                + f'<h2>{html.escape(diag["name"])}</h2><p>{html.escape(diag["text"])}</p>'
+                + '<div class="cta"><strong>Start with a free 20-minute call.</strong> '
+                + 'You get a fixed written quote within one working day if you want the work done for you.<br>'
+                + f'<a class="btn" href="/#contact">Book the free call</a>'
+                + f'<a class="btn b2" href="mailto:info@rasoolbuxkhoso.com?subject={subj}">Email your enquiry</a></div>'
+                + gl + f"<h2>Other situations I help with</h2><ul>{others}</ul></article>"
+                + FOOT.format(year=year))
+        out = os.path.join(ROOT, "site", slug)
+        os.makedirs(out, exist_ok=True)
+        open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
+    if personas:
+        print(f"built {len(personas)} persona pages")
+
+
 def build_pin_feeds():
     """Pinterest RSS feeds: scripts/pin_feeds.py (pins appear in the feeds at their US peak release times)."""
     import pin_feeds
@@ -404,6 +470,7 @@ def build_sitemap(posts):
             (BASE + "/templates/", None, "0.9")]
     urls += [(f"{BASE}/templates/{p['slug']}/", None, "0.9") for p in PRODUCTS]
     urls += [(BASE + "/gis/", None, "0.9")]
+    urls += [(f"{BASE}/{p['slug']}/", None, "0.9") for p in load_personas()]
     urls += [(f"{BASE}/blog/{p['slug']}/", (p.get("updated") or p["dt"].strftime("%Y-%m-%d")).strip(), "0.7") for p in posts]
     urls += [(BASE + "/privacy.html", None, "0.2")]
     today = dt.date.today().isoformat()
