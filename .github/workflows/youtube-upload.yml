@@ -3,10 +3,18 @@ name: YouTube video upload
 # NOT ACTIVE HERE. The GitHub App cannot push workflow files, so this lives in
 # docs/video-workflows/ until the owner copies it to .github/workflows/ in
 # Chrome (same name). It publishes only queue/video/<UTC-date>.json items with
-# platform "youtube"; a missing/invalid queue fails closed and uploads nothing.
-# Schedule: Mon-Fri 13:00 UTC = 14:00 Rome in winter (15:00 in summer; adjust
-# the cron when clocks change if the exact Rome slot matters). Shorts land the
-# day after their LinkedIn native post; long videos Tue/Fri per the plan.
+# platform "youtube" whose slot_utc matches the run time (within a 30-minute
+# window); items with no slot_utc are taken only by the earliest run of the
+# day. A missing/invalid queue fails closed and uploads nothing.
+# Shorts scale-up 2026-12-22..31: up to 4 runs/day, every day (not only
+# Mon-Fri). Winter slot times UTC (Rome = UTC+1): 09:30, 13:00, 17:00, 19:30.
+# Summer: all one hour earlier UTC for the same Rome slots - change the four
+# crons to 30 8 / 0 12 / 0 16 / 30 18 when clocks go forward.
+# Both youtube and linkedin items come from the same queue file; each
+# platform picks only its own items, so the platforms never double-post.
+# Season end: if returning to 1 Short/day from 2027-01-01, drop crons to
+# only "0 13 * * 1-5" here and "30 9 * * 1,3,5" in linkedin-video.yml.
+# 3 Shorts/day (2 on the 22nd, ramp) + LinkedIn native video Mon/Wed/Fri.
 on:
   workflow_dispatch:
     inputs:
@@ -17,7 +25,7 @@ on:
         description: "Read-only token/channel check, upload nothing"
         default: "false"
   schedule:
-    - cron: "0 13 * * 1-5"
+    - cron: "30 9,13,17,19 * * *"
 
 permissions:
   contents: write
@@ -34,21 +42,21 @@ jobs:
       - uses: actions/checkout@v5
       - name: Upload queued YouTube videos
         env:
-          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
-          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          VIDEO_DRY_RUN: ${{ inputs.dry_run == 'true' && '1' || '' }}
+          GSC_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_DRY_RUN: ${{ inputs.dry_run }}
         run: |
           if [ "${{ inputs.check_only }}" = "true" ]; then
-            python3 scripts/youtube_upload.py --check
+            python3 scripts/youtube_upload.py --check-only
           else
             python3 scripts/youtube_upload.py
           fi
-      - name: Save video log and consumed marker
-        if: always() && inputs.dry_run != 'true' && inputs.check_only != 'true'
+      - name: Save video log
+        if: always()
         run: |
           git config user.name "rbk-blog-bot"
-          git config user.email "rbk-blog-bot@users.noreply.github.com"
-          git add data/video_log.json queue/video/consumed || true
+          git config user.email "bot@rasoolbuxkhoso.com"
+          git add data/ queue/ || true
           git diff --cached --quiet || git commit -m "YouTube video log $(date -u +%F)"
-          git pull --rebase -q && git push
+          git pull --rebase && git push
