@@ -50,6 +50,11 @@ Each item:
 | `captions_srt` | optional `.srt` under the same folders (YouTube insert needs the `youtube.force-ssl` scope; without it the upload warns and continues) |
 | `thumbnail` | optional `.jpg`/`.png`; YouTube ≤2 MB |
 | `publish_at` | optional, YouTube only, ISO 8601, requires `privacy: "private"` |
+| `sha256` | optional, 64 lowercase hex: digest of the decoded `.mp4`; consumers verify after reassembling `.b64` parts and refuse on mismatch (long videos must set it) |
+
+An envelope with `"held": true` is prepared-but-not-approved (owner
+spot-check gate, e.g. long videos): consumers always refuse it. On approval,
+remove the flag and ship it as the publishing day's `<YYYY-MM-DD>.json`.
 
 No prices anywhere in title, description, commentary or tags — validation
 rejects currency amounts and discount phrasing.

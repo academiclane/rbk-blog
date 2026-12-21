@@ -292,7 +292,7 @@ def main(argv=None):
     print(f"uploading to {ch['title']} ({ch['handle']})")
     for item in pending:
         key = vq.item_key(env, item)
-        video_id = resumable_upload(token, item, vq.resolve_media(ROOT, item["file"]))
+        video_id = resumable_upload(token, item, vq.resolve_media(ROOT, item["file"], item.get("sha256")))
         entry = {"platform": "youtube", "file": item["file"], "title": item["title"],
                  "kind": item["kind"], "style": item["style"],
                  "privacy": item["privacy"], "video_id": video_id,
