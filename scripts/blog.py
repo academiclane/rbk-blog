@@ -15,7 +15,7 @@ Markdown-ish body: paragraphs, ## headings, - lists, **bold**, [links](url).
 
   python scripts/blog.py  ->  writes site/blog/** and site/privacy.html
 """
-import datetime as dt, email.utils, html, json, os, re, shutil
+import base64, datetime as dt, email.utils, html, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(ROOT, "content", "posts")
@@ -420,6 +420,10 @@ def build_personas(posts, year):
         for f in os.listdir(src):
             if f.endswith(".pdf"):
                 shutil.copy(os.path.join(src, f), os.path.join(dst, f))
+            elif f.endswith(".pdf.b64"):
+                # PDFs are committed base64-encoded (text-only pushes); decode at build.
+                raw = base64.b64decode(open(os.path.join(src, f), encoding="utf-8").read())
+                open(os.path.join(dst, f[:-4]), "wb").write(raw)
     by_key = {p["key"]: p for p in PRODUCTS}
     post_by_slug = {p["slug"]: p for p in posts}
     for per in personas:
