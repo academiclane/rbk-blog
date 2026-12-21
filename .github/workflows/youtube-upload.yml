@@ -3,18 +3,16 @@ name: YouTube video upload
 # NOT ACTIVE HERE. The GitHub App cannot push workflow files, so this lives in
 # docs/video-workflows/ until the owner copies it to .github/workflows/ in
 # Chrome (same name). It publishes only queue/video/<UTC-date>.json items with
-# platform "youtube" whose slot_utc matches the run time (within a 30-minute
-# window); items with no slot_utc are taken only by the earliest run of the
-# day. A missing/invalid queue fails closed and uploads nothing.
-# Shorts scale-up 2026-12-22..31: up to 4 runs/day, every day (not only
-# Mon-Fri). Winter slot times UTC (Rome = UTC+1): 09:30, 13:00, 17:00, 19:30.
-# Summer: all one hour earlier UTC for the same Rome slots - change the four
-# crons to 30 8 / 0 12 / 0 16 / 30 18 when clocks go forward.
-# Both youtube and linkedin items come from the same queue file; each
-# platform picks only its own items, so the platforms never double-post.
-# Season end: if returning to 1 Short/day from 2027-01-01, drop crons to
-# only "0 13 * * 1-5" here and "30 9 * * 1,3,5" in linkedin-video.yml.
-# 3 Shorts/day (2 on the 22nd, ramp) + LinkedIn native video Mon/Wed/Fri.
+# platform "youtube" whose slot_utc is due; missing/invalid queue fails closed.
+#
+# Shorts slots (owner 2026-12-21, 4/day): 07:00 / 12:00 / 17:00 / 20:00 ET.
+#   Winter (EST): 12:00 / 17:00 / 22:00 / 01:00(+1d) UTC = 13/18/23/02 Rome
+#   Summer (EDT): 11:00 / 16:00 / 21:00 / 00:00(+1d) UTC = 13/18/23/02 Rome
+# Both UTC sets are scheduled; the consumer's slot_utc due-filter makes the
+# off-season runs no-ops, so no DST edit is ever needed. Queue files carry
+# the season-correct slot_utc. Long videos Tue/Fri take the 12:00 ET slot
+# (3 Shorts + 1 long those days once longs are queued).
+# LinkedIn text/image posts, blog, pins, outreach, inbox, reviews: unchanged.
 on:
   workflow_dispatch:
     inputs:
@@ -25,7 +23,7 @@ on:
         description: "Read-only token/channel check, upload nothing"
         default: "false"
   schedule:
-    - cron: "30 9,13,17,19 * * *"
+    - cron: "0 0,1,11,12,16,17,21,22 * * *"
 
 permissions:
   contents: write
@@ -40,23 +38,23 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
-      - name: Upload queued YouTube videos
+      - name: Upload due queued YouTube videos
         env:
-          GSC_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          GSC_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          GSC_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-          YT_DRY_RUN: ${{ inputs.dry_run }}
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          VIDEO_DRY_RUN: ${{ inputs.dry_run == 'true' && '1' || '' }}
         run: |
           if [ "${{ inputs.check_only }}" = "true" ]; then
-            python3 scripts/youtube_upload.py --check-only
+            python3 scripts/youtube_upload.py --check
           else
             python3 scripts/youtube_upload.py
           fi
-      - name: Save video log
-        if: always()
+      - name: Save video log and consumed marker
+        if: always() && inputs.dry_run != 'true' && inputs.check_only != 'true'
         run: |
           git config user.name "rbk-blog-bot"
-          git config user.email "bot@rasoolbuxkhoso.com"
-          git add data/ queue/ || true
+          git config user.email "rbk-blog-bot@users.noreply.github.com"
+          git add data/video_log.json queue/video/consumed || true
           git diff --cached --quiet || git commit -m "YouTube video log $(date -u +%F)"
-          git pull --rebase && git push
+          git pull --rebase -q && git push
