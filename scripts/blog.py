@@ -15,7 +15,7 @@ Markdown-ish body: paragraphs, ## headings, - lists, **bold**, [links](url).
 
   python scripts/blog.py  ->  writes site/blog/** and site/privacy.html
 """
-import datetime as dt, email.utils, html, json, os, re, shutil
+import base64, datetime as dt, email.utils, html, json, os, re, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS = os.path.join(ROOT, "content", "posts")
@@ -412,6 +412,18 @@ def build_personas(posts, year):
     checklist, matching templates from products.json, named diagnostic, enquiry CTA.
     No prices on these pages, same rule as blog/pins/LinkedIn."""
     personas = load_personas()
+    # free checklist PDFs: content/checklists/*.pdf -> site/checklists/
+    src = os.path.join(ROOT, "content", "checklists")
+    if os.path.isdir(src):
+        dst = os.path.join(ROOT, "site", "checklists")
+        os.makedirs(dst, exist_ok=True)
+        for f in os.listdir(src):
+            if f.endswith(".pdf"):
+                shutil.copy(os.path.join(src, f), os.path.join(dst, f))
+            elif f.endswith(".pdf.b64"):
+                # PDFs are committed base64-encoded (text-only pushes); decode at build.
+                raw = base64.b64decode(open(os.path.join(src, f), encoding="utf-8").read())
+                open(os.path.join(dst, f[:-4]), "wb").write(raw)
     by_key = {p["key"]: p for p in PRODUCTS}
     post_by_slug = {p["slug"]: p for p in posts}
     for per in personas:
@@ -443,7 +455,7 @@ def build_personas(posts, year):
                 + f'<div class="cta" id="free-checklist"><strong>{html.escape(per["checklist_title"])}</strong><ul>'
                 + "".join(f"<li>{html.escape(c)}</li>" for c in per["checklist"]) + "</ul>"
                 + f'<a class="btn" href="{html.escape(per["lead_magnet"]["href"])}">{html.escape(per["lead_magnet"]["label"])}</a>'
-                + f'<a class="btn b2" href="mailto:info@rasoolbuxkhoso.com?subject={subj}%20-%20free%20checklist">Email me the checklist</a></div>'
+                + f'<a class="btn b2" href="mailto:info@rasoolbuxkhoso.com?subject={subj}">Ask about this checklist</a></div>'
                 + f'<h2>Templates that do the heavy lifting</h2><div class="list">{cards}</div>'
                 + f'<h2>{html.escape(diag["name"])}</h2><p>{html.escape(diag["text"])}</p>'
                 + '<div class="cta"><strong>Start with a free 20-minute call.</strong> '
