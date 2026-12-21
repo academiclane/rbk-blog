@@ -43,7 +43,7 @@ THUMBNAIL_CAP = 2 * 1024 * 1024  # YouTube custom thumbnail limit
 MEDIA_PREFIXES = ("queue/video/media/", "content/")
 ITEM_KEYS = {"platform", "style", "kind", "file", "title", "description",
              "commentary", "tags", "privacy", "contains_synthetic_media",
-             "captions_srt", "thumbnail", "publish_at"}
+             "captions_srt", "thumbnail", "publish_at", "sha256"}
 PRICE = re.compile(
     r"[€$£]\s?\d|\b\d+(?:[.,]\d+)?\s*(?:eur|usd|gbp|euros?|dollars?|pounds?)\b"
     r"|\b\d+(?:[.,]\d+)?\s*%\s*off\b|\bdiscount(?:ed)?\s+(?:price|code)\b", re.I)
@@ -157,6 +157,10 @@ def validate_item(item, root, errs, warns, idx):
         errs.append(f"{where}.contains_synthetic_media must be exactly true "
                     "(AI voiceover is always disclosed)")
 
+    sha = item.get("sha256")
+    if sha is not None and not (isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{64}", sha)):
+        errs.append(f"{where}.sha256 must be 64 lowercase hex chars (decoded media digest)")
+
     title = item.get("title")
     if not isinstance(title, str) or not title.strip():
         errs.append(f"{where}.title must be a non-empty string")
@@ -219,6 +223,11 @@ def validate_envelope(env, root=ROOT, today=None):
         return [], ["queue is not a JSON object"], warns
     if env.get("example") is True:
         return [], ["example queue: documentation only, consumers must skip it"], warns
+    if env.get("held") is True:
+        # Owner spot-check gate (e.g. long videos): prepared and validated
+        # locally, but consumers must refuse until the owner approves and
+        # the flag is removed in a fresh queue file for the publishing day.
+        return [], ["held queue: owner approval pending, consumers must skip it"], warns
     if env.get("schema_version") != 1:
         errs.append("schema_version must be 1")
     if not isinstance(env.get("idempotency_key"), str) or not env["idempotency_key"].strip():
@@ -274,7 +283,7 @@ def load_queue(root=ROOT, day=None):
     return env, items, errs, warns, digest
 
 
-def resolve_media(root, rel):
+def resolve_media(root, rel, sha256=None):
     """Return a real file path for queue media, decoding <rel>.b64 if needed.
 
     The decoded file is written next to the .b64 (Actions workspace) and its
@@ -283,12 +292,22 @@ def resolve_media(root, rel):
     """
     full = os.path.join(root, rel)
     if os.path.isfile(full):
+        if sha256 and hashlib.sha256(open(full, "rb").read()).hexdigest() != sha256:
+            raise ValueError(f"{rel} sha256 mismatch; refusing to upload")
         return full
     parts = _b64_parts(full)
     if not parts:
         raise FileNotFoundError(rel)
     raw = b"".join(open(p, "rb").read() for p in parts)
-    data = base64.b64decode(raw, validate=False)
+    # Strict decode: a corrupted/truncated part must fail closed, never
+    # silently drop characters and upload a damaged long video.
+    try:
+        data = base64.b64decode(b"".join(raw.split()), validate=True)
+    except Exception as e:
+        raise ValueError(f"{rel}.b64 parts do not decode as base64: {e}")
+    if sha256 and hashlib.sha256(data).hexdigest() != sha256:
+        raise ValueError(f"{rel} sha256 mismatch after decoding "
+                         f"{len(parts)} b64 part(s); refusing to upload")
     if len(data) < 12 or data[4:8] != b"ftyp":
         raise ValueError(f"{rel}.b64 did not decode to an MP4 (no ftyp box)")
     with open(full, "wb") as f:

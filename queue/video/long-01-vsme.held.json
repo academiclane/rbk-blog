@@ -1,0 +1,38 @@
+{
+ "schema_version": 1,
+ "idempotency_key": "video-long-01-vsme-held-unlisted",
+ "valid_for": "2026-12-21",
+ "created_at": "2026-12-21T09:30:00Z",
+ "held": true,
+ "payload": {
+  "items": [
+   {
+    "platform": "youtube",
+    "style": "B",
+    "kind": "long",
+    "file": "queue/video/media/long-01-vsme-master.mp4",
+    "title": "Your Customer Sent an ESG Questionnaire? Use VSME",
+    "description": "Your largest customer sent an ESG questionnaire with a deadline. Guessing your way through it is the fastest way to lose credibility — and possibly approved-supplier status.\n\nIn this worked example, a fictional 68-person supplier (Meridian Components) answers the questionnaire step by step using the VSME, the EU's voluntary sustainability reporting standard for small and medium-sized companies. You will learn who actually has to report under the CSRD after the Omnibus changes, what the value-chain cap means for suppliers, how the eleven Basic Module disclosures (B1–B11) map to customer questions, where the numbers actually live, how to handle gaps honestly, what you can politely decline, and how to answer once and reuse the answers for every future questionnaire.\n\nUseful whether you are the supplier answering, the buyer asking proportionately, or the consultant advising either side.\n\nFree checklist and next steps: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\n\nChapters:\n0:00 The questionnaire trap\n1:01 Who actually has to report — and what VSME is\n2:58 Meet Meridian: triage and boundary first\n4:18 B1 to B11 in plain English\n6:10 Where the numbers actually live\n8:12 Gaps, and what you can decline\n9:26 Answer once, reuse everywhere\n10:21 The 30-day plan\n11:15 Recap, checklist and next step\n\nResources mentioned:\n- Free Supplier ESG Questionnaire Checklist — https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\n- ESG customer-questionnaire answer pack (Excel template) — via the same page\n- VSME readiness check (fixed-scope diagnostic) — via the same page\n\nNotes: Meridian Components and all its figures are a fictional teaching example, not client data. This video is general guidance, not legal advice; reporting duties depend on your size, sector and member state, and Omnibus transposition is still in progress into 2027. Always follow the instructions in the questionnaire you received.\n\n#VSME #ESG #CSRD #SustainabilityReporting #SupplierESG",
+    "tags": [
+     "VSME",
+     "VSME explained",
+     "ESG questionnaire",
+     "supplier ESG questionnaire",
+     "CSRD Omnibus",
+     "value chain cap",
+     "EFRAG VSME",
+     "B1 B11",
+     "voluntary sustainability reporting",
+     "SME sustainability reporting",
+     "ESG answer bank",
+     "supplier sustainability"
+    ],
+    "privacy": "unlisted",
+    "contains_synthetic_media": true,
+    "sha256": "4f3785e351ba6b6c3130397a2db2086c2f737decff8c11743dec1778f9e515a3",
+    "captions_srt": "queue/video/media/long-01-vsme.srt",
+    "thumbnail": "queue/video/media/long-01-vsme-thumbnail-a.png"
+   }
+  ]
+ }
+}

@@ -163,7 +163,7 @@ def main(argv=None):
         entry = dict(log.get("items", {}).get(key) or {})
         video_urn = entry.get("video_urn")
         if not video_urn:
-            video_urn = upload_video(urn, item, vq.resolve_media(ROOT, item["file"]))
+            video_urn = upload_video(urn, item, vq.resolve_media(ROOT, item["file"], item.get("sha256")))
             entry.update({"platform": "linkedin", "file": item["file"],
                           "title": item["title"], "kind": item["kind"],
                           "style": item["style"], "video_urn": video_urn})
