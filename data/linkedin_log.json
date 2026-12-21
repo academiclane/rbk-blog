@@ -117,6 +117,14 @@
    "slug": "scope-2-location-based-vs-market-based",
    "text": "Report both Scope 2 figures, even when one looks much better than the other.\n\nTake a small manufacturer in Italy using 200,000 kWh a year. The numbers below are illustrative.\n\nLocation-based: 200,000 × 0.25 kg CO2e/kWh = 50.0 t CO2e.\n\nMarket-based: 120,000 kWh covered by guarantees of origin at zero, plus 80,000 kWh uncertified at a residual mix of 0.45 = 36.0 t CO2e.\n\nThe gap is real, but it only tells part of the story. Location-based shows your exposure to the grid. Market-based shows the effect of what you bought.\n\nChecks I run before publishing the market-based figure:\n\n1. Ask for proof that each GO was cancelled in your name for the reporting year, and not resold.\n2. Match the certificate period to the consumption period.\n3. Apply the residual mix, not the grid average, to any kWh without a certificate.\n4. Do not accept a zero factor for a \"green tariff\" without documentation.\n\nPick one method for your internal target and keep it for the whole series. Otherwise the trend line means nothing.\n\nFor ESRS E1, both figures are expected. District heating, steam and cooling belong in Scope 2 as well.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/scope-2-location-based-vs-market-based/?ref=linkedin\n\n#Scope2 #GHGProtocol #CSRD",
    "spotlight": null
+  },
+  {
+   "date": "2026-12-21",
+   "slot": 2,
+   "id": "urn:li:share:7540813332413460480",
+   "slug": null,
+   "text": "Hard constraints hide problems. They don't fix them.\n\nA Mandatory Finish in Primavera P6 forces the date whatever the logic says. If predecessors slip, the activity doesn't move. The schedule keeps showing the same finish while the logic behind it falls apart.\n\nThe DCMA 14-point check flags hard constraints and expects them on no more than 5% of incomplete activities. I treat that as a ceiling. A well-built schedule needs far fewer.\n\nWhen I accept one:\n\n1. The date is fixed outside the project: a permit expiry, a site access window, or a contractual handover.\n2. The source is written in the activity notes or a constraint log, with the document reference.\n3. A soft alternative is not enough. Start No Earlier Than usually covers an access date without breaking the logic.\n\nBefore baselining, filter the constraint column and ask of each one: what real-world event sets this date? If nobody can say, remove it and let the logic show the true float.\n\nWhere a deadline is a target and not a fact, I keep it as a project must-finish-by date. The schedule then reports negative float honestly.\n\n#PrimaveraP6 #ProjectControls #Scheduling",
+   "spotlight": null
   }
  ],
  "spotlighted": [
