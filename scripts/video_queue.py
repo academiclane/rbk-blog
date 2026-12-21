@@ -43,7 +43,7 @@ THUMBNAIL_CAP = 2 * 1024 * 1024  # YouTube custom thumbnail limit
 MEDIA_PREFIXES = ("queue/video/media/", "content/")
 ITEM_KEYS = {"platform", "style", "kind", "file", "title", "description",
              "commentary", "tags", "privacy", "contains_synthetic_media",
-             "captions_srt", "thumbnail", "publish_at"}
+             "captions_srt", "thumbnail", "publish_at", "slot_utc"}
 PRICE = re.compile(
     r"[€$£]\s?\d|\b\d+(?:[.,]\d+)?\s*(?:eur|usd|gbp|euros?|dollars?|pounds?)\b"
     r"|\b\d+(?:[.,]\d+)?\s*%\s*off\b|\bdiscount(?:ed)?\s+(?:price|code)\b", re.I)
@@ -194,6 +194,13 @@ def validate_item(item, root, errs, warns, idx):
                  THUMBNAIL_CAP if platform == "youtube" else None,
                  f"{where}.thumbnail", errs, required=False)
 
+    slot = item.get("slot_utc")
+    if slot is not None:
+        if platform != "youtube":
+            errs.append(f"{where}.slot_utc is YouTube-only; LinkedIn video has its own slot")
+        elif not isinstance(slot, str) or not re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", slot):
+            errs.append(f"{where}.slot_utc {slot!r} must be HH:MM 24h UTC")
+
     publish_at = item.get("publish_at")
     if publish_at is not None:
         if platform != "youtube":
@@ -236,6 +243,7 @@ def validate_envelope(env, root=ROOT, today=None):
     if len(items) > 10:
         errs.append("payload.items has more than 10 entries; refusing a bulk publish")
     seen = set()
+    seen_slots = set()
     for idx, item in enumerate(items):
         validate_item(item, root, errs, warns, idx)
         if isinstance(item, dict):
@@ -243,7 +251,20 @@ def validate_envelope(env, root=ROOT, today=None):
             if key in seen:
                 errs.append(f"items[{idx}] duplicates platform+file {key}")
             seen.add(key)
+            if item.get("slot_utc"):
+                skey = (item.get("platform"), item["slot_utc"])
+                if skey in seen_slots:
+                    errs.append(f"items[{idx}] duplicates platform+slot_utc {skey}")
+                seen_slots.add(skey)
     return items, errs, warns
+
+
+def due_items(items, now=None):
+    """Items whose slot_utc has arrived (no slot = due immediately,
+    preserving the old single-item behaviour)."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    hm = now.strftime("%H:%M")
+    return [i for i in items if not i.get("slot_utc") or i["slot_utc"] <= hm]
 
 
 def queue_path(root, day):

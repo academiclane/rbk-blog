@@ -50,6 +50,7 @@ Each item:
 | `captions_srt` | optional `.srt` under the same folders (YouTube insert needs the `youtube.force-ssl` scope; without it the upload warns and continues) |
 | `thumbnail` | optional `.jpg`/`.png`; YouTube ≤2 MB |
 | `publish_at` | optional, YouTube only, ISO 8601, requires `privacy: "private"` |
+| `slot_utc` | optional, YouTube only, `HH:MM` UTC. Item uploads at the first workflow run at/after that time; no slot = due immediately. One item per platform+slot per day |
 
 No prices anywhere in title, description, commentary or tags — validation
 rejects currency amounts and discount phrasing.
@@ -69,3 +70,20 @@ network calls and no writes. `python3 scripts/video_queue.py --platform
 youtube` just validates today's queue. `python3 scripts/youtube_upload.py
 --check` is read-only: it prints the token's scopes and channel and
 verifies the handle is `@rasoolbuxkhosophd` before any upload is allowed.
+
+## Shorts slots (4/day, owner 2026-12-21)
+
+YouTube Shorts publish at 07:00 / 12:00 / 17:00 / 20:00 ET (US peak,
+high-CPM/client countries). Queue `slot_utc` is season-correct UTC:
+winter (EST) 12:00 / 17:00 / 22:00 / 01:00 next UTC day; summer (EDT)
+11:00 / 16:00 / 21:00 / 00:00 next UTC day. The 20:00 ET item therefore
+lives in the *next* UTC date's queue file. The workflow cron fires at both
+seasons' UTC hours; the consumer's due-filter makes off-season runs
+no-ops. A delayed run uploads every due item (catch-up, including
+yesterday's leftovers past midnight); the consumed marker is written only
+when the day's last slot is done. Tue/Fri long videos take the 12:00 ET
+slot (3 Shorts + 1 long).
+
+LinkedIn native video is additive only: Mon/Wed/Fri 09:30 UTC (10:30 Rome
+winter). LinkedIn text/image posts (1-2/day), blog, pins, outreach,
+inbox and reviews are unchanged and cannot be suppressed by video days.

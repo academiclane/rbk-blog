@@ -3,10 +3,16 @@ name: YouTube video upload
 # NOT ACTIVE HERE. The GitHub App cannot push workflow files, so this lives in
 # docs/video-workflows/ until the owner copies it to .github/workflows/ in
 # Chrome (same name). It publishes only queue/video/<UTC-date>.json items with
-# platform "youtube"; a missing/invalid queue fails closed and uploads nothing.
-# Schedule: Mon-Fri 13:00 UTC = 14:00 Rome in winter (15:00 in summer; adjust
-# the cron when clocks change if the exact Rome slot matters). Shorts land the
-# day after their LinkedIn native post; long videos Tue/Fri per the plan.
+# platform "youtube" whose slot_utc is due; missing/invalid queue fails closed.
+#
+# Shorts slots (owner 2026-12-21, 4/day): 07:00 / 12:00 / 17:00 / 20:00 ET.
+#   Winter (EST): 12:00 / 17:00 / 22:00 / 01:00(+1d) UTC = 13/18/23/02 Rome
+#   Summer (EDT): 11:00 / 16:00 / 21:00 / 00:00(+1d) UTC = 13/18/23/02 Rome
+# Both UTC sets are scheduled; the consumer's slot_utc due-filter makes the
+# off-season runs no-ops, so no DST edit is ever needed. Queue files carry
+# the season-correct slot_utc. Long videos Tue/Fri take the 12:00 ET slot
+# (3 Shorts + 1 long those days once longs are queued).
+# LinkedIn text/image posts, blog, pins, outreach, inbox, reviews: unchanged.
 on:
   workflow_dispatch:
     inputs:
@@ -17,7 +23,7 @@ on:
         description: "Read-only token/channel check, upload nothing"
         default: "false"
   schedule:
-    - cron: "0 13 * * 1-5"
+    - cron: "0 0,1,11,12,16,17,21,22 * * *"
 
 permissions:
   contents: write
@@ -32,7 +38,7 @@ jobs:
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v5
-      - name: Upload queued YouTube videos
+      - name: Upload due queued YouTube videos
         env:
           GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
           GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}

@@ -230,5 +230,48 @@ class SplitMediaTest(unittest.TestCase):
             shutil.rmtree(root)
 
 
+class SlotTest(unittest.TestCase):
+    def setUp(self):
+        self.root = tempfile.mkdtemp(prefix="rbk-video-slot-")
+        os.makedirs(os.path.join(self.root, "queue", "video", "media"))
+        for name in ("a-short.mp4", "b-teaser.mp4", "c-short.mp4", "d-short.mp4"):
+            with open(os.path.join(self.root, "queue", "video", "media", name), "wb") as f:
+                f.write(b"\x00" * 1024)
+
+    def tearDown(self):
+        shutil.rmtree(self.root)
+
+    def validate(self, env):
+        return vq.validate_envelope(env, root=self.root, today=TODAY)
+
+    def test_slot_validation(self):
+        for over, needle in (({"slot_utc": "25:00"}, "slot_utc"),
+                             ({"slot_utc": "7am"}, "slot_utc")):
+            _i, errs, _w = self.validate(envelope([yt_item(**over)]))
+            self.assertTrue(any(needle in e for e in errs), (over, errs))
+        _i, errs, _w = self.validate(envelope([li_item(slot_utc="12:00")]))
+        self.assertTrue(any("YouTube-only" in e for e in errs))
+        dup = [yt_item(slot_utc="12:00"),
+               yt_item(file="queue/video/media/c-short.mp4", slot_utc="12:00")]
+        _i, errs, _w = self.validate(envelope(dup))
+        self.assertTrue(any("duplicates platform+slot_utc" in e for e in errs))
+
+    def test_due_items(self):
+        items = [yt_item(slot_utc="12:00"), yt_item(slot_utc="22:00"), yt_item()]
+        at = lambda h: dt.datetime(2026, 12, 22, h, 0, tzinfo=dt.timezone.utc)
+        self.assertEqual(len(vq.due_items(items, now=at(6))), 1)   # no-slot only
+        self.assertEqual(len(vq.due_items(items, now=at(12))), 2)
+        self.assertEqual(len(vq.due_items(items, now=at(23))), 3)
+
+    def test_multi_item_envelope_validates(self):
+        items = [yt_item(slot_utc="12:00"),
+                 yt_item(file="queue/video/media/c-short.mp4", slot_utc="17:00"),
+                 yt_item(file="queue/video/media/d-short.mp4", slot_utc="22:00"),
+                 li_item()]
+        got, errs, _w = self.validate(envelope(items))
+        self.assertEqual(errs, [])
+        self.assertEqual(len(got), 4)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

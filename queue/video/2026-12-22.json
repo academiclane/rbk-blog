@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "idempotency_key": "video-scaleup-2026-12-22-v1",
+ "valid_for": "2026-12-22",
+ "created_at": "2026-12-21T09:30:00Z",
+ "payload": {
+  "items": [
+   {
+    "platform": "youtube",
+    "style": "A",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-01-vsme-map-a.mp4",
+    "title": "ESG Questionnaire? Map It to VSME First",
+    "description": "ESG QUESTIONNAIRE? MAP IT TO VSME — random answers look random.\n\n- B1-B11: one structure\n- Evidence beside each answer\n- Reuse for every customer\n\nFree checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESGquestionnaire #VSME #supplierESG #Shorts",
+    "tags": [
+     "ESG questionnaire",
+     "VSME",
+     "supplier ESG",
+     "CSRD"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "12:00"
+   },
+   {
+    "platform": "youtube",
+    "style": "B",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-02-cbam-50t-b.mp4",
+    "title": "CBAM: The 50-Tonne Trap Importers Miss",
+    "description": "CBAM IMPORTS? CHECK THE TONNES — small shipments still add up.\n\n- Total mass by commodity\n- Track every consignment\n- Check before you assume exempt\n\nFree checklist: https://rasoolbuxkhoso.com/cbam-importer/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#CBAM #CBAMimporter #embeddedemissions #Shorts",
+    "tags": [
+     "CBAM",
+     "CBAM importer",
+     "embedded emissions",
+     "EU imports"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "22:00"
+   }
+  ]
+ }
+}

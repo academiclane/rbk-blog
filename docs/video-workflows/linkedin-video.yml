@@ -1,12 +1,14 @@
 name: LinkedIn video post
 
-# NOT ACTIVE HERE. The GitHub App cannot push workflow files, so this lives in
-# docs/video-workflows/ until the owner copies it to .github/workflows/ in
-# Chrome (same name). It posts only queue/video/<UTC-date>.json items with
-# platform "linkedin" (native upload, PUBLIC); a missing/invalid queue fails
-# closed and posts nothing. Schedule: Mon/Wed/Fri 08:00 UTC = 09:00 Rome in
-# winter (10:00 in summer), replacing one of that day's text posts in the
-# A/B/C rotation; the YouTube Short follows the next day.
+# NOT ACTIVE HERE. Copy to .github/workflows/ in Chrome (same name).
+# ADDITIVE ONLY (owner 2026-12-21): LinkedIn text/image posts keep running
+# 1-2/day exactly as before (tick dispatches linkedin.yml at 07/11/16 UTC);
+# this separate workflow only adds the native video. It never writes
+# data/linkedin_log.json and linkedin_post.py never reads the video log,
+# so a video day cannot suppress a text post (verified 2026-12-21).
+# Slot Mon/Wed/Fri 09:30 UTC = 10:30 Rome winter / 11:30 summer, staggered
+# between text slots (08/12/17 Rome winter; 09/13/18 summer) with >=1.5h
+# clearance, because the text slot adds a random delay up to 25 minutes.
 on:
   workflow_dispatch:
     inputs:
@@ -14,7 +16,7 @@ on:
         description: "Validate and report only, post nothing"
         default: "false"
   schedule:
-    - cron: "0 8 * * 1,3,5"
+    - cron: "30 9 * * 1,3,5"
 
 permissions:
   contents: write

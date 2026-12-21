@@ -252,44 +252,68 @@ def check():
     return 0
 
 
-def main(argv=None):
-    argv = sys.argv[1:] if argv is None else argv
-    if "--check" in argv:
-        return check()
-    day = vq.today_utc()
-    env, items, errs, warns, digest = vq.load_queue()
+def _run_day(day, log, token_holder):
+    """Upload due pending YouTube items for one UTC day.
+
+    Returns (uploaded_count, future_count, fatal). Marker is written only
+    when no future-slot items remain for that day. token_holder is a list
+    [token_or_None] so auth happens once, only when something is due.
+    """
+    env, items, errs, warns, digest = vq.load_queue(day=day)
     for w in warns:
         print("warning:", w)
     if errs:
-        return vq.fail_closed("youtube", "; ".join(errs))
+        # Missing queue on a catch-up day is normal; invalid fails closed.
+        if any(e.startswith("missing queue file") for e in errs):
+            print(f"youtube video: no queue for {day}, nothing to do")
+            return 0, 0, False
+        vq.fail_closed("youtube", "; ".join(errs))
+        return 0, 0, True
     mine, skip = vq.platform_items(env, items, "youtube", day=day)
     if skip:
-        print(f"youtube video: {skip}")
-        return 0
-    log = vq.load_log()
-    pending = [i for i in mine if not vq.already_done(log, vq.item_key(env, i))]
+        print(f"youtube video ({day}): {skip}")
+        return 0, 0, False
+    pending_all = [i for i in mine if not vq.already_done(log, vq.item_key(env, i))]
     for item in mine:
-        if item not in pending:
+        if item not in pending_all:
             print(f"already uploaded, skipping: {item['file']}")
+    # Yesterday's leftovers are all due (catch-up past midnight); today's
+    # items wait for their slot_utc.
+    if day < vq.today_utc():
+        pending = pending_all
+    else:
+        pending = vq.due_items(pending_all)
+    future = [i for i in pending_all if i not in pending]
     if vq.dry_run():
         for item in pending:
             print(f"DRY RUN youtube: would upload {item['file']} "
-                  f"({item['kind']}, style {item['style']}, privacy={item['privacy']}) "
+                  f"({item['kind']}, style {item['style']}, privacy={item['privacy']}, "
+                  f"slot_utc={item.get('slot_utc') or 'immediate'}) "
                   f"title={item['title']!r}")
-        print(f"youtube video DRY RUN: {len(pending)} pending, nothing uploaded, no writes")
-        return 0
-    if not pending:
+        for item in future:
+            print(f"DRY RUN youtube: waiting for slot {item['slot_utc']} UTC: "
+                  f"{item['file']} title={item['title']!r}")
+        print(f"youtube video DRY RUN ({day}): {len(pending)} due, "
+              f"{len(future)} waiting, nothing uploaded, no writes")
+        return 0, len(future), False
+    if not pending_all:
         vq.write_marker(ROOT, day, "youtube", env, digest)
-        print("youtube video: all items already in log; marker written")
-        return 0
-    creds = credentials()
-    if not creds:
-        print("GSC_CLIENT_ID/GSC_CLIENT_SECRET/YT_REFRESH_TOKEN not all set; "
-              "YouTube upload is waiting to be connected.")
-        return 0
-    token, _scopes = refresh_access_token(creds)
-    ch = verify_channel(token)
-    print(f"uploading to {ch['title']} ({ch['handle']})")
+        print(f"youtube video ({day}): all items already in log; marker written")
+        return 0, 0, False
+    if not pending:
+        print(f"youtube video ({day}): {len(future)} item(s) waiting for later slots")
+        return 0, len(future), False
+    if token_holder[0] is None:
+        creds = credentials()
+        if not creds:
+            print("GSC_CLIENT_ID/GSC_CLIENT_SECRET/YT_REFRESH_TOKEN not all set; "
+                  "YouTube upload is waiting to be connected.")
+            return 0, len(future), True
+        token, _scopes = refresh_access_token(creds)
+        ch = verify_channel(token)
+        print(f"uploading to {ch['title']} ({ch['handle']})")
+        token_holder[0] = token
+    token = token_holder[0]
     for item in pending:
         key = vq.item_key(env, item)
         video_id = resumable_upload(token, item, vq.resolve_media(ROOT, item["file"]))
@@ -308,8 +332,26 @@ def main(argv=None):
             entry["captions_inserted"] = insert_captions(
                 token, video_id, os.path.join(ROOT, item["captions_srt"]))
             vq.record(log, key, entry); vq.save_log(log)
-    vq.write_marker(ROOT, day, "youtube", env, digest)
-    print(f"youtube video: done, {len(pending)} uploaded")
+    if future:
+        print(f"youtube video ({day}): {len(pending)} uploaded, "
+              f"{len(future)} item(s) waiting for later slots")
+    else:
+        vq.write_marker(ROOT, day, "youtube", env, digest)
+        print(f"youtube video ({day}): done, {len(pending)} uploaded")
+    return len(pending), len(future), False
+
+
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    if "--check" in argv:
+        return check()
+    import datetime as _dt
+    today = vq.today_utc()
+    log = vq.load_log()
+    token_holder = [None]
+    # Yesterday catch-up first (a late slot delayed past midnight), then today.
+    _run_day(today - _dt.timedelta(days=1), log, token_holder)
+    uploaded, _future, _fatal = _run_day(today, log, token_holder)
     return 0
 
 

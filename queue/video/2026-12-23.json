@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "idempotency_key": "video-week1-a-linkedin-2026-12-23",
+ "idempotency_key": "video-scaleup-2026-12-23-v1",
  "valid_for": "2026-12-23",
- "created_at": "2026-12-21T08:10:00Z",
+ "created_at": "2026-12-21T09:30:00Z",
  "payload": {
   "items": [
    {
@@ -10,17 +10,49 @@
     "style": "A",
     "kind": "short",
     "file": "queue/video/media/rbk-variation-a-v2-classic.mp4",
-    "title": "ESG questionnaire due? Blank boxes put the contract at risk",
+    "title": "ESG questionnaire due? Answer once, reuse everywhere",
+    "commentary": "ESG questionnaire due?\n\nCollect your evidence once, answer every question with proof attached, and reuse it for every customer who asks — no hunting through inboxes, no starting from zero.\n\nFree supplier ESG checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESG #VSME #SupplierESG #CSRD #SupplyChain",
     "tags": [
      "ESG questionnaire",
      "VSME",
-     "supplier ESG",
-     "customer ESG questionnaire",
-     "CSRD"
+     "supplier ESG"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true
+   },
+   {
+    "platform": "youtube",
+    "style": "C",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-03-hse-evidence-c.mp4",
+    "title": "HSE Prequalification Fails on Inconsistency",
+    "description": "HSE PREQUAL? NUMBERS MUST MATCH — one mismatch stops approval.\n\n- Hours, incidents, rates agree\n- Same figures everywhere\n- Evidence dated and signed\n\nFree checklist: https://rasoolbuxkhoso.com/contractor-hse-p6/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#HSEprequalification #contractorsafety #TRIR #Shorts",
+    "tags": [
+     "HSE prequalification",
+     "contractor safety",
+     "TRIR",
+     "ISNetworld"
     ],
     "privacy": "public",
     "contains_synthetic_media": true,
-    "commentary": "ESG questionnaire due?\n\nYour biggest customer wants answers — with proof — by a deadline. Blank boxes put the contract at risk, and hunting through inboxes for evidence, starting from zero every time, is how deadlines get missed.\n\nCollect your evidence once. Answer every question with proof attached. Then reuse it for every customer who asks.\n\nStart with the free supplier ESG checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESG #VSME #SupplierESG #CSRD #SustainabilityReporting"
+    "slot_utc": "12:00"
+   },
+   {
+    "platform": "youtube",
+    "style": "A",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-04-iso14001-2026-a.mp4",
+    "title": "ISO 14001:2026 — Check the Changes Early",
+    "description": "ISO 14001 HAS CHANGED — old system, new audit.\n\n- Gap-check the new clauses\n- Update evidence, not slogans\n- Plan before transition ends\n\nFree checklist: https://rasoolbuxkhoso.com/iso-audit-ready/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ISO14001 #ISOaudit #environmentalmanagement #Shorts",
+    "tags": [
+     "ISO 14001",
+     "ISO audit",
+     "environmental management",
+     "gap analysis"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "22:00"
    }
   ]
  }

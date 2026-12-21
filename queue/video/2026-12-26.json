@@ -1,0 +1,44 @@
+{
+ "schema_version": 1,
+ "idempotency_key": "video-scaleup-2026-12-26-v1",
+ "valid_for": "2026-12-26",
+ "created_at": "2026-12-21T09:30:00Z",
+ "payload": {
+  "items": [
+   {
+    "platform": "youtube",
+    "style": "B",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-08-gis-envelope-b.mp4",
+    "title": "GIS Screening Before You Spend on Survey",
+    "description": "NEW SITE? SCREEN IT FIRST — survey spend too early.\n\n- Flood, access, protection layers\n- Buildable envelope map\n- Survey only what matters\n\nFree checklist: https://rasoolbuxkhoso.com/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#GIS #siteselection #constraintsmapping #Shorts",
+    "tags": [
+     "GIS",
+     "site selection",
+     "constraints mapping",
+     "QGIS"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "17:00"
+   },
+   {
+    "platform": "youtube",
+    "style": "C",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-09-esg-decline-c.mp4",
+    "title": "ESG Questions You Can Politely Decline",
+    "description": "EVERY ESG QUESTION? — some asks exceed the cap.\n\n- Know the value-chain cap\n- Answer the standard set\n- Decline with a reason\n\nFree checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#VSME #valuechaincap #ESGquestionnaire #Shorts",
+    "tags": [
+     "VSME",
+     "value chain cap",
+     "ESG questionnaire",
+     "supplier ESG"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "22:00"
+   }
+  ]
+ }
+}

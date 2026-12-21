@@ -1,8 +1,8 @@
 {
  "schema_version": 1,
- "idempotency_key": "video-week1-a-youtube-2026-12-24",
+ "idempotency_key": "video-scaleup-2026-12-24-v1",
  "valid_for": "2026-12-24",
- "created_at": "2026-12-21T08:10:00Z",
+ "created_at": "2026-12-21T09:30:00Z",
  "payload": {
   "items": [
    {
@@ -11,16 +11,32 @@
     "kind": "short",
     "file": "queue/video/media/rbk-variation-a-v2-classic.mp4",
     "title": "ESG Questionnaire Due? Don't Risk the Contract",
+    "description": "Answer a customer ESG questionnaire with evidence, not guesswork. Collect once, answer with proof attached, reuse for every customer.\n\nFree supplier ESG checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESG #VSME #SupplierESG #Shorts",
     "tags": [
      "ESG questionnaire",
      "VSME",
-     "supplier ESG",
-     "customer ESG questionnaire",
-     "CSRD"
+     "supplier ESG"
     ],
     "privacy": "public",
     "contains_synthetic_media": true,
-    "description": "Your biggest customer sent an ESG questionnaire and wants answers with proof, by a deadline. Blank boxes put the contract at risk.\n\nCollect your evidence once, answer every question with proof attached, and reuse it for every customer who asks — no hunting through inboxes, no starting from zero each time.\n\nFree supplier ESG checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESG #VSME #SupplierESG #Shorts"
+    "slot_utc": "12:00"
+   },
+   {
+    "platform": "youtube",
+    "style": "B",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-05-ghg-bills-b.mp4",
+    "title": "Scope 1 and 2 From Bills You Already Have",
+    "description": "CARBON FOOTPRINT? START WITH BILLS — no data? check utilities.\n\n- Fuel and electricity bills\n- One factor per source\n- Keep the audit trail\n\nFree checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#Scope1 #Scope2 #GHGinventory #Shorts",
+    "tags": [
+     "Scope 1",
+     "Scope 2",
+     "GHG inventory",
+     "carbon footprint"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "22:00"
    }
   ]
  }
