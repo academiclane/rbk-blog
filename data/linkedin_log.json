@@ -5,7 +5,8 @@
   "double-materiality-assessment-manufacturing-example",
   "5x5-risk-assessment-matrix-example",
   "how-to-calculate-spi-cpi-excel-earned-value",
-  "where-to-find-emission-factors-ghg-inventory"
+  "where-to-find-emission-factors-ghg-inventory",
+  "scope-2-location-based-vs-market-based"
  ],
  "posts": [
   {
@@ -107,6 +108,14 @@
    "id": "urn:li:share:7540448152206643200",
    "slug": "where-to-find-emission-factors-ghg-inventory",
    "text": "Most emission factor errors come from mixing sources, not from picking a bad one.\n\nI see it often in small-company inventories. Diesel from one spreadsheet, travel from another, electricity from a third, and no note of which year or version each came from. Nobody can reproduce the number a year later.\n\nThe method I use is simple:\n\n1. Choose one source per category. The UK DEFRA/DESNZ conversion factors work for fuels, travel, materials and waste.\n2. For location-based electricity, use the national grid factor. In Italy, that means ISPRA.\n3. For market-based electricity with no guarantees of origin, use the AIB European Residual Mix. It avoids counting renewable electricity twice.\n4. Write down the source, year and version next to every factor.\n\nBefore you apply any factor, check four things: the unit matches (litres vs kWh vs kg), the fuel or material type matches, well-to-tank emissions are either separated or handled by one consistent rule, and the GWP basis (AR5 or AR6) is the same across the whole inventory.\n\nIf you only have spend data for Scope 3, a spend-based database gives a rough estimate. Label it as one.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/where-to-find-emission-factors-ghg-inventory/?ref=linkedin\n\n#GHGInventory #EmissionFactors #CarbonAccounting",
+   "spotlight": null
+  },
+  {
+   "date": "2026-12-21",
+   "slot": 0,
+   "id": "urn:li:share:7540680239769624576",
+   "slug": "scope-2-location-based-vs-market-based",
+   "text": "Report both Scope 2 figures, even when one looks much better than the other.\n\nTake a small manufacturer in Italy using 200,000 kWh a year. The numbers below are illustrative.\n\nLocation-based: 200,000 × 0.25 kg CO2e/kWh = 50.0 t CO2e.\n\nMarket-based: 120,000 kWh covered by guarantees of origin at zero, plus 80,000 kWh uncertified at a residual mix of 0.45 = 36.0 t CO2e.\n\nThe gap is real, but it only tells part of the story. Location-based shows your exposure to the grid. Market-based shows the effect of what you bought.\n\nChecks I run before publishing the market-based figure:\n\n1. Ask for proof that each GO was cancelled in your name for the reporting year, and not resold.\n2. Match the certificate period to the consumption period.\n3. Apply the residual mix, not the grid average, to any kWh without a certificate.\n4. Do not accept a zero factor for a \"green tariff\" without documentation.\n\nPick one method for your internal target and keep it for the whole series. Otherwise the trend line means nothing.\n\nFor ESRS E1, both figures are expected. District heating, steam and cooling belong in Scope 2 as well.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/scope-2-location-based-vs-market-based/?ref=linkedin\n\n#Scope2 #GHGProtocol #CSRD",
    "spotlight": null
   }
  ],
