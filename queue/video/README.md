@@ -4,8 +4,11 @@ Muse prepares one queue file per publishing day, named by **UTC date**:
 `queue/video/<YYYY-MM-DD>.json`, with the day's media under
 `queue/video/media/` (or already-committed files under `content/`).
 Media may ship as `<name>.mp4.b64` (base64 text, because the GitHub App
-push path is text-only); consumers decode it to `<name>.mp4` and verify
-the MP4 header before uploading.
+push path is text-only), or split as `<name>.mp4.b64.part01`, `.part02`, …
+when a single push would exceed the App request-size limit (variation C,
+2026-12-21); consumers concatenate the parts in order, decode to
+`<name>.mp4` and verify the MP4 header before uploading. Split parts must
+be contiguous from `part01` or the media is refused.
 `scripts/youtube_upload.py` consumes the `youtube` items and
 `scripts/linkedin_video.py` the `linkedin` items; both validate through
 `scripts/video_queue.py` first. No language model runs in GitHub Actions

@@ -4,7 +4,7 @@
 Pure functions + temp fixture files only. No network, no credentials.
 Run: python3 tests/test_video_queue.py
 """
-import datetime as dt, json, os, shutil, sys, tempfile, unittest
+import base64, datetime as dt, json, os, shutil, sys, tempfile, unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "scripts"))
@@ -201,6 +201,33 @@ class PayloadTest(unittest.TestCase):
         self.assertIn(r"\(real\)", post["commentary"])
         self.assertIn(r"\*check\*", post["commentary"])
         self.assertIn("#CBAM", post["commentary"])
+
+
+class SplitMediaTest(unittest.TestCase):
+    def test_split_b64_parts_resolve_and_validate(self):
+        root = tempfile.mkdtemp(prefix="rbk-video-split-")
+        try:
+            media = os.path.join(root, "queue", "video", "media")
+            os.makedirs(media)
+            mp4 = b"\x00\x00\x00\x18ftypmp42" + b"\x01" * 5000
+            b64 = base64.encodebytes(mp4)
+            half = len(b64) // 2
+            for n, chunk in ((1, b64[:half]), (2, b64[half:])):
+                with open(os.path.join(media, f"c-short.mp4.b64.part{n:02d}"), "wb") as f:
+                    f.write(chunk)
+            item = yt_item(style="C", file="queue/video/media/c-short.mp4")
+            _items, errs, _warns = vq.validate_envelope(envelope([item]), root=root)
+            self.assertEqual(errs, [])
+            resolved = vq.resolve_media(root, "queue/video/media/c-short.mp4")
+            with open(resolved, "rb") as f:
+                self.assertEqual(f.read(), mp4)
+            # A missing middle part must fail closed, not truncate.
+            os.remove(os.path.join(media, "c-short.mp4.b64.part01"))
+            os.remove(resolved)
+            with self.assertRaises(FileNotFoundError):
+                vq.resolve_media(root, "queue/video/media/c-short.mp4")
+        finally:
+            shutil.rmtree(root)
 
 
 if __name__ == "__main__":

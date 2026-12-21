@@ -73,6 +73,23 @@ def _safe_rel(path):
             and "\\" not in path)
 
 
+def _b64_parts(full):
+    """Base64 payload files for media at ``full``: ``<file>.b64``, or split
+    ``<file>.b64.part01``, ``.part02``, ... when one push would be too large
+    for the GitHub App request limit. Returns [] if neither form exists;
+    split parts must be contiguous from part01 or the payload is refused."""
+    if os.path.isfile(full + ".b64"):
+        return [full + ".b64"]
+    parts, n = [], 1
+    while os.path.isfile(f"{full}.b64.part{n:02d}"):
+        parts.append(f"{full}.b64.part{n:02d}")
+        n += 1
+    # A gap (part03 without part02) would silently truncate the media.
+    if os.path.isfile(f"{full}.b64.part{n + 1:02d}"):
+        return []
+    return parts
+
+
 def _check_media(root, rel, exts, cap, label, errs, required=True):
     if rel is None:
         if required:
@@ -91,8 +108,9 @@ def _check_media(root, rel, exts, cap, label, errs, required=True):
     if not os.path.isfile(full):
         # Media may ship base64-encoded (<file>.b64) because the GitHub App
         # push path is text-only; resolve_media() decodes it before upload.
-        if os.path.isfile(full + ".b64"):
-            size = os.path.getsize(full + ".b64") * 3 // 4
+        parts = _b64_parts(full)
+        if parts:
+            size = sum(os.path.getsize(p) for p in parts) * 3 // 4
             if size <= 0:
                 errs.append(f"{label} {rel!r} is empty")
             elif cap and size > cap:
@@ -266,10 +284,11 @@ def resolve_media(root, rel):
     full = os.path.join(root, rel)
     if os.path.isfile(full):
         return full
-    b64 = full + ".b64"
-    if not os.path.isfile(b64):
+    parts = _b64_parts(full)
+    if not parts:
         raise FileNotFoundError(rel)
-    data = base64.b64decode(open(b64, "rb").read(), validate=False)
+    raw = b"".join(open(p, "rb").read() for p in parts)
+    data = base64.b64decode(raw, validate=False)
     if len(data) < 12 or data[4:8] != b"ftyp":
         raise ValueError(f"{rel}.b64 did not decode to an MP4 (no ftyp box)")
     with open(full, "wb") as f:
