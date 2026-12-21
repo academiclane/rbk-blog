@@ -73,6 +73,10 @@ def test_personas_valid_and_price_free():
         assert p["products"] and set(p["products"]) <= prod_keys, p["slug"]
         assert set(p["guides"]) <= post_slugs, p["slug"]
         assert p["diagnostic"]["name"] and p["checklist"] and p["lead_magnet"]["href"]
+        href = p["lead_magnet"]["href"]
+        assert href.startswith("/checklists/") and href.endswith(".pdf"), href
+        pdf = os.path.join(ROOT, "content", href.lstrip("/"))
+        assert os.path.getsize(pdf) > 10000, f"checklist PDF missing/small: {pdf}"
         assert not PRICE.search(json.dumps(p)), f"price-like text on {p['slug']}"
 
 
