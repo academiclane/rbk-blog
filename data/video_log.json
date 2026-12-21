@@ -1,1 +1,14 @@
-{"items":{}}
+{
+ "items": {
+  "video-test-unlisted-2026-12-21-a:youtube:queue/video/media/rbk-variation-a-v2-classic.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-variation-a-v2-classic.mp4",
+   "title": "TEST (unlisted) - ESG questionnaire explainer pipeline check",
+   "kind": "short",
+   "style": "A",
+   "privacy": "unlisted",
+   "video_id": "daNRDTlfAr4",
+   "url": "https://youtu.be/daNRDTlfAr4"
+  }
+ }
+}

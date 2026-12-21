@@ -1,0 +1,7 @@
+{
+ "platform": "youtube",
+ "valid_for": "2026-12-21",
+ "idempotency_key": "video-test-unlisted-2026-12-21-a",
+ "sha256": "7d80030176bc88afebcb00f4b5b7b4cd015eaaea69f8582badb67f27557f356d",
+ "consumed_at": "2026-12-21T08:08:23.355625+00:00"
+}
