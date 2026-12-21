@@ -1,0 +1,45 @@
+name: LinkedIn video post
+
+# NOT ACTIVE HERE. The GitHub App cannot push workflow files, so this lives in
+# docs/video-workflows/ until the owner copies it to .github/workflows/ in
+# Chrome (same name). It posts only queue/video/<UTC-date>.json items with
+# platform "linkedin" (native upload, PUBLIC); a missing/invalid queue fails
+# closed and posts nothing. Schedule: Mon/Wed/Fri 08:00 UTC = 09:00 Rome in
+# winter (10:00 in summer), replacing one of that day's text posts in the
+# A/B/C rotation; the YouTube Short follows the next day.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate and report only, post nothing"
+        default: "false"
+  schedule:
+    - cron: "0 8 * * 1,3,5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: linkedin-video
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Post queued LinkedIn videos
+        env:
+          LINKEDIN_TOKEN: ${{ secrets.LINKEDIN_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          VIDEO_DRY_RUN: ${{ inputs.dry_run == 'true' && '1' || '' }}
+        run: python3 scripts/linkedin_video.py
+      - name: Save video log and consumed marker
+        if: always() && inputs.dry_run != 'true'
+        run: |
+          git config user.name "rbk-blog-bot"
+          git config user.email "rbk-blog-bot@users.noreply.github.com"
+          git add data/video_log.json queue/video/consumed || true
+          git diff --cached --quiet || git commit -m "LinkedIn video log $(date -u +%F)"
+          git pull --rebase -q && git push
