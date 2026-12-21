@@ -43,6 +43,14 @@ $prefix = 'rbk-blog-main/site/';
 $n = 0;
 $home = $zip->getFromName('rbk-blog-main/home/index.html');
 $self = $zip->getFromName('rbk-blog-main/deploy/pull.php');
+$favicons = [];
+foreach (['favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'favicon.ico'] as $ff) {
+    $plain = $zip->getFromName('rbk-blog-main/content/' . $ff);
+    if ($plain !== false && strlen($plain) > 100) { $favicons[$ff] = $plain; continue; }
+    $b64 = $zip->getFromName('rbk-blog-main/content/' . $ff . '.b64');
+    if ($b64 !== false) { $dec = base64_decode(preg_replace('/\s+/', '', $b64), true);
+        if ($dec !== false && strlen($dec) > 100) { $favicons[$ff] = $dec; } }
+}
 for ($i = 0; $i < $zip->numFiles; $i++) {
     $name = $zip->getNameIndex($i);
     if (strpos($name, $prefix) !== 0 || substr($name, -1) === '/') { continue; }
@@ -70,6 +78,7 @@ if (is_dir($www . '/blog')) { rename($www . '/blog', $old); }
 if (!rename($tmp . '/blog', $www . '/blog')) { if (is_dir($old)) rename($old, $www . '/blog'); say('swap failed'); exit(1); }
 if (file_exists($tmp . '/privacy.html')) { copy($tmp . '/privacy.html', $www . '/privacy.html'); }
 foreach (['sitemap.xml', 'robots.txt', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'favicon.ico'] as $rf) { if (file_exists("$tmp/$rf")) { copy("$tmp/$rf", "$www/$rf"); } }
+foreach ($favicons as $ff => $bytes) { file_put_contents("$www/$ff", $bytes); }
 foreach (['gis', 'supplier-esg-questionnaire', 'cbam-importer', 'contractor-hse-p6', 'iso-audit-ready', 'checklists'] as $sec) {
     if (!is_dir("$tmp/$sec")) { continue; }
     $so = "$www/{$sec}_old"; rrm($so);

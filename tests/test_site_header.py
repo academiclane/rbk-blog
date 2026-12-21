@@ -3,7 +3,7 @@
 menu), theme/language persistence keys match the homepage, dark palette is
 light-dark()-based, no prices leak into blog pages, homepage keeps its 10% box
 and gains the Home link. Run after `python scripts/blog.py`."""
-import os, re, unittest
+import json, os, re, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, "site")
@@ -15,10 +15,10 @@ REQUIRED = [
     '<a href="/supplier-esg-questionnaire/">', '<a href="/cbam-importer/">',
     '<a href="/contractor-hse-p6/">', '<a href="/iso-audit-ready/">',
     '<a href="/templates/">', '<a href="/blog/">', '<a href="/gis/">',
-    'href="/favicon.svg"', 'href="/favicon-32.png"',
-    'href="/apple-touch-icon.png"', 'href="/favicon.ico"', '<a href="/#portfolio">Portfolio</a>',
+    'href="/favicon.svg?v=2"', 'href="/favicon-32.png?v=2"',
+    'href="/apple-touch-icon.png?v=2"', 'href="/favicon.ico?v=2"', '<a href="/#portfolio">Portfolio</a>',
     '<a href="/#about">About</a>', '<a href="/blog/">Blog</a>',
-    '<b>Shop — Excel templates</b>', '<b>GIS services</b>', "mouseenter", "mouseleave",
+    '<b>Shop</b>', '<b>GIS services</b>', "mouseenter", "mouseleave",
     '<select id="lang">', 'id="themeBtn"', 'id="menuBtn"',
     'aria-expanded="false"', 'aria-controls="navLinks"',
     "localStorage.getItem('rbk-theme')", "localStorage.setItem('rbk-theme'",
@@ -89,11 +89,19 @@ class TestSharedHeader(unittest.TestCase):
         self.assertIn('<a class="brand" href="/">', h)
         self.assertIn('<a href="/" data-l="n_home">Home</a>', h)
         for needle in ('aria-controls="ddSol"', 'aria-controls="ddSvc"',
-                       'href="/favicon.svg"', 'href="/apple-touch-icon.png"',
+                       'href="/favicon.svg?v=2"', 'href="/apple-touch-icon.png?v=2"',
                        '/supplier-esg-questionnaire/', '/cbam-importer/',
                        '/contractor-hse-p6/', '/iso-audit-ready/',
                        'id="svc-esg"', 'id="svc-retainers"'):
             self.assertIn(needle, h, f"{needle!r} missing on homepage")
+        # i18n dictionary must be valid JSON or language switching dies silently
+        m = re.search(r'<script id="i18n" type="application/json">(.*?)</script>', h, re.S)
+        d = json.loads(m.group(1))
+        self.assertEqual(sorted(d), ["ar", "de", "es", "fr", "it", "nl", "zh"])
+        # GIS only in Services menu, Shop label is just "Shop"
+        sol = h.split('id="ddSol"')[1].split('id="ddSvc"')[0]
+        self.assertNotIn("/gis/", sol)
+        self.assertIn('<b data-l="dd_shop">Shop</b>', h)
         self.assertIn("10% off", h)
         self.assertIn("when you book two or more services", h)
 
