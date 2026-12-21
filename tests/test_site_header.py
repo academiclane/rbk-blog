@@ -10,8 +10,13 @@ SITE = os.path.join(ROOT, "site")
 
 REQUIRED = [
     '<nav id="nav">', '<a class="brand" href="/">', '<use href="#logo"/>',
-    '<a href="/">Home</a>', '<a href="/#solutions">Solutions</a>',
-    '<a href="/#services">Services</a>', '<a href="/#portfolio">Portfolio</a>',
+    '<a href="/">Home</a>', 'aria-controls="ddSol"', 'aria-controls="ddSvc"',
+    'aria-haspopup="true"', '<div class="ddm" id="ddSol" role="menu">',
+    '<a href="/supplier-esg-questionnaire/">', '<a href="/cbam-importer/">',
+    '<a href="/contractor-hse-p6/">', '<a href="/iso-audit-ready/">',
+    '<a href="/templates/">', '<a href="/blog/">', '<a href="/gis/">',
+    'href="/favicon.svg"', 'href="/favicon-32.png"',
+    'href="/apple-touch-icon.png"', 'href="/favicon.ico"', '<a href="/#portfolio">Portfolio</a>',
     '<a href="/#about">About</a>', '<a href="/gis/">GIS</a>',
     '<a href="/blog/">Blog</a>', '<a href="/templates/">Shop</a>',
     '<select id="lang">', 'id="themeBtn"', 'id="menuBtn"',
@@ -70,6 +75,12 @@ class TestSharedHeader(unittest.TestCase):
         h = open(os.path.join(ROOT, "home", "index.html"), encoding="utf-8").read()
         self.assertIn('<a class="brand" href="/">', h)
         self.assertIn('<a href="/" data-l="n_home">Home</a>', h)
+        for needle in ('aria-controls="ddSol"', 'aria-controls="ddSvc"',
+                       'href="/favicon.svg"', 'href="/apple-touch-icon.png"',
+                       '/supplier-esg-questionnaire/', '/cbam-importer/',
+                       '/contractor-hse-p6/', '/iso-audit-ready/',
+                       'id="svc-esg"', 'id="svc-retainers"'):
+            self.assertIn(needle, h, f"{needle!r} missing on homepage")
         self.assertIn("10% off", h)
         self.assertIn("when you book two or more services", h)
 

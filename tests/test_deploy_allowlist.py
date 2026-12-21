@@ -22,7 +22,7 @@ def test_persona_slugs_and_checklists_allowlisted():
     for p in personas:
         assert p["slug"] in src, f"{p['slug']} missing from pull.php allowlist/swap"
     assert "checklists" in src
-    assert "|pdf)" in src, ".pdf extension missing from pull.php allowlist"
+    assert "pdf|svg|ico)" in src, ".pdf extension missing from pull.php allowlist"
 
 
 def test_allowlist_regex_accepts_persona_and_pdf():
@@ -35,9 +35,17 @@ def test_allowlist_regex_accepts_persona_and_pdf():
                 "contractor-hse-p6/index.html",
                 "iso-audit-ready/index.html",
                 "checklists/supplier-esg-questionnaire-checklist.pdf",
-                "blog/index.html", "gis/index.html", "sitemap.xml"]:
+                "blog/index.html", "gis/index.html", "sitemap.xml",
+                "favicon.svg", "favicon-32.png", "apple-touch-icon.png",
+                "favicon.ico"]:
         assert rx.match(rel), rel
     for rel in ["../etc/passwd", "admin/index.html"]:
         assert not rx.match(rel), rel
     # path traversal is rejected by the separate strpos guard in pull.php
     assert "strpos($rel, '..')" in src
+
+def test_favicon_install_step_and_extensions():
+    src = _pull()
+    assert "svg|ico" in src
+    for f in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png", "favicon.ico"):
+        assert f in src, f

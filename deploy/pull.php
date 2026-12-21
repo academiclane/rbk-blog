@@ -47,8 +47,8 @@ for ($i = 0; $i < $zip->numFiles; $i++) {
     $name = $zip->getNameIndex($i);
     if (strpos($name, $prefix) !== 0 || substr($name, -1) === '/') { continue; }
     $rel = substr($name, strlen($prefix));
-    if (strpos($rel, '..') !== false || !preg_match('#^((blog|templates|gis|supplier-esg-questionnaire|cbam-importer|contractor-hse-p6|iso-audit-ready|checklists)/[A-Za-z0-9._/-]+|privacy\.html|sitemap\.xml|robots\.txt)$#', $rel)) { continue; }
-    if (!preg_match('#\.(html|xml|json|jpg|jpeg|png|webp|css|txt|pdf)$#i', $rel)) { continue; }
+    if (strpos($rel, '..') !== false || !preg_match('#^((blog|templates|gis|supplier-esg-questionnaire|cbam-importer|contractor-hse-p6|iso-audit-ready|checklists)/[A-Za-z0-9._/-]+|privacy\.html|sitemap\.xml|robots\.txt|favicon\.svg|favicon-32\.png|apple-touch-icon\.png|favicon\.ico)$#', $rel)) { continue; }
+    if (!preg_match('#\.(html|xml|json|jpg|jpeg|png|webp|css|txt|pdf|svg|ico)$#i', $rel)) { continue; }
     $dest = $tmp . '/' . $rel;
     @mkdir(dirname($dest), 0755, true);
     file_put_contents($dest, $zip->getFromIndex($i));
@@ -69,7 +69,7 @@ rrm($old);
 if (is_dir($www . '/blog')) { rename($www . '/blog', $old); }
 if (!rename($tmp . '/blog', $www . '/blog')) { if (is_dir($old)) rename($old, $www . '/blog'); say('swap failed'); exit(1); }
 if (file_exists($tmp . '/privacy.html')) { copy($tmp . '/privacy.html', $www . '/privacy.html'); }
-foreach (['sitemap.xml', 'robots.txt'] as $rf) { if (file_exists("$tmp/$rf")) { copy("$tmp/$rf", "$www/$rf"); } }
+foreach (['sitemap.xml', 'robots.txt', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png', 'favicon.ico'] as $rf) { if (file_exists("$tmp/$rf")) { copy("$tmp/$rf", "$www/$rf"); } }
 foreach (['gis', 'supplier-esg-questionnaire', 'cbam-importer', 'contractor-hse-p6', 'iso-audit-ready', 'checklists'] as $sec) {
     if (!is_dir("$tmp/$sec")) { continue; }
     $so = "$www/{$sec}_old"; rrm($so);
