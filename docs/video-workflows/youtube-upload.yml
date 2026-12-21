@@ -1,0 +1,54 @@
+name: YouTube video upload
+
+# NOT ACTIVE HERE. The GitHub App cannot push workflow files, so this lives in
+# docs/video-workflows/ until the owner copies it to .github/workflows/ in
+# Chrome (same name). It publishes only queue/video/<UTC-date>.json items with
+# platform "youtube"; a missing/invalid queue fails closed and uploads nothing.
+# Schedule: Mon-Fri 13:00 UTC = 14:00 Rome in winter (15:00 in summer; adjust
+# the cron when clocks change if the exact Rome slot matters). Shorts land the
+# day after their LinkedIn native post; long videos Tue/Fri per the plan.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Validate and report only, upload nothing"
+        default: "false"
+      check_only:
+        description: "Read-only token/channel check, upload nothing"
+        default: "false"
+  schedule:
+    - cron: "0 13 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-video
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+      - name: Upload queued YouTube videos
+        env:
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          VIDEO_DRY_RUN: ${{ inputs.dry_run == 'true' && '1' || '' }}
+        run: |
+          if [ "${{ inputs.check_only }}" = "true" ]; then
+            python3 scripts/youtube_upload.py --check
+          else
+            python3 scripts/youtube_upload.py
+          fi
+      - name: Save video log and consumed marker
+        if: always() && inputs.dry_run != 'true' && inputs.check_only != 'true'
+        run: |
+          git config user.name "rbk-blog-bot"
+          git config user.email "rbk-blog-bot@users.noreply.github.com"
+          git add data/video_log.json queue/video/consumed || true
+          git diff --cached --quiet || git commit -m "YouTube video log $(date -u +%F)"
+          git pull --rebase -q && git push
