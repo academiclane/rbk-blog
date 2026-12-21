@@ -32,10 +32,10 @@ CSS = """
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}html{scroll-padding-top:76px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;font-family:"IBM Plex Sans",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;overflow-x:clip;top:0!important}
+body{margin:0;font-family:"IBM Plex Sans",system-ui,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;overflow-x:clip}
 a{color:var(--link)}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.skip{position:absolute;left:-9999px;top:0;background:var(--acc);color:#fff;padding:10px 16px;z-index:20;border-radius:0 0 10px 0;font-weight:600}
-.skip:focus{left:0}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;inset-inline-start:16px;top:0;transform:translateY(-120%);transition:transform .15s;background:var(--acc);color:#fff;padding:10px 16px;z-index:20;border-radius:0 0 10px 0;font-weight:600}
+.skip:focus{transform:none}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 nav{position:sticky;top:0;z-index:10;color:#fff;padding:0 max(5vw,16px);
 background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(10px);
 border-bottom:1px solid #ffffff1a;box-shadow:0 8px 24px -18px #000}
@@ -79,7 +79,6 @@ border-radius:16px;padding:16px;text-decoration:none;color:inherit}
 .card img{width:240px;height:auto;aspect-ratio:1200/630;object-fit:cover;border-radius:10px}.card h3{margin:.1em 0 .3em;font-size:1.2rem}
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
 footer .in{max-width:1240px;margin:0 auto;padding:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.goog-te-banner-frame,.goog-tooltip{display:none!important}#google_translate_element{position:absolute;left:-9999px;top:-9999px}
 @media(max-width:1060px){nav .lk a{padding:7px 10px;font-size:14px}}
 @media(max-width:900px){.mbtn{display:inline-grid}nav .lk{display:none!important}nav .nr{margin-inline-start:auto}
 nav.open .lk{display:flex!important;flex-direction:column;position:absolute;top:calc(100% + 8px);inset-inline:max(5vw,16px);
@@ -137,12 +136,12 @@ HEAD = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name=
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>{css}</style>{extra}</head><body id="top">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-l="skip">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="logo" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="10" fill="#ff5a1f"/><path d="M11 29V11h8a5 5 0 0 1 0 10h-8M18 21l7 8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="29" cy="12" r="2.6" fill="#fff"/></symbol></defs></svg>
-<nav id="nav"><div class="in"><a class="brand" href="/"><svg width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><span>RASOOL BUX KHOSO</span></a><div class="lk" id="navLinks"><a href="/">Home</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddSol"><span>Solutions</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddSol" role="menu"><div class="ddg">By your situation</div><a href="/supplier-esg-questionnaire/"><b>Supplier ESG questionnaire</b><small>Answer customer ESG questions with evidence</small></a><a href="/cbam-importer/"><b>CBAM importer</b><small>Embedded emissions and 2026 certificate cost</small></a><a href="/contractor-hse-p6/"><b>Contractor HSE + P6</b><small>Prequalification evidence and a schedule that holds up</small></a><a href="/iso-audit-ready/"><b>ISO audit-ready</b><small>Registers and evidence ready before the audit</small></a><div class="ddg">Tools and free resources</div><a href="/templates/"><b>Shop</b><small>Excel templates, instant download</small></a><a href="/supplier-esg-questionnaire/#free-checklist"><b>Free checklists</b><small>Four printable readiness checklists (PDF)</small></a><a href="/blog/"><b>Guides</b><small>Practical articles with worked examples</small></a></div></div><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddSvc"><span>Services</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddSvc" role="menu"><div class="ddg">What I do</div><a href="/#svc-esg"><b>ESG reporting and disclosure</b><small>CSRD / ESRS readiness check</small></a><a href="/#svc-carbon"><b>Carbon and climate</b><small>GHG inventory, Scope 1–2</small></a><a href="/#svc-lca"><b>Life cycle assessment</b><small>LCA screening</small></a><a href="/#svc-esia"><b>EIA, ESIA and permitting</b><small>EIA / ESIA (national law, IFC PS, World Bank ESF)</small></a><a href="/#svc-gis"><b>Environment and GIS</b><small>GIS site screening and suitability</small></a><a href="/gis/"><b>GIS services</b><small>Maps, screening and spatial analysis</small></a><a href="/#svc-qhse"><b>QHSE</b><small>ISO 14001 / 45001 / 9001 gap review</small></a><a href="/#svc-epc"><b>Project controls (EPC)</b><small>P6 baseline schedule and WBS</small></a><a href="/#svc-prod"><b>Production planning and operations</b><small>Master production schedule and S&amp;OP setup</small></a><a href="/#svc-auto"><b>Automation and data</b><small>Incident and near-miss reporting</small></a><a href="/#svc-retainers"><b>Monthly retainers</b><small>ESG reporting support · 3 days</small></a></div></div><a href="/#portfolio">Portfolio</a><a href="/#about">About</a><a href="/blog/">Blog</a></div><div class="nr"><label class="langsel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="vh">Language</span><select id="lang"><option value="en">English</option><option value="it">Italiano</option><option value="zh">中文</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="nl">Nederlands</option></select></label><button class="ibtn" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Light / dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor"/></svg></button><a class="btn navcta" href="/#contact">Contact now</a><button class="ibtn mbtn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div></nav><main id="main" tabindex="-1">"""
+<nav id="nav"><div class="in"><a class="brand" href="/"><svg width="34" height="34" aria-hidden="true"><use href="#logo"/></svg><span>RASOOL BUX KHOSO</span></a><div class="lk" id="navLinks"><a href="/" data-l="n_home">Home</a><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddSol"><span data-l="n_sol">Solutions</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddSol" role="menu"><div class="ddg" data-l="dd_by_situation">By your situation</div><a href="/supplier-esg-questionnaire/"><b data-l="dd_supplier">Supplier ESG questionnaire</b><small data-l="dd_supplier_s">Answer customer ESG questions with evidence</small></a><a href="/cbam-importer/"><b data-l="dd_cbam">CBAM importer</b><small data-l="dd_cbam_s">Embedded emissions and 2026 certificate cost</small></a><a href="/contractor-hse-p6/"><b data-l="dd_contractor">Contractor HSE + P6</b><small data-l="dd_contractor_s">Prequalification evidence and a schedule that holds up</small></a><a href="/iso-audit-ready/"><b data-l="dd_iso">ISO audit-ready</b><small data-l="dd_iso_s">Registers and evidence ready before the audit</small></a><div class="ddg" data-l="dd_tools">Tools and free resources</div><a href="/templates/"><b data-l="dd_shop">Shop</b><small data-l="dd_shop_s">Excel templates, instant download</small></a><a href="/supplier-esg-questionnaire/#free-checklist"><b data-l="dd_checklists">Free checklists</b><small data-l="dd_checklists_s">Four printable readiness checklists (PDF)</small></a><a href="/blog/"><b data-l="dd_guides">Guides</b><small data-l="dd_guides_s">Practical articles with worked examples</small></a></div></div><div class="dd"><button type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ddSvc"><span data-l="n_svc">Services</span><svg class="ch" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="ddm" id="ddSvc" role="menu"><div class="ddg" data-l="dd_what">What I do</div><a href="/#svc-esg"><b data-l="g1">ESG reporting and disclosure</b><small data-l="i1_1">CSRD / ESRS readiness check</small></a><a href="/#svc-carbon"><b data-l="g2">Carbon and climate</b><small data-l="i2_1">GHG inventory, Scope 1–2</small></a><a href="/#svc-lca"><b data-l="g3">Life cycle assessment</b><small data-l="i3_1">LCA screening</small></a><a href="/#svc-esia"><b data-l="g4">EIA, ESIA and permitting</b><small data-l="i4_1">EIA / ESIA (national law, IFC PS, World Bank ESF)</small></a><a href="/#svc-gis"><b data-l="g5">Environment and GIS</b><small data-l="i5_1">GIS site screening and suitability</small></a><a href="/gis/"><b data-l="dd_gis">GIS services</b><small data-l="dd_gis_s">Maps, screening and spatial analysis</small></a><a href="/#svc-qhse"><b data-l="g6">QHSE</b><small data-l="i6_1">ISO 14001 / 45001 / 9001 gap review</small></a><a href="/#svc-epc"><b data-l="g7">Project controls (EPC)</b><small data-l="i7_1">P6 baseline schedule and WBS</small></a><a href="/#svc-prod"><b data-l="g8">Production planning and operations</b><small data-l="i8_1">Master production schedule and S&amp;OP setup</small></a><a href="/#svc-auto"><b data-l="g9">Automation and data</b><small data-l="i9_1">Incident and near-miss reporting</small></a><a href="/#svc-retainers"><b data-l="g10">Monthly retainers</b><small data-l="i10_1">ESG reporting support · 3 days</small></a></div></div><a href="/#portfolio" data-l="n_port">Portfolio</a><a href="/#about" data-l="n_about">About</a><a href="/blog/" data-l="n_blog">Blog</a></div><div class="nr"><label class="langsel"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><span class="vh" data-l="lang_label">Language</span><select id="lang"><option value="en">English</option><option value="it">Italiano</option><option value="zh">中文</option><option value="ar">العربية</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="nl">Nederlands</option></select></label><button class="ibtn" id="themeBtn" type="button" aria-label="Switch light or dark mode" title="Light / dark mode"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor"/></svg></button><a class="btn navcta" href="/#contact" data-l="n_cta">Contact now</a><button class="ibtn mbtn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div></div></nav><main id="main" tabindex="-1">"""
 
-FOOT = """</main><footer><div class="in"><span>© {year} Rasool Bux Khoso · ESG, QHSE &amp; planning consultant</span>
-<span><a href="/">Home</a> · <a href="/supplier-esg-questionnaire/">Supplier ESG</a> · <a href="/cbam-importer/">CBAM</a> · <a href="/contractor-hse-p6/">Contractor HSE + P6</a> · <a href="/iso-audit-ready/">ISO audit-ready</a> · <a href="/#solutions">Solutions</a> · <a href="/#services">Services</a> · <a href="/gis/">GIS</a> · <a href="/blog/">Blog</a> · <a href="/templates/">Shop</a> · <a href="/privacy.html">Privacy</a> · <a href="mailto:info@rasoolbuxkhoso.com">info@rasoolbuxkhoso.com</a> · <a href="#top">Back to top ↑</a></span></div></footer><div id="google_translate_element" aria-hidden="true"></div><script>(function(){{var r=document.documentElement,b=document.getElementById('themeBtn'),n=document.getElementById('nav'),m=document.getElementById('menuBtn');
+FOOT = """</main><footer><div class="in"><span>© {year} Rasool Bux Khoso · <span data-l="foot_tag">ESG, QHSE &amp; planning consultant</span></span>
+<span><a href="/" data-l="n_home">Home</a> · <a href="/supplier-esg-questionnaire/" data-l="f_supplier">Supplier ESG</a> · <a href="/cbam-importer/" data-l="dd_cbam">CBAM</a> · <a href="/contractor-hse-p6/" data-l="f_contractor">Contractor HSE + P6</a> · <a href="/iso-audit-ready/" data-l="dd_iso">ISO audit-ready</a> · <a href="/#solutions" data-l="n_sol">Solutions</a> · <a href="/#services" data-l="n_svc">Services</a> · <a href="/gis/">GIS</a> · <a href="/blog/" data-l="n_blog">Blog</a> · <a href="/templates/" data-l="dd_shop">Shop</a> · <a href="/privacy.html" data-l="f_privacy">Privacy</a> · <a href="mailto:info@rasoolbuxkhoso.com">info@rasoolbuxkhoso.com</a> · <a href="#top" data-l="back_top">Back to top ↑</a></span></div></footer><script id="i18n" type="application/json">{i18n}</script><script>(function(){{var r=document.documentElement,b=document.getElementById('themeBtn'),n=document.getElementById('nav'),m=document.getElementById('menuBtn');
 b.addEventListener('click',function(){{var d=!r.classList.contains('dk');r.classList.toggle('dk',d);r.dataset.theme=d?'dark':'light';try{{localStorage.setItem('rbk-theme',d?'dark':'light')}}catch(e){{}}}});
 function close(){{n.classList.remove('open');m.setAttribute('aria-expanded','false')}}
 m.addEventListener('click',function(){{var o=n.classList.toggle('open');m.setAttribute('aria-expanded',o?'true':'false')}});
@@ -171,31 +170,39 @@ dd.querySelectorAll('.ddm a').forEach(function(a){{a.addEventListener('click',fu
 }});
 document.addEventListener('click',function(e){{if(!e.target.closest('.dd'))
 document.querySelectorAll('.dd.open').forEach(function(o){{o.classList.remove('open');o.querySelector('button').setAttribute('aria-expanded','false')}})}});
-// Language: same 8 options + rbk-lang persistence as homepage. Homepage uses its curated
-// dictionary; generated pages translate in full via the free Google Translate widget.
-var SUP=['en','it','es','fr','de','nl','zh','ar'],sel=document.getElementById('lang'),gtLoaded=false;
-function gtCode(l){{return l==='zh'?'zh-CN':l}}
-function applyGt(l){{var t=0,iv=setInterval(function(){{var c=document.querySelector('.goog-te-combo');t++;
-if(c){{c.value=gtCode(l);c.dispatchEvent(new Event('change'));clearInterval(iv)}}else if(t>50)clearInterval(iv)}},200)}}
-function loadGt(l){{if(gtLoaded){{applyGt(l);return}}gtLoaded=true;
-window.rbkGtInit=function(){{new google.translate.TranslateElement({{pageLanguage:'en',includedLanguages:'it,zh-CN,ar,es,fr,de,nl',autoDisplay:false}},'google_translate_element');applyGt(l)}};
-var sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=rbkGtInit';document.head.appendChild(sc)}}
-function gtCookie(){{var m=document.cookie.match(/(?:^|; )googtrans=([^;]*)/);return m?decodeURIComponent(m[1]):''}}
-function setLang(l,initial){{l=SUP.includes(l)?l:'en';sel.value=l;r.lang=l==='zh'?'zh-Hans':l;r.dir=l==='ar'?'rtl':'ltr';
-try{{localStorage.setItem('rbk-lang',l)}}catch(e){{}}
-var exp=';expires=Thu, 01 Jan 1970 00:00:00 GMT';
-if(l==='en'){{if(gtCookie()){{document.cookie='googtrans=;path=/'+exp;
-document.cookie='googtrans=;path=/;domain='+location.hostname+exp;
-document.cookie='googtrans=;path=/;domain=.'+location.hostname+exp;location.reload()}}return}}
-var want='/en/'+gtCode(l);
-if(gtCookie()!==want){{document.cookie='googtrans='+want+';path=/';
-document.cookie='googtrans='+want+';path=/;domain=.'+location.hostname;location.reload();return}}
-loadGt(l)}}
-sel.addEventListener('change',function(){{setLang(sel.value,false)}});
+// Language: identical to homepage — curated dictionary, instant, no reload, no
+// external widget. Header/nav/dropdown/footer/UI strings translate; article body
+// stays English. Stale Google Translate cookie is cleared once (it caused reload
+// loops and banner overlays that broke scrolling/mouse on blog pages).
+try{{['',';domain='+location.hostname,';domain=.'+location.hostname].forEach(function(s){{
+document.cookie='googtrans=;path=/'+s+';expires=Thu, 01 Jan 1970 00:00:00 GMT'}})}}catch(e){{}}
+var SUP=['en','it','es','fr','de','nl','zh','ar'],sel=document.getElementById('lang'),
+I18N=JSON.parse(document.getElementById('i18n').textContent),ORIG={{}};
+document.querySelectorAll('[data-l]').forEach(function(el){{if(!(el.dataset.l in ORIG))ORIG[el.dataset.l]=el.innerHTML}});
+function setLang(l){{l=SUP.includes(l)?l:'en';r.lang=l==='zh'?'zh-Hans':l;r.dir=l==='ar'?'rtl':'ltr';
+document.querySelectorAll('[data-l]').forEach(function(el){{var k=el.dataset.l,
+v=l==='en'?ORIG[k]:((I18N[l]&&I18N[l][k])||ORIG[k]);if(v!==undefined)el.innerHTML=v}});
+sel.value=l;try{{localStorage.setItem('rbk-lang',l)}}catch(e){{}}}}
+sel.addEventListener('change',function(){{setLang(sel.value)}});
 var start='';try{{start=localStorage.getItem('rbk-lang')||''}}catch(e){{}}
 if(!start){{var nav=(navigator.languages||[navigator.language||'en']).map(function(x){{return String(x).slice(0,2).toLowerCase()}});
 start=nav.find(function(x){{return SUP.includes(x)}})||'en'}}
-setLang(start,true)}})();</script><script>(function(){{try{{var q=new URLSearchParams(location.search),H='/_hooks/t.php?e=hit',s=encodeURIComponent(q.get('utm_source')||''),r=encodeURIComponent(document.referrer);var c=(q.get('utm_content')||'').replace(/[^A-Za-z0-9_-]/g,'');new Image().src=H+'&p='+encodeURIComponent(location.pathname+(c?'v/'+c:''))+'&s='+s+'&r='+r;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var u;try{{u=new URL(a.href)}}catch(x){{return}}if(u.host!==location.host&&/payhip|gumroad|linkedin|pinterest|calendly/.test(u.host)){{var b=H+'&p='+encodeURIComponent('/out/'+u.host+u.pathname)+'&s='+s+'&r='+r;if(navigator.sendBeacon){{navigator.sendBeacon(b)}}else{{new Image().src=b}}}}else if(a.protocol==='mailto:'){{navigator.sendBeacon&&navigator.sendBeacon(H+'&p=/out/mailto&s='+s+'&r='+r)}}}},true)}}catch(e){{}}}})();</script></body></html>"""
+setLang(start)}})();</script><script>(function(){{try{{var q=new URLSearchParams(location.search),H='/_hooks/t.php?e=hit',s=encodeURIComponent(q.get('utm_source')||''),r=encodeURIComponent(document.referrer);var c=(q.get('utm_content')||'').replace(/[^A-Za-z0-9_-]/g,'');new Image().src=H+'&p='+encodeURIComponent(location.pathname+(c?'v/'+c:''))+'&s='+s+'&r='+r;document.addEventListener('click',function(ev){{var a=ev.target.closest&&ev.target.closest('a[href]');if(!a)return;var u;try{{u=new URL(a.href)}}catch(x){{return}}if(u.host!==location.host&&/payhip|gumroad|linkedin|pinterest|calendly/.test(u.host)){{var b=H+'&p='+encodeURIComponent('/out/'+u.host+u.pathname)+'&s='+s+'&r='+r;if(navigator.sendBeacon){{navigator.sendBeacon(b)}}else{{new Image().src=b}}}}else if(a.protocol==='mailto:'){{navigator.sendBeacon&&navigator.sendBeacon(H+'&p=/out/mailto&s='+s+'&r='+r)}}}},true)}}catch(e){{}}}})();</script></body></html>"""
+
+
+def _i18n_json():
+    """Header/footer/UI dictionary for generated pages, taken from the homepage's
+    single curated dictionary (home/index.html #i18n) so both stay in sync."""
+    h = open(os.path.join(ROOT, "home", "index.html"), encoding="utf-8").read()
+    full = json.loads(re.search(r'<script id="i18n" type="application/json">(.*?)</script>', h, re.S).group(1))
+    keys = set(re.findall(r'data-l="([^"]+)"', HEAD + FOOT)) | {
+        "ui_related", "ui_save", "ui_save_s", "ui_insights", "ui_insights_s",
+        "ui_templates", "ui_templates_s"}
+    sub = {lang: {k: v[k] for k in sorted(keys) if k in v} for lang, v in full.items()}
+    return json.dumps(sub, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+
+I18N_JSON = _i18n_json()
 
 
 def head(extra="", **kw):
@@ -337,7 +344,7 @@ def build():
         related = [q for q in posts if q is not p and q.get("product") == p.get("product")][:3] or [q for q in posts if q is not p][:3]
         rel = ""
         if related:
-            rel = '<h2>Related guides</h2><ul>' + "".join(f'<li><a href="/blog/{q["slug"]}/">{html.escape(q["title"])}</a></li>' for q in related) + "</ul>"
+            rel = '<h2 data-l="ui_related">Related guides</h2><ul>' + "".join(f'<li><a href="/blog/{q["slug"]}/">{html.escape(q["title"])}</a></li>' for q in related) + "</ul>"
         schema = ld({"@context": "https://schema.org", "@graph": [
             {"@type": "BlogPosting", "headline": p["title"][:110], "description": p["description"], "image": img, "url": url,
              "datePublished": p["dt"].strftime("%Y-%m-%d"), "dateModified": (p.get("updated") or p["dt"].strftime("%Y-%m-%d")).strip(),
@@ -353,8 +360,8 @@ def build():
                 f'{md(p["body"])}{cta}'
                 f'<div class="pinsave"><img src="/blog/img/{p["image"]}?v={VER}" width="1000" height="1500" loading="lazy" '
                 f'alt="{html.escape(p["title"])} (Pinterest image)" data-pin-description="{html.escape(p["description"])}">'
-                f'<div><strong>Save this guide for later.</strong><br>Pin it to your board so it is there when you need it.</div></div>'
-                f'{rel}</article>' + FOOT.format(year=year))
+                f'<div><strong data-l="ui_save">Save this guide for later.</strong><br><span data-l="ui_save_s">Pin it to your board so it is there when you need it.</span></div></div>'
+                f'{rel}</article>' + FOOT.format(year=year, i18n=I18N_JSON))
         os.makedirs(os.path.join(OUT, p["slug"]), exist_ok=True)
         open(os.path.join(OUT, p["slug"], "index.html"), "w", encoding="utf-8").write(page)
     cards = "".join(
@@ -364,8 +371,8 @@ def build():
     idx = (head(title="Insights — ESG, carbon, HSE and planning | Rasool Bux Khoso",
                        desc="Practical guides on ESG reporting, carbon footprints, HSE, ISO 14001 and project planning, with free tips and ready-made Excel templates.",
                        url=f"{BASE}/blog/", img=f"{BASE}/blog/img/{posts[0].get('hero') or posts[0]['image']}?v={VER}" if posts else "", ogtype="website", base=BASE, css=CSS)
-           + '<h1>Insights</h1><p class="meta">Practical guides on ESG reporting, carbon, HSE, ISO 14001 and project planning.</p>'
-           + f'<div class="list">{cards}</div>' + FOOT.format(year=year))
+           + '<h1 data-l="ui_insights">Insights</h1><p class="meta" data-l="ui_insights_s">Practical guides on ESG reporting, carbon, HSE, ISO 14001 and project planning.</p>'
+           + f'<div class="list">{cards}</div>' + FOOT.format(year=year, i18n=I18N_JSON))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(idx)
     latest = [{"title": p["title"], "url": f"/blog/{p['slug']}/", "date": p["dt"].strftime("%d %b %Y"),
                "description": p["description"],
@@ -393,7 +400,7 @@ def build():
     if os.path.exists(pv):
         page = (head(title="Privacy policy | Rasool Bux Khoso", desc="How rasoolbuxkhoso.com handles personal data.",
                             url=BASE + "/privacy.html", img="", ogtype="website", base=BASE, css=CSS)
-                + "<h1>Privacy policy</h1>" + md(open(pv, encoding="utf-8").read()) + FOOT.format(year=year))
+                + "<h1>Privacy policy</h1>" + md(open(pv, encoding="utf-8").read()) + FOOT.format(year=year, i18n=I18N_JSON))
         open(os.path.join(ROOT, "site", "privacy.html"), "w", encoding="utf-8").write(page)
     # favicons: SVG committed plain; PNG/ICO committed base64 (text-only pushes), decoded here
     for f in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png", "favicon.ico"):
@@ -471,7 +478,7 @@ def build_templates(posts, year):
                 + f'<img src="/templates/img/tpl_{p["key"]}.jpg?v={VER}" width="1200" height="630" alt="{html.escape(p["title"])}" style="display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:14px;margin:12px 0">'
                 + f'<div class="cta">{btns}<a class="btn b2" href="/#contact">Need it customised? Free 20-min call</a></div>'
                 + p["body_html"] + gl + "<h2>Questions</h2>" + faq + "<h2>Other templates</h2><ul>" + others + "</ul></article>"
-                + FOOT.format(year=year))
+                + FOOT.format(year=year, i18n=I18N_JSON))
         os.makedirs(os.path.join(TPL, p["slug"]), exist_ok=True)
         open(os.path.join(TPL, p["slug"], "index.html"), "w", encoding="utf-8").write(page)
     if os.path.isdir(covers):
@@ -484,12 +491,12 @@ def build_templates(posts, year):
     idx = (head(title="Excel templates for ESG, carbon, HSE, ISO 14001 and project controls | RBK Toolkits",
                 desc="Ready-to-use Excel templates: GHG Scope 1-3 calculator, VSME report workbook, DCMA 14-point schedule check, HSE incident register, ISO 14001 registers.",
                 url=f"{BASE}/templates/", img=f"{BASE}/templates/img/tpl_bundle.jpg?v={VER}", ogtype="website", base=BASE, css=CSS)
-           + "<h1>Excel templates</h1><p class=\"meta\">Built by a practising ESG, HSE and project-controls consultant. Instant download.</p>"
+           + '<h1 data-l="ui_templates">Excel templates</h1><p class="meta" data-l="ui_templates_s">Built by a practising ESG, HSE and project-controls consultant. Instant download.</p>' 
            + f'<div class="list">{cards}</div>'
            + ("<h2>Start from your situation</h2><ul>" + "".join(
                f'<li><a href="/{p["slug"]}/">{html.escape(p["title"])}</a></li>' for p in load_personas()) + "</ul>"
               if load_personas() else "")
-           + FOOT.format(year=year))
+           + FOOT.format(year=year, i18n=I18N_JSON))
     open(os.path.join(TPL, "index.html"), "w", encoding="utf-8").write(idx)
 
 
@@ -536,7 +543,7 @@ def build_gis(year):
             + "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in faq)
             + '<div class="cta"><strong>Have a site, a route or a portfolio to map?</strong> Send the location and the question you need answered; '
             + 'you get a fixed written quote within one working day.<br><a class="btn" href="/#contact">Start with a free call</a></div></article>'
-            + FOOT.format(year=year))
+            + FOOT.format(year=year, i18n=I18N_JSON))
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
 
 
@@ -605,7 +612,7 @@ def build_personas(posts, year):
                 + f'<a class="btn" href="/#contact">Book the free call</a>'
                 + f'<a class="btn b2" href="mailto:info@rasoolbuxkhoso.com?subject={subj}">Email your enquiry</a></div>'
                 + gl + f"<h2>Other situations I help with</h2><ul>{others}</ul></article>"
-                + FOOT.format(year=year))
+                + FOOT.format(year=year, i18n=I18N_JSON))
         out = os.path.join(ROOT, "site", slug)
         os.makedirs(out, exist_ok=True)
         open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(page)
