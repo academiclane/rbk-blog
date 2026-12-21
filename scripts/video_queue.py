@@ -27,7 +27,7 @@ Rules that matter (see queue/video/README.md):
 
 Stdlib only, like the other scripts in this repo.
 """
-import datetime as dt, hashlib, json, os, re, sys
+import base64, datetime as dt, hashlib, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUEUE_DIR = os.path.join(ROOT, "queue", "video")
@@ -89,6 +89,15 @@ def _check_media(root, rel, exts, cap, label, errs, required=True):
         return
     full = os.path.join(root, rel)
     if not os.path.isfile(full):
+        # Media may ship base64-encoded (<file>.b64) because the GitHub App
+        # push path is text-only; resolve_media() decodes it before upload.
+        if os.path.isfile(full + ".b64"):
+            size = os.path.getsize(full + ".b64") * 3 // 4
+            if size <= 0:
+                errs.append(f"{label} {rel!r} is empty")
+            elif cap and size > cap:
+                errs.append(f"{label} {rel!r} is ~{size} bytes decoded, over the {cap}-byte cap")
+            return
         errs.append(f"{label} {rel!r} does not exist")
         return
     size = os.path.getsize(full)
@@ -245,6 +254,27 @@ def load_queue(root=ROOT, day=None):
         return None, [], [f"queue is not valid JSON: {e}"], [], digest
     items, errs, warns = validate_envelope(env, root=root, today=day)
     return env, items, errs, warns, digest
+
+
+def resolve_media(root, rel):
+    """Return a real file path for queue media, decoding <rel>.b64 if needed.
+
+    The decoded file is written next to the .b64 (Actions workspace) and its
+    MP4 ftyp box is sanity-checked; anything else raises and the consumer
+    fails closed rather than uploading garbage.
+    """
+    full = os.path.join(root, rel)
+    if os.path.isfile(full):
+        return full
+    b64 = full + ".b64"
+    if not os.path.isfile(b64):
+        raise FileNotFoundError(rel)
+    data = base64.b64decode(open(b64, "rb").read(), validate=False)
+    if len(data) < 12 or data[4:8] != b"ftyp":
+        raise ValueError(f"{rel}.b64 did not decode to an MP4 (no ftyp box)")
+    with open(full, "wb") as f:
+        f.write(data)
+    return full
 
 
 def load_log(root=ROOT):

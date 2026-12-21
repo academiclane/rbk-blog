@@ -1,0 +1,25 @@
+{
+ "schema_version": 1,
+ "idempotency_key": "video-test-unlisted-2026-12-21-a",
+ "valid_for": "2026-12-21",
+ "created_at": "2026-12-21T08:05:00Z",
+ "payload": {
+  "items": [
+   {
+    "platform": "youtube",
+    "style": "A",
+    "kind": "short",
+    "file": "queue/video/media/rbk-variation-a-v2-classic.mp4",
+    "title": "TEST (unlisted) - ESG questionnaire explainer pipeline check",
+    "description": "TEST UPLOAD - unlisted pipeline check, not for public viewing.\n\nAnswer a customer ESG questionnaire with evidence, not guesswork. Free checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\n\nVisit the website, and follow for more.\n\n#ESG #VSME #Shorts",
+    "tags": [
+     "ESG questionnaire",
+     "VSME",
+     "supplier ESG"
+    ],
+    "privacy": "unlisted",
+    "contains_synthetic_media": true
+   }
+  ]
+ }
+}
