@@ -1,8 +1,10 @@
 <?php
 /*
  * Pulls the built blog from the public GitHub repo academiclane/rbk-blog
- * and installs it into /www/blog and /www/templates (plus privacy.html, sitemap.xml, robots.txt and, when the repo has home/index.html,
- * the homepage /www/index.html).
+ * and installs it into /www/blog, /www/templates, /www/gis, the persona landing
+ * pages and /www/checklists (plus privacy.html, sitemap.xml, robots.txt and, when the repo has home/index.html,
+ * the homepage /www/index.html). Self-updates from deploy/pull.php in the repo
+ * (previous version kept as pull.prev.php), so installer fixes deploy themselves.
  * Called over HTTPS by the GitHub workflow after each build (register.it Micro has no cron).
  * Upload to /www/_deploy/pull.php. Nothing secret: it only installs public files from that repo,
  * and runs at most once every 5 minutes, so outside calls can do no harm.
@@ -40,12 +42,13 @@ $tmp = $here . '/tmp_' . getmypid();
 $prefix = 'rbk-blog-main/site/';
 $n = 0;
 $home = $zip->getFromName('rbk-blog-main/home/index.html');
+$self = $zip->getFromName('rbk-blog-main/deploy/pull.php');
 for ($i = 0; $i < $zip->numFiles; $i++) {
     $name = $zip->getNameIndex($i);
     if (strpos($name, $prefix) !== 0 || substr($name, -1) === '/') { continue; }
     $rel = substr($name, strlen($prefix));
-    if (strpos($rel, '..') !== false || !preg_match('#^(blog/[A-Za-z0-9._/-]+|templates/[A-Za-z0-9._/-]+|gis/[A-Za-z0-9._/-]+|privacy\.html|sitemap\.xml|robots\.txt)$#', $rel)) { continue; }
-    if (!preg_match('#\.(html|xml|json|jpg|jpeg|png|webp|css|txt)$#i', $rel)) { continue; }
+    if (strpos($rel, '..') !== false || !preg_match('#^((blog|templates|gis|supplier-esg-questionnaire|cbam-importer|contractor-hse-p6|iso-audit-ready|checklists)/[A-Za-z0-9._/-]+|privacy\.html|sitemap\.xml|robots\.txt)$#', $rel)) { continue; }
+    if (!preg_match('#\.(html|xml|json|jpg|jpeg|png|webp|css|txt|pdf)$#i', $rel)) { continue; }
     $dest = $tmp . '/' . $rel;
     @mkdir(dirname($dest), 0755, true);
     file_put_contents($dest, $zip->getFromIndex($i));
@@ -67,7 +70,7 @@ if (is_dir($www . '/blog')) { rename($www . '/blog', $old); }
 if (!rename($tmp . '/blog', $www . '/blog')) { if (is_dir($old)) rename($old, $www . '/blog'); say('swap failed'); exit(1); }
 if (file_exists($tmp . '/privacy.html')) { copy($tmp . '/privacy.html', $www . '/privacy.html'); }
 foreach (['sitemap.xml', 'robots.txt'] as $rf) { if (file_exists("$tmp/$rf")) { copy("$tmp/$rf", "$www/$rf"); } }
-foreach (['gis'] as $sec) {
+foreach (['gis', 'supplier-esg-questionnaire', 'cbam-importer', 'contractor-hse-p6', 'iso-audit-ready', 'checklists'] as $sec) {
     if (!is_dir("$tmp/$sec")) { continue; }
     $so = "$www/{$sec}_old"; rrm($so);
     if (is_dir("$www/$sec")) { rename("$www/$sec", $so); }
@@ -120,3 +123,16 @@ if ($pok && filesize($pz) > 1000) {
 rrm($old);
 rrm($tmp);
 say("ok, $n files installed, $pn pin images");
+// Self-update: install deploy/pull.php from the repo so installer fixes take
+// effect on the next run without a manual upload. Only a plausible complete
+// installer is accepted; the current one is kept as pull.prev.php.
+if ($self !== false && strlen($self) > 3000 && strpos($self, '<?php') === 0
+    && strpos($self, 'rbk-blog-main/site/') !== false) {
+    $cur = @file_get_contents(__FILE__);
+    if ($cur !== false && $cur !== $self) {
+        file_put_contents($here . '/pull.prev.php', $cur);
+        file_put_contents($here . '/pull.php.new', $self);
+        rename($here . '/pull.php.new', __FILE__);
+        say('installer self-updated');
+    }
+}
