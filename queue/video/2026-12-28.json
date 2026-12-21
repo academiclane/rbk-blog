@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "idempotency_key": "video-week1-b-linkedin-2026-12-28",
+ "valid_for": "2026-12-28",
+ "created_at": "2026-12-21T08:10:00Z",
+ "payload": {
+  "items": [
+   {
+    "platform": "linkedin",
+    "style": "B",
+    "kind": "short",
+    "file": "queue/video/media/rbk-variation-b-bright-clean.mp4",
+    "title": "Collect ESG evidence once, reuse it for every customer",
+    "tags": [
+     "ESG evidence",
+     "VSME",
+     "supplier ESG",
+     "ESG answer bank",
+     "sustainability reporting"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "commentary": "One customer ESG questionnaire is manageable. The fifth one, each asking slightly different questions, is where supplier teams lose days.\n\nThe fix is a system, not more effort: collect your evidence once, keep an answer bank with proof attached, and reuse it for every customer who asks. The VSME structure gives smaller suppliers a recognised framework to organise those answers around.\n\nStart with the free supplier ESG checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESG #VSME #SupplierESG #SustainabilityReporting #SupplyChain"
+   }
+  ]
+ }
+}

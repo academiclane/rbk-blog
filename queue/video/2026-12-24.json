@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "idempotency_key": "video-week1-a-youtube-2026-12-24",
+ "valid_for": "2026-12-24",
+ "created_at": "2026-12-21T08:10:00Z",
+ "payload": {
+  "items": [
+   {
+    "platform": "youtube",
+    "style": "A",
+    "kind": "short",
+    "file": "queue/video/media/rbk-variation-a-v2-classic.mp4",
+    "title": "ESG Questionnaire Due? Don't Risk the Contract",
+    "tags": [
+     "ESG questionnaire",
+     "VSME",
+     "supplier ESG",
+     "customer ESG questionnaire",
+     "CSRD"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "description": "Your biggest customer sent an ESG questionnaire and wants answers with proof, by a deadline. Blank boxes put the contract at risk.\n\nCollect your evidence once, answer every question with proof attached, and reuse it for every customer who asks — no hunting through inboxes, no starting from zero each time.\n\nFree supplier ESG checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESG #VSME #SupplierESG #Shorts"
+   }
+  ]
+ }
+}

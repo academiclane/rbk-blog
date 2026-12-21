@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "idempotency_key": "video-week1-c-linkedin-2026-12-30",
+ "valid_for": "2026-12-30",
+ "created_at": "2026-12-21T08:10:00Z",
+ "payload": {
+  "items": [
+   {
+    "platform": "linkedin",
+    "style": "C",
+    "kind": "short",
+    "file": "queue/video/media/rbk-variation-c-bold-kinetic.mp4",
+    "title": "Answer once. Reuse everywhere: supplier ESG questionnaires",
+    "tags": [
+     "supplier ESG",
+     "VSME",
+     "ESG questionnaire",
+     "answer once reuse everywhere",
+     "supply chain ESG"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "commentary": "Answer once. Reuse everywhere.\n\nThat is the whole supplier ESG questionnaire strategy: evidence collected once, proof attached to every answer, and a reusable answer bank instead of a fresh scramble for each customer deadline.\n\nNo hunting through inboxes. No starting from zero. Just a checklist, the VSME structure, and answers ready before the next questionnaire lands.\n\nStart with the free supplier ESG checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESG #VSME #SupplierESG #CSRD #SupplyChain"
+   }
+  ]
+ }
+}

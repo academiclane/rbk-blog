@@ -1,0 +1,27 @@
+{
+ "schema_version": 1,
+ "idempotency_key": "video-week1-a-linkedin-2026-12-23",
+ "valid_for": "2026-12-23",
+ "created_at": "2026-12-21T08:10:00Z",
+ "payload": {
+  "items": [
+   {
+    "platform": "linkedin",
+    "style": "A",
+    "kind": "short",
+    "file": "queue/video/media/rbk-variation-a-v2-classic.mp4",
+    "title": "ESG questionnaire due? Blank boxes put the contract at risk",
+    "tags": [
+     "ESG questionnaire",
+     "VSME",
+     "supplier ESG",
+     "customer ESG questionnaire",
+     "CSRD"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "commentary": "ESG questionnaire due?\n\nYour biggest customer wants answers — with proof — by a deadline. Blank boxes put the contract at risk, and hunting through inboxes for evidence, starting from zero every time, is how deadlines get missed.\n\nCollect your evidence once. Answer every question with proof attached. Then reuse it for every customer who asks.\n\nStart with the free supplier ESG checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESG #VSME #SupplierESG #CSRD #SustainabilityReporting"
+   }
+  ]
+ }
+}
