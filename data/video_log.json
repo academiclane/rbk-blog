@@ -9,6 +9,16 @@
    "privacy": "unlisted",
    "video_id": "daNRDTlfAr4",
    "url": "https://youtu.be/daNRDTlfAr4"
+  },
+  "video-scaleup-2026-12-22-v1:youtube:queue/video/media/rbk-short-01-vsme-map-a.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-01-vsme-map-a.mp4",
+   "title": "ESG Questionnaire? Map It to VSME First",
+   "kind": "short",
+   "style": "A",
+   "privacy": "public",
+   "video_id": "ijOBev-TFsI",
+   "url": "https://youtu.be/ijOBev-TFsI"
   }
  }
 }
