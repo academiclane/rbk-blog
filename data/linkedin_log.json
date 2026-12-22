@@ -125,6 +125,14 @@
    "slug": null,
    "text": "Hard constraints hide problems. They don't fix them.\n\nA Mandatory Finish in Primavera P6 forces the date whatever the logic says. If predecessors slip, the activity doesn't move. The schedule keeps showing the same finish while the logic behind it falls apart.\n\nThe DCMA 14-point check flags hard constraints and expects them on no more than 5% of incomplete activities. I treat that as a ceiling. A well-built schedule needs far fewer.\n\nWhen I accept one:\n\n1. The date is fixed outside the project: a permit expiry, a site access window, or a contractual handover.\n2. The source is written in the activity notes or a constraint log, with the document reference.\n3. A soft alternative is not enough. Start No Earlier Than usually covers an access date without breaking the logic.\n\nBefore baselining, filter the constraint column and ask of each one: what real-world event sets this date? If nobody can say, remove it and let the logic show the true float.\n\nWhere a deadline is a target and not a fact, I keep it as a project must-finish-by date. The schedule then reports negative float honestly.\n\n#PrimaveraP6 #ProjectControls #Scheduling",
    "spotlight": null
+  },
+  {
+   "date": "2026-12-22",
+   "slot": 0,
+   "id": "urn:li:share:7541042681414877184",
+   "slug": null,
+   "text": "Your LTIFR can look worse than your TRIR even though it counts fewer injuries.\n\nThe reason is the multiplier. LTIFR is usually calculated per 1,000,000 hours worked, while TRIR uses 200,000.\n\nAn illustrative example, with 120,000 hours in the year and 3 recordable cases, 1 of them a lost-time injury:\n\n- LTIFR = 1 × 1,000,000 / 120,000 = 8.33\n- TRIR = 3 × 200,000 / 120,000 = 5.00\n\nOn the same basis of 1,000,000 hours, the TRIR would be 25.\n\nChecks I recommend before either figure goes into a report or a tender:\n\n1. State the hours base next to every rate. Some organisations calculate LTIFR per 200,000 hours.\n2. Write down which contractor cases you count, and include the hours of exactly the same people.\n3. Use recorded hours where you can. If you estimate them, say how.\n4. Show the case count beside the rate. With 120,000 hours, one extra lost-time injury doubles the LTIFR from 8.33 to 16.67.\n\nFor a small company, I would report a rolling 12-month rate with a few leading indicators, such as corrective actions closed on time.\n\n#HSE #LTIFR #SafetyPerformance",
+   "spotlight": null
   }
  ],
  "spotlighted": [
