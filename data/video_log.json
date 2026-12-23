@@ -38,6 +38,16 @@
    "style": "A",
    "video_urn": "urn:li:video:D4E10AQEAC3A4cq-_zw",
    "post_id": "urn:li:ugcPost:7541544890443145216"
+  },
+  "video-scaleup-2026-12-23-v1:youtube:queue/video/media/rbk-short-03-hse-evidence-c.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-03-hse-evidence-c.mp4",
+   "title": "HSE Prequalification Fails on Inconsistency",
+   "kind": "short",
+   "style": "C",
+   "privacy": "public",
+   "video_id": "D7ePiDzSkj0",
+   "url": "https://youtu.be/D7ePiDzSkj0"
   }
  }
 }
