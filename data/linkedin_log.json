@@ -133,6 +133,14 @@
    "slug": null,
    "text": "Your LTIFR can look worse than your TRIR even though it counts fewer injuries.\n\nThe reason is the multiplier. LTIFR is usually calculated per 1,000,000 hours worked, while TRIR uses 200,000.\n\nAn illustrative example, with 120,000 hours in the year and 3 recordable cases, 1 of them a lost-time injury:\n\n- LTIFR = 1 × 1,000,000 / 120,000 = 8.33\n- TRIR = 3 × 200,000 / 120,000 = 5.00\n\nOn the same basis of 1,000,000 hours, the TRIR would be 25.\n\nChecks I recommend before either figure goes into a report or a tender:\n\n1. State the hours base next to every rate. Some organisations calculate LTIFR per 200,000 hours.\n2. Write down which contractor cases you count, and include the hours of exactly the same people.\n3. Use recorded hours where you can. If you estimate them, say how.\n4. Show the case count beside the rate. With 120,000 hours, one extra lost-time injury doubles the LTIFR from 8.33 to 16.67.\n\nFor a small company, I would report a rolling 12-month rate with a few leading indicators, such as corrective actions closed on time.\n\n#HSE #LTIFR #SafetyPerformance",
    "spotlight": null
+  },
+  {
+   "date": "2026-12-23",
+   "slot": 1,
+   "id": "urn:li:share:7541459656502751232",
+   "slug": null,
+   "text": "A low score should not always mean an environmental aspect is not significant.\n\nTake an illustrative case: a diesel tank in a small workshop. You score severity and likelihood from 1 to 5, and treat 12 or more as significant.\n\nA major leak scores severity 4 and likelihood 2. The total is 8, so it drops off the priority list, even though the tank may carry legal duties and the leak could reach a drain.\n\nThe method I recommend has two steps:\n\n1. Apply override rules first. An aspect is significant if it is tied to a legal or permit obligation, or if its worst credible severity is 4 or 5.\n2. Score everything else with severity × likelihood against your threshold.\n\nThen run three checks on the register:\n\n- Have you assessed normal, abnormal and emergency conditions separately?\n- Would two people reach the same score from your written definitions of 1 to 5?\n- Does each significant aspect lead to a control, an objective or an emergency arrangement?\n\nWrite the criteria down before you score. Adjusting the threshold afterwards to shorten the list is hard to defend in an audit.\n\n#ISO14001 #EnvironmentalManagement #EHS",
+   "spotlight": null
   }
  ],
  "spotlighted": [
