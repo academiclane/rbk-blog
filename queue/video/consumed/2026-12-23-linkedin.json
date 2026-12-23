@@ -1,0 +1,7 @@
+{
+ "platform": "linkedin",
+ "valid_for": "2026-12-23",
+ "idempotency_key": "video-scaleup-2026-12-23-v1",
+ "sha256": "21c429385b63432fe761b89fca63bee66de4a20b494fc5cf33f353a755752620",
+ "consumed_at": "2026-12-23T16:46:57.299032+00:00"
+}
