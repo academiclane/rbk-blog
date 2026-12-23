@@ -1,0 +1,7 @@
+{
+ "platform": "youtube",
+ "valid_for": "2026-12-22",
+ "idempotency_key": "video-scaleup-2026-12-22-v1",
+ "sha256": "d5f6a172a1ca05e75027191b5fcfa52a7cc931a5aa167da33ed624708b15d792",
+ "consumed_at": "2026-12-23T00:51:51.427177+00:00"
+}
