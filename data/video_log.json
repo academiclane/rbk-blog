@@ -48,6 +48,16 @@
    "privacy": "public",
    "video_id": "D7ePiDzSkj0",
    "url": "https://youtu.be/D7ePiDzSkj0"
+  },
+  "video-scaleup-2026-12-23-v1:youtube:queue/video/media/rbk-short-04-iso14001-2026-a.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-04-iso14001-2026-a.mp4",
+   "title": "ISO 14001:2026 — Check the Changes Early",
+   "kind": "short",
+   "style": "A",
+   "privacy": "public",
+   "video_id": "ElXzTai5Zd8",
+   "url": "https://youtu.be/ElXzTai5Zd8"
   }
  }
 }
