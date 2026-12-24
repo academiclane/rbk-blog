@@ -6,7 +6,8 @@
   "5x5-risk-assessment-matrix-example",
   "how-to-calculate-spi-cpi-excel-earned-value",
   "where-to-find-emission-factors-ghg-inventory",
-  "scope-2-location-based-vs-market-based"
+  "scope-2-location-based-vs-market-based",
+  "how-to-calculate-refrigerant-emissions-scope-1"
  ],
  "posts": [
   {
@@ -140,6 +141,14 @@
    "id": "urn:li:share:7541459656502751232",
    "slug": null,
    "text": "A low score should not always mean an environmental aspect is not significant.\n\nTake an illustrative case: a diesel tank in a small workshop. You score severity and likelihood from 1 to 5, and treat 12 or more as significant.\n\nA major leak scores severity 4 and likelihood 2. The total is 8, so it drops off the priority list, even though the tank may carry legal duties and the leak could reach a drain.\n\nThe method I recommend has two steps:\n\n1. Apply override rules first. An aspect is significant if it is tied to a legal or permit obligation, or if its worst credible severity is 4 or 5.\n2. Score everything else with severity × likelihood against your threshold.\n\nThen run three checks on the register:\n\n- Have you assessed normal, abnormal and emergency conditions separately?\n- Would two people reach the same score from your written definitions of 1 to 5?\n- Does each significant aspect lead to a control, an objective or an emergency arrangement?\n\nWrite the criteria down before you score. Adjusting the threshold afterwards to shorten the list is hard to defend in an audit.\n\n#ISO14001 #EnvironmentalManagement #EHS",
+   "spotlight": null
+  },
+  {
+   "date": "2026-12-24",
+   "slot": 2,
+   "id": "urn:li:share:7541903258865356800",
+   "slug": "how-to-calculate-refrigerant-emissions-scope-1",
+   "text": "The smallest number on your service sheet can be a large one in your Scope 1.\n\nRefrigerant top-ups are recorded in kilograms, but their warming effect can run to thousands of times that of CO2.\n\nThe method: kg topped up × GWP ÷ 1,000 = tCO2e.\n\nAn illustrative small site, using AR5 values:\n\n• Office splits: 3.2 kg of R-410A = 6.16 tCO2e\n• Cold room: 5.0 kg of R-404A = 19.72 tCO2e\n• Server room: 0.8 kg of R-32 = 0.54 tCO2e\n\nThe cold room is about three quarters of the 26.4 t total. That is where I would start the leak check.\n\nBefore you calculate, look at the invoices. \"Gas recharge\" is not enough. Ask your contractor for the equipment ID, gas type, kilograms added and date. Ask for recovered quantities too when a unit is repaired or scrapped.\n\nAnd if no invoice turns up, do not enter zero. Confirm that nothing was added, or use a screening estimate and label it as one.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/how-to-calculate-refrigerant-emissions-scope-1/?ref=linkedin\n\n#Scope1 #GHGInventory #Refrigerants",
    "spotlight": null
   }
  ],
