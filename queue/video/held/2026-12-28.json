@@ -1,0 +1,62 @@
+{
+ "schema_version": 1,
+ "idempotency_key": "video-scaleup-2026-12-28-v1",
+ "valid_for": "2026-12-28",
+ "created_at": "2026-12-21T09:30:00Z",
+ "payload": {
+  "items": [
+   {
+    "platform": "youtube",
+    "style": "C",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-12-iso-corrective-c.mp4",
+    "title": "ISO Auditors Follow Corrective Actions",
+    "description": "AUDIT FINDING CLOSED? \u2014 a fix is not a correction.\n\n- Root cause, not blame\n- Action with owner and date\n- Verify it worked\n\nFree checklist: https://rasoolbuxkhoso.com/iso-audit-ready/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ISOaudit #correctiveaction #nonconformity #Shorts",
+    "tags": [
+     "ISO audit",
+     "corrective action",
+     "nonconformity",
+     "ISO 9001"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "12:00"
+   },
+   {
+    "platform": "youtube",
+    "style": "A",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-13-ecovadis-vsme-a.mp4",
+    "title": "EcoVadis and VSME: One Evidence Bank",
+    "description": "ECOVADIS AND VSME? \u2014 two frameworks, one evidence.\n\n- Policies mapped once\n- Metrics with sources\n- Documents version-controlled\n\nFree checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#EcoVadis #VSME #supplierESG #Shorts",
+    "tags": [
+     "EcoVadis",
+     "VSME",
+     "supplier ESG",
+     "sustainability rating"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "17:00"
+   },
+   {
+    "platform": "youtube",
+    "style": "B",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-14-cbam-quarterly-b.mp4",
+    "title": "CBAM Quarterly Data: Collect It Monthly",
+    "description": "CBAM REPORT DUE AGAIN? \u2014 quarter-end scramble.\n\n- Imports logged monthly\n- Mass and origin checked\n- Supplier data chased early\n\nFree checklist: https://rasoolbuxkhoso.com/cbam-importer/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#CBAMreporting #CBAMquarterly #importer #Shorts",
+    "tags": [
+     "CBAM reporting",
+     "CBAM quarterly",
+     "importer",
+     "embedded emissions"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "22:00"
+   }
+  ]
+ },
+ "held_reason": "Paused 2026-12-25 by owner: scaled Shorts quality rebuild sample-first. Do not publish."
+}

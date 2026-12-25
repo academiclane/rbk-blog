@@ -11,7 +11,7 @@
     "kind": "short",
     "file": "queue/video/media/rbk-short-10-cbam-supplier-data-a.mp4",
     "title": "CBAM Needs Supplier Data, Not Guesses",
-    "description": "CBAM DATA FROM SUPPLIERS — default values cost you control.\n\n- Ask for embedded emissions\n- Record method and period\n- Chase early, not at deadline\n\nFree checklist: https://rasoolbuxkhoso.com/cbam-importer/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#CBAM #embeddedemissions #supplierdata #Shorts",
+    "description": "CBAM DATA FROM SUPPLIERS \u2014 default values cost you control.\n\n- Ask for embedded emissions\n- Record method and period\n- Chase early, not at deadline\n\nFree checklist: https://rasoolbuxkhoso.com/cbam-importer/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#CBAM #embeddedemissions #supplierdata #Shorts",
     "tags": [
      "CBAM",
      "embedded emissions",
@@ -28,7 +28,7 @@
     "kind": "short",
     "file": "queue/video/media/rbk-short-11-hse-trir-b.mp4",
     "title": "TRIR Maths: Check Your Rate Before Submit",
-    "description": "TRIR RATE CHECKED? — wrong hours, wrong rate.\n\n- Cases times 200,000\n- Divide by hours worked\n- Same hours on every form\n\nFree checklist: https://rasoolbuxkhoso.com/contractor-hse-p6/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#TRIR #HSE #safetystatistics #Shorts",
+    "description": "TRIR RATE CHECKED? \u2014 wrong hours, wrong rate.\n\n- Cases times 200,000\n- Divide by hours worked\n- Same hours on every form\n\nFree checklist: https://rasoolbuxkhoso.com/contractor-hse-p6/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#TRIR #HSE #safetystatistics #Shorts",
     "tags": [
      "TRIR",
      "HSE",
@@ -40,5 +40,7 @@
     "slot_utc": "22:00"
    }
   ]
- }
+ },
+ "example": true,
+ "held_reason": "YouTube Shorts paused 2026-12-25; see queue/video/held/"
 }
