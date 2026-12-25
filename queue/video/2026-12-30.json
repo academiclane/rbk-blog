@@ -1,15 +1,83 @@
 {
  "schema_version": 1,
- "idempotency_key": "video-scaleup-2026-12-30-v1",
+ "idempotency_key": "video-scaleup-2026-12-30-v2-photoreal",
  "valid_for": "2026-12-30",
- "created_at": "2026-12-21T09:30:00Z",
+ "created_at": "2026-12-25T10:00:00Z",
  "payload": {
   "items": [
+   {
+    "platform": "youtube",
+    "style": "C",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-18-iso45001-incident-c-photoreal.mp4",
+    "title": "ISO 45001: Incidents Must Change Something",
+    "description": "INCIDENT INVESTIGATED? \u2014 same incident, next quarter.\n\n- Causes beyond the worker\n- Actions tracked to closure\n- Share lessons site-wide\n\nFree checklist: https://rasoolbuxkhoso.com/iso-audit-ready/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ISO45001 #incidentinvestigation #HSE #Shorts",
+    "tags": [
+     "ISO 45001",
+     "incident investigation",
+     "HSE",
+     "safety management"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "01:00"
+   },
+   {
+    "platform": "youtube",
+    "style": "A",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-19-gis-flood-a-photoreal.mp4",
+    "title": "Flood Layer First: GIS Site Screening",
+    "description": "SITE LOOKS PERFECT? \u2014 flood data says otherwise.\n\n- Flood zones overlaid\n- Drainage and access checked\n- Layout moved on screen\n\nFree checklist: https://rasoolbuxkhoso.com/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#GIS #floodrisk #sitescreening #Shorts",
+    "tags": [
+     "GIS",
+     "flood risk",
+     "site screening",
+     "constraints map"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "12:00"
+   },
+   {
+    "platform": "youtube",
+    "style": "B",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-20-dcma-14-b-photoreal.mp4",
+    "title": "DCMA 14-Point Check for P6 Schedules",
+    "description": "SCHEDULE HEALTHY? \u2014 pretty gantt, broken logic.\n\n- Missing logic flagged\n- Constraints counted\n- Float sanity-checked\n\nFree checklist: https://rasoolbuxkhoso.com/contractor-hse-p6/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#DCMA14point #PrimaveraP6 #schedulehealthcheck #Shorts",
+    "tags": [
+     "DCMA 14 point",
+     "Primavera P6",
+     "schedule health check",
+     "planning"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "17:00"
+   },
+   {
+    "platform": "youtube",
+    "style": "C",
+    "kind": "short",
+    "file": "queue/video/media/rbk-short-21-esg-deadline-c-photoreal.mp4",
+    "title": "ESG Deadline in 14 Days? Triage Plan",
+    "description": "ESG DEADLINE LOOMING? \u2014 everything at once.\n\n- Answer what you can prove\n- Flag gaps with dates\n- Send on time, update after\n\nFree checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESGquestionnaire #deadline #VSME #Shorts",
+    "tags": [
+     "ESG questionnaire",
+     "deadline",
+     "VSME",
+     "supplier ESG"
+    ],
+    "privacy": "public",
+    "contains_synthetic_media": true,
+    "slot_utc": "22:00"
+   },
    {
     "platform": "linkedin",
     "style": "C",
     "kind": "short",
-    "file": "queue/video/media/rbk-variation-c-bold-kinetic.mp4",
+    "file": "queue/video/media/rbk-variation-c-bold-kinetic-photoreal.mp4",
     "title": "ESG questionnaire due? Answer once, reuse everywhere",
     "commentary": "ESG questionnaire due?\n\nCollect your evidence once, answer every question with proof attached, and reuse it for every customer who asks \u2014 no hunting through inboxes, no starting from zero.\n\nFree supplier ESG checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESG #VSME #SupplierESG #CSRD #SupplyChain",
     "tags": [

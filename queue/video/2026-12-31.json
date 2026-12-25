@@ -1,15 +1,15 @@
 {
  "schema_version": 1,
- "idempotency_key": "video-scaleup-2026-12-31-v1",
+ "idempotency_key": "video-scaleup-2026-12-31-v2-photoreal",
  "valid_for": "2026-12-31",
- "created_at": "2026-12-21T09:30:00Z",
+ "created_at": "2026-12-25T10:00:00Z",
  "payload": {
   "items": [
    {
     "platform": "youtube",
     "style": "A",
     "kind": "short",
-    "file": "queue/video/media/rbk-short-22-cbam-origin-a.mp4",
+    "file": "queue/video/media/rbk-short-22-cbam-origin-a-photoreal.mp4",
     "title": "CBAM Origin Errors That Break Reports",
     "description": "CBAM ORIGIN WRONG? \u2014 country errors cascade.\n\n- Origin per consignment\n- Production country, not shipping\n- Documents matched to data\n\nFree checklist: https://rasoolbuxkhoso.com/cbam-importer/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#CBAM #countryoforigin #importer #Shorts",
     "tags": [
@@ -26,7 +26,7 @@
     "platform": "youtube",
     "style": "C",
     "kind": "short",
-    "file": "queue/video/media/rbk-variation-c-bold-kinetic.mp4",
+    "file": "queue/video/media/rbk-variation-c-bold-kinetic-photoreal.mp4",
     "title": "Answer Once, Reuse Everywhere: Supplier ESG",
     "description": "Answer a customer ESG questionnaire with evidence, not guesswork. Collect once, answer with proof attached, reuse for every customer.\n\nFree supplier ESG checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ESG #VSME #SupplierESG #Shorts",
     "tags": [
@@ -42,7 +42,7 @@
     "platform": "youtube",
     "style": "B",
     "kind": "short",
-    "file": "queue/video/media/rbk-short-23-hse-lifting-b.mp4",
+    "file": "queue/video/media/rbk-short-23-hse-lifting-b-photoreal.mp4",
     "title": "Lifting Plans: Evidence Contractors Must Show",
     "description": "LIFTING PLAN READY? \u2014 generic plan, specific lift.\n\n- Load, radius, ground checked\n- Competent persons named\n- Permits matched to lift\n\nFree checklist: https://rasoolbuxkhoso.com/contractor-hse-p6/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#liftingplan #HSE #contractorsafety #Shorts",
     "tags": [
@@ -59,7 +59,7 @@
     "platform": "youtube",
     "style": "C",
     "kind": "short",
-    "file": "queue/video/media/rbk-short-24-iso9001-process-c.mp4",
+    "file": "queue/video/media/rbk-short-24-iso9001-process-c-photoreal.mp4",
     "title": "ISO 9001 Process Approach, In Plain Words",
     "description": "ISO 9001 PROCESS? \u2014 departments vs processes.\n\n- Inputs and outputs named\n- Owners for each process\n- Measures that matter\n\nFree checklist: https://rasoolbuxkhoso.com/iso-audit-ready/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#ISO9001 #processapproach #qualitymanagement #Shorts",
     "tags": [
@@ -73,7 +73,5 @@
     "slot_utc": "22:00"
    }
   ]
- },
- "example": true,
- "held_reason": "YouTube Shorts paused 2026-12-25; see queue/video/held/"
+ }
 }

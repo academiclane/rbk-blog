@@ -1,15 +1,15 @@
 {
  "schema_version": 1,
- "idempotency_key": "video-scaleup-2026-12-25-v1",
+ "idempotency_key": "video-scaleup-2026-12-25-v2-photoreal",
  "valid_for": "2026-12-25",
- "created_at": "2026-12-21T09:30:00Z",
+ "created_at": "2026-12-25T10:00:00Z",
  "payload": {
   "items": [
    {
     "platform": "youtube",
     "style": "C",
     "kind": "short",
-    "file": "queue/video/media/rbk-short-06-scope3-ask-c.mp4",
+    "file": "queue/video/media/rbk-short-06-scope3-ask-c-photoreal.mp4",
     "title": "What Customers Really Want on Scope 3",
     "description": "SCOPE 3 QUESTION? \u2014 they want a credible start.\n\n- Name your biggest categories\n- State what is excluded\n- Show the improvement plan\n\nFree checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#Scope3 #supplierESG #valuechainemissions #Shorts",
     "tags": [
@@ -26,7 +26,7 @@
     "platform": "youtube",
     "style": "A",
     "kind": "short",
-    "file": "queue/video/media/rbk-short-07-p6-float-a.mp4",
+    "file": "queue/video/media/rbk-short-07-p6-float-a-photoreal.mp4",
     "title": "Your P6 Schedule May Be Hiding Float",
     "description": "P6 FLOAT LOOKS FINE? \u2014 constraints can fake the dates.\n\n- Check constraints first\n- Find the real critical path\n- Fix logic, not dates\n\nFree checklist: https://rasoolbuxkhoso.com/contractor-hse-p6/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#PrimaveraP6 #criticalpath #schedulehealth #Shorts",
     "tags": [
@@ -40,7 +40,5 @@
     "slot_utc": "22:00"
    }
   ]
- },
- "example": true,
- "held_reason": "YouTube Shorts paused 2026-12-25; see queue/video/held/"
+ }
 }
