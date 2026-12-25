@@ -150,6 +150,14 @@
    "slug": "how-to-calculate-refrigerant-emissions-scope-1",
    "text": "The smallest number on your service sheet can be a large one in your Scope 1.\n\nRefrigerant top-ups are recorded in kilograms, but their warming effect can run to thousands of times that of CO2.\n\nThe method: kg topped up × GWP ÷ 1,000 = tCO2e.\n\nAn illustrative small site, using AR5 values:\n\n• Office splits: 3.2 kg of R-410A = 6.16 tCO2e\n• Cold room: 5.0 kg of R-404A = 19.72 tCO2e\n• Server room: 0.8 kg of R-32 = 0.54 tCO2e\n\nThe cold room is about three quarters of the 26.4 t total. That is where I would start the leak check.\n\nBefore you calculate, look at the invoices. \"Gas recharge\" is not enough. Ask your contractor for the equipment ID, gas type, kilograms added and date. Ask for recovered quantities too when a unit is repaired or scrapped.\n\nAnd if no invoice turns up, do not enter zero. Confirm that nothing was added, or use a screening estimate and label it as one.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/how-to-calculate-refrigerant-emissions-scope-1/?ref=linkedin\n\n#Scope1 #GHGInventory #Refrigerants",
    "spotlight": null
+  },
+  {
+   "date": "2026-12-25",
+   "slot": 2,
+   "id": "urn:li:share:7542259834927185920",
+   "slug": null,
+   "text": "A BEI of 0.96 can hide 18 overdue activities.\n\nThe Baseline Execution Index divides the activities you have completed by those the baseline said should be complete by the data date. The usual DCMA threshold is 0.95.\n\nThe catch is that the top line counts every completed activity, including work finished early.\n\nAn illustrative case:\n\n- 100 activities were due by the data date\n- 82 of them are complete\n- 14 activities due later were also completed\n- BEI = 96 / 100 = 0.96\n- On-time coverage of the due list = 82 / 100 = 0.82\n\nThe index passes, while 18 planned activities are still open.\n\nWhat I check next to BEI:\n\n1. Filter for baseline finish on or before the data date with no actual finish.\n2. Check how many of those are on the critical or near-critical path.\n3. Look for easy, out-of-sequence work that is lifting the count.\n4. Keep level of effort and summary activities out of the calculation.\n5. Find activities with no baseline dates and resolve them before reporting.\n\nReport BEI with the overdue list beside it. The number shows the pace, and the list shows where recovery is needed.\n\n#PrimaveraP6 #ProjectControls #Scheduling",
+   "spotlight": null
   }
  ],
  "spotlighted": [
