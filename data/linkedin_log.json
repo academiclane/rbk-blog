@@ -7,7 +7,8 @@
   "how-to-calculate-spi-cpi-excel-earned-value",
   "where-to-find-emission-factors-ghg-inventory",
   "scope-2-location-based-vs-market-based",
-  "how-to-calculate-refrigerant-emissions-scope-1"
+  "how-to-calculate-refrigerant-emissions-scope-1",
+  "total-float-vs-free-float-primavera-p6"
  ],
  "posts": [
   {
@@ -157,6 +158,14 @@
    "id": "urn:li:share:7542259834927185920",
    "slug": null,
    "text": "A BEI of 0.96 can hide 18 overdue activities.\n\nThe Baseline Execution Index divides the activities you have completed by those the baseline said should be complete by the data date. The usual DCMA threshold is 0.95.\n\nThe catch is that the top line counts every completed activity, including work finished early.\n\nAn illustrative case:\n\n- 100 activities were due by the data date\n- 82 of them are complete\n- 14 activities due later were also completed\n- BEI = 96 / 100 = 0.96\n- On-time coverage of the due list = 82 / 100 = 0.82\n\nThe index passes, while 18 planned activities are still open.\n\nWhat I check next to BEI:\n\n1. Filter for baseline finish on or before the data date with no actual finish.\n2. Check how many of those are on the critical or near-critical path.\n3. Look for easy, out-of-sequence work that is lifting the count.\n4. Keep level of effort and summary activities out of the calculation.\n5. Find activities with no baseline dates and resolve them before reporting.\n\nReport BEI with the overdue list beside it. The number shows the pace, and the list shows where recovery is needed.\n\n#PrimaveraP6 #ProjectControls #Scheduling",
+   "spotlight": null
+  },
+  {
+   "date": "2026-12-26",
+   "slot": 2,
+   "id": "urn:li:share:7542626473925505024",
+   "slug": "total-float-vs-free-float-primavera-p6",
+   "text": "An activity can have 5 days of float and still delay the next crew.\n\nTotal float tells you how far it can slip before the project finish or a constrained date moves. Free float tells you how far it can slip before an immediate successor's early start moves.\n\nAn illustrative chain, running beside a longer critical path:\n\n• Install drainage: total float 5, free float 0\n• Backfill, which follows it: total float 5, free float 5\n\nIf drainage slips 2 days, the finish date holds, but backfill starts 2 days late. That matters if the backfill crew is already booked.\n\nThe 5 days are also shared. They are not 5 days each. If drainage uses 3, backfill has only 2 left.\n\nBefore you give a subcontractor a float figure:\n\n1. Show Total Float and Free Float side by side in P6.\n2. Check the successors in the Relationships tab.\n3. Confirm the data date and reschedule with F9.\n\nIn short, use total float to protect the end date and free float to protect handovers.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/total-float-vs-free-float-primavera-p6/?ref=linkedin\n\n#PrimaveraP6 #ProjectControls #Scheduling",
    "spotlight": null
   }
  ],
