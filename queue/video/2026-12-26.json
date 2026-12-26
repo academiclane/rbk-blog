@@ -1,15 +1,15 @@
 {
  "schema_version": 1,
- "idempotency_key": "video-scaleup-2026-12-26-v2-photoreal",
+ "idempotency_key": "video-scaleup-2026-12-26-v3-capfix",
  "valid_for": "2026-12-26",
- "created_at": "2026-12-25T10:00:00Z",
+ "created_at": "2026-12-26T09:00:00Z",
  "payload": {
   "items": [
    {
     "platform": "youtube",
     "style": "B",
     "kind": "short",
-    "file": "queue/video/media/rbk-short-08-gis-envelope-b-photoreal.mp4",
+    "file": "queue/video/media/rbk-short-08-gis-envelope-b-photoreal-capfix.mp4",
     "title": "GIS Screening Before You Spend on Survey",
     "description": "NEW SITE? SCREEN IT FIRST \u2014 survey spend too early.\n\n- Flood, access, protection layers\n- Buildable envelope map\n- Survey only what matters\n\nFree checklist: https://rasoolbuxkhoso.com/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#GIS #siteselection #constraintsmapping #Shorts",
     "tags": [
@@ -26,7 +26,7 @@
     "platform": "youtube",
     "style": "C",
     "kind": "short",
-    "file": "queue/video/media/rbk-short-09-esg-decline-c-photoreal.mp4",
+    "file": "queue/video/media/rbk-short-09-esg-decline-c-photoreal-capfix.mp4",
     "title": "ESG Questions You Can Politely Decline",
     "description": "EVERY ESG QUESTION? \u2014 some asks exceed the cap.\n\n- Know the value-chain cap\n- Answer the standard set\n- Decline with a reason\n\nFree checklist: https://rasoolbuxkhoso.com/supplier-esg-questionnaire/\nWebsite: https://rasoolbuxkhoso.com/\n\nVisit the website, and follow for more.\n\nDisclosure: AI-generated voiceover.\n\n#VSME #valuechaincap #ESGquestionnaire #Shorts",
     "tags": [
