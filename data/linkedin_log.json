@@ -8,7 +8,8 @@
   "where-to-find-emission-factors-ghg-inventory",
   "scope-2-location-based-vs-market-based",
   "how-to-calculate-refrigerant-emissions-scope-1",
-  "total-float-vs-free-float-primavera-p6"
+  "total-float-vs-free-float-primavera-p6",
+  "hard-constraints-in-primavera-p6"
  ],
  "posts": [
   {
@@ -166,6 +167,14 @@
    "id": "urn:li:share:7542626473925505024",
    "slug": "total-float-vs-free-float-primavera-p6",
    "text": "An activity can have 5 days of float and still delay the next crew.\n\nTotal float tells you how far it can slip before the project finish or a constrained date moves. Free float tells you how far it can slip before an immediate successor's early start moves.\n\nAn illustrative chain, running beside a longer critical path:\n\n• Install drainage: total float 5, free float 0\n• Backfill, which follows it: total float 5, free float 5\n\nIf drainage slips 2 days, the finish date holds, but backfill starts 2 days late. That matters if the backfill crew is already booked.\n\nThe 5 days are also shared. They are not 5 days each. If drainage uses 3, backfill has only 2 left.\n\nBefore you give a subcontractor a float figure:\n\n1. Show Total Float and Free Float side by side in P6.\n2. Check the successors in the Relationships tab.\n3. Confirm the data date and reschedule with F9.\n\nIn short, use total float to protect the end date and free float to protect handovers.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/total-float-vs-free-float-primavera-p6/?ref=linkedin\n\n#PrimaveraP6 #ProjectControls #Scheduling",
+   "spotlight": null
+  },
+  {
+   "date": "2026-12-27",
+   "slot": 1,
+   "id": "urn:li:share:7542912661563310080",
+   "slug": "hard-constraints-in-primavera-p6",
+   "text": "A Mandatory Finish can make a late handover look on time.\n\nTake a simple case. Activity A drives activity B. By logic, B finishes on working day 20, but the handover is due on day 15.\n\n• No constraint: B shows day 20, but float is not measured against the handover.\n• Finish On or Before day 15: B still forecasts day 20, with total float of -5. The slip is visible.\n• Mandatory Finish day 15: B shows day 15, even though the work before it does not support that date. B and its successors can look on time.\n\nMy preference for a contractual handover is Finish On or Before on the milestone, with the clause recorded against it.\n\nThree checks before your next update:\n\n1. Show Primary and Secondary Constraint columns, with their dates.\n2. Check the project Must Finish By date. It affects float without appearing on any activity.\n3. In a copy of the project, remove each constraint and press F9. If dates jump backwards, look for a missing driving predecessor.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/hard-constraints-in-primavera-p6/?ref=linkedin\n\n#PrimaveraP6 #ProjectControls #Scheduling",
    "spotlight": null
   }
  ],
