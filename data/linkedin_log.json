@@ -10,7 +10,8 @@
   "how-to-calculate-refrigerant-emissions-scope-1",
   "total-float-vs-free-float-primavera-p6",
   "hard-constraints-in-primavera-p6",
-  "high-duration-activities-primavera-p6"
+  "high-duration-activities-primavera-p6",
+  "baseline-execution-index-bei-formula-example"
  ],
  "posts": [
   {
@@ -184,6 +185,14 @@
    "id": "urn:li:share:7543215971197546496",
    "slug": "high-duration-activities-primavera-p6",
    "text": "In Primavera P6, 352 hours is not always 44 days.\n\nThe DCMA high duration check looks at incomplete activities with a baseline duration over 44 working days, with a 5% limit. P6's Check Schedule has a Large Durations test, often shown with a default of 352 hours. That equals 44 days only on an 8-hour calendar.\n\nOn a 10-hour calendar, 352 hours is 35.2 days. A 40-day activity (400 hours) would be flagged, although it is within 44 days. The matching threshold there is 440 hours.\n\nThe P6 test may also work from remaining duration, and exclusions can differ by release. For a transparent count:\n\n1. Exclude completed activities, milestones, Level of Effort and WBS Summary activities.\n2. Filter BL Project Duration above 44 days, checking the baseline assignment and calendar hours.\n3. Divide by all qualifying incomplete activities.\n4. Record a reason and an action for each long activity.\n\nThen look at what each bar contains. If different crews or an inspection hold point sit inside it, consider splitting it there.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/high-duration-activities-primavera-p6/?ref=linkedin\n\n#PrimaveraP6 #ProjectControls #Scheduling",
+   "spotlight": null
+  },
+  {
+   "date": "2026-12-28",
+   "slot": 1,
+   "id": "urn:li:share:7543276766606282752",
+   "slug": "baseline-execution-index-bei-formula-example",
+   "text": "A BEI of 0.85 can understate how far a schedule has slipped from its baseline.\n\nThe Baseline Execution Index counts all completed activities, including early ones, and divides them by the activities the baseline said should be finished by the data date.\n\nAn illustrative case:\n\n• 40 activities due\n• 31 of them complete, 4 of those finished late\n• 3 later activities completed early\n• BEI = 34 / 40 = 0.85\n\nNow check each due activity against its own baseline finish date. The 9 still open plus the 4 late finishes give 13 missed out of 40, or 32.5%.\n\nThat is the Missed Tasks view (DCMA test 11, threshold 5%), and it is a much sharper warning.\n\nMy routine for an update:\n\n1. Report BEI and Missed Tasks side by side.\n2. List every overdue activity with total float, cause and new forecast finish.\n3. Change the baseline only through agreed change control. Re-baselining every month hides accumulated slippage.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/baseline-execution-index-bei-formula-example/?ref=linkedin\n\n#PrimaveraP6 #ProjectControls #Scheduling",
    "spotlight": null
   }
  ],
