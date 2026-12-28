@@ -147,6 +147,26 @@
    "style": "B",
    "video_urn": "urn:li:video:D4E10AQH-Yyh6ho0FzA",
    "post_id": "urn:li:ugcPost:7543409057492017153"
+  },
+  "video-scaleup-2026-12-28-v3-capfix:youtube:queue/video/media/rbk-short-12-iso-corrective-c-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-12-iso-corrective-c-photoreal-capfix.mp4",
+   "title": "ISO Auditors Follow Corrective Actions",
+   "kind": "short",
+   "style": "C",
+   "privacy": "public",
+   "video_id": "qHzqCwKzdFU",
+   "url": "https://youtu.be/qHzqCwKzdFU"
+  },
+  "video-scaleup-2026-12-28-v3-capfix:youtube:queue/video/media/rbk-short-13-ecovadis-vsme-a-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-13-ecovadis-vsme-a-photoreal-capfix.mp4",
+   "title": "EcoVadis and VSME: One Evidence Bank",
+   "kind": "short",
+   "style": "A",
+   "privacy": "public",
+   "video_id": "jWMnQ9afToQ",
+   "url": "https://youtu.be/jWMnQ9afToQ"
   }
  }
 }
