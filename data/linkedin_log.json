@@ -11,7 +11,8 @@
   "total-float-vs-free-float-primavera-p6",
   "hard-constraints-in-primavera-p6",
   "high-duration-activities-primavera-p6",
-  "baseline-execution-index-bei-formula-example"
+  "baseline-execution-index-bei-formula-example",
+  "eac-formula-examples"
  ],
  "posts": [
   {
@@ -193,6 +194,14 @@
    "id": "urn:li:share:7543276766606282752",
    "slug": "baseline-execution-index-bei-formula-example",
    "text": "A BEI of 0.85 can understate how far a schedule has slipped from its baseline.\n\nThe Baseline Execution Index counts all completed activities, including early ones, and divides them by the activities the baseline said should be finished by the data date.\n\nAn illustrative case:\n\n• 40 activities due\n• 31 of them complete, 4 of those finished late\n• 3 later activities completed early\n• BEI = 34 / 40 = 0.85\n\nNow check each due activity against its own baseline finish date. The 9 still open plus the 4 late finishes give 13 missed out of 40, or 32.5%.\n\nThat is the Missed Tasks view (DCMA test 11, threshold 5%), and it is a much sharper warning.\n\nMy routine for an update:\n\n1. Report BEI and Missed Tasks side by side.\n2. List every overdue activity with total float, cause and new forecast finish.\n3. Change the baseline only through agreed change control. Re-baselining every month hides accumulated slippage.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/baseline-execution-index-bei-formula-example/?ref=linkedin\n\n#PrimaveraP6 #ProjectControls #Scheduling",
+   "spotlight": null
+  },
+  {
+   "date": "2026-12-29",
+   "slot": 0,
+   "id": "urn:li:share:7543574433471303680",
+   "slug": "eac-formula-examples",
+   "text": "One project, one data date, and a forecast anywhere from €530,000 to €661,250.\n\nThe difference is the assumption you make about the remaining work.\n\nAn illustrative case: budget €500,000, planned value €250,000, earned value €200,000, actual cost €230,000.\n\n• Current cost performance continues: BAC / CPI = €575,000\n• Overrun was a closed, one-off event: AC + (BAC − EV) = €530,000\n• Recovering the delay will also cost money: AC + (BAC − EV) / (CPI × SPI) = €661,250\n\nIf the scope or original estimate no longer holds, re-estimate the remaining work package by package.\n\nThen test the figure you plan to report. TCPI = (BAC − EV) / (BAC − AC) = 1.11.\n\nTo finish on budget, each remaining euro must earn about €1.11 of work, against €0.87 so far. I would not keep the forecast at €500,000 without a specific recovery action behind it.\n\nReport one EAC, write its assumption beside it, and avoid switching formulas just to get a friendlier number.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/eac-formula-examples/?ref=linkedin\n\n#EarnedValue #ProjectControls #CostControl",
    "spotlight": null
   }
  ],
