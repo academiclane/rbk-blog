@@ -77,3 +77,6 @@ Each line: topic | product key
 - Scope 3 supplier data requests: a short template suppliers will answer | ghg
 - VSME Basic module: a first-week data collection plan for SMEs | vsme
 - HSE leading indicators for contractors: weekly checks that predict harm | hse
+- VSME workforce disclosures: the data a small supplier should collect | vsme
+- ISO 14001 emergency preparedness and response plan checklist | iso
+- HSE corrective action register: how to stop actions going overdue | hse

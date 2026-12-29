@@ -1,5 +1,5 @@
 # Content strategy (updated by the daily review)
-Updated: 2026-12-20
+Updated: 2026-12-29
 
 Status: search data is still thin. Keep changes small, avoid rewriting young pages, refresh only the oldest page with a clear mismatch.
 
