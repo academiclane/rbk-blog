@@ -167,6 +167,26 @@
    "privacy": "public",
    "video_id": "jWMnQ9afToQ",
    "url": "https://youtu.be/jWMnQ9afToQ"
+  },
+  "video-scaleup-2026-12-28-v3-capfix:youtube:queue/video/media/rbk-short-14-cbam-quarterly-b-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-14-cbam-quarterly-b-photoreal-capfix.mp4",
+   "title": "CBAM Quarterly Data: Collect It Monthly",
+   "kind": "short",
+   "style": "B",
+   "privacy": "public",
+   "video_id": "Qsx3qvurfkU",
+   "url": "https://youtu.be/Qsx3qvurfkU"
+  },
+  "video-scaleup-2026-12-29-v3-capfix:youtube:queue/video/media/rbk-short-15-p6-baseline-c-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-15-p6-baseline-c-photoreal-capfix.mp4",
+   "title": "P6 Baseline vs Actual: Spot Slippage Early",
+   "kind": "short",
+   "style": "C",
+   "privacy": "public",
+   "video_id": "V_ylzAsanEM",
+   "url": "https://youtu.be/V_ylzAsanEM"
   }
  }
 }
