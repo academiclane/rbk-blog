@@ -12,7 +12,8 @@
   "hard-constraints-in-primavera-p6",
   "high-duration-activities-primavera-p6",
   "baseline-execution-index-bei-formula-example",
-  "eac-formula-examples"
+  "eac-formula-examples",
+  "retained-logic-vs-progress-override-primavera-p6"
  ],
  "posts": [
   {
@@ -202,6 +203,14 @@
    "id": "urn:li:share:7543574433471303680",
    "slug": "eac-formula-examples",
    "text": "One project, one data date, and a forecast anywhere from €530,000 to €661,250.\n\nThe difference is the assumption you make about the remaining work.\n\nAn illustrative case: budget €500,000, planned value €250,000, earned value €200,000, actual cost €230,000.\n\n• Current cost performance continues: BAC / CPI = €575,000\n• Overrun was a closed, one-off event: AC + (BAC − EV) = €530,000\n• Recovering the delay will also cost money: AC + (BAC − EV) / (CPI × SPI) = €661,250\n\nIf the scope or original estimate no longer holds, re-estimate the remaining work package by package.\n\nThen test the figure you plan to report. TCPI = (BAC − EV) / (BAC − AC) = 1.11.\n\nTo finish on budget, each remaining euro must earn about €1.11 of work, against €0.87 so far. I would not keep the forecast at €500,000 without a specific recovery action behind it.\n\nReport one EAC, write its assumption beside it, and avoid switching formulas just to get a friendlier number.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/eac-formula-examples/?ref=linkedin\n\n#EarnedValue #ProjectControls #CostControl",
+   "spotlight": null
+  },
+  {
+   "date": "2026-12-29",
+   "slot": 2,
+   "id": "urn:li:share:7543710926441476096",
+   "slug": "retained-logic-vs-progress-override-primavera-p6",
+   "text": "Float isn't the only figure that changes with a P6 setting: the forecast finish can move too, with no change on site.\n\nRetained logic makes the remaining work of an out-of-sequence activity wait for its unfinished predecessors. Progress override lets it continue at once.\n\nAn illustrative chain with Finish-to-Start links: pipework (4 days remaining), then pressure test (already started, 3 remaining), then insulation (2 days).\n\n• Retained logic: finish on day 9\n• Progress override: finish on day 5\n\nThose 4 days come from assuming the test can finish before the pipework is installed.\n\nMy default is retained logic. At each update:\n\n1. Open Tools, Schedule, Options and check \"When scheduling progressed activities\".\n2. Schedule with the log on and review every out-of-sequence activity.\n3. Ask the site team whether each link is still true. If it isn't, correct it and record why.\n\nCheck your scheduling specification before changing the option, as it may prescribe the method.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/retained-logic-vs-progress-override-primavera-p6/?ref=linkedin\n\n#PrimaveraP6 #ProjectControls #Scheduling",
    "spotlight": null
   }
  ],
