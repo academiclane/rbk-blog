@@ -187,6 +187,26 @@
    "privacy": "public",
    "video_id": "V_ylzAsanEM",
    "url": "https://youtu.be/V_ylzAsanEM"
+  },
+  "video-scaleup-2026-12-29-v3-capfix:youtube:queue/video/media/rbk-variation-b-bright-clean-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-variation-b-bright-clean-photoreal-capfix.mp4",
+   "title": "Answer Every ESG Questionnaire From One Evidence Bank",
+   "kind": "short",
+   "style": "B",
+   "privacy": "public",
+   "video_id": "tgiRdEk8CzM",
+   "url": "https://youtu.be/tgiRdEk8CzM"
+  },
+  "video-scaleup-2026-12-29-v3-capfix:youtube:queue/video/media/rbk-short-16-scope2-dual-a-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-16-scope2-dual-a-photoreal-capfix.mp4",
+   "title": "Scope 2: Why Two Numbers Are Asked",
+   "kind": "short",
+   "style": "A",
+   "privacy": "public",
+   "video_id": "pzBjKw9jIoY",
+   "url": "https://youtu.be/pzBjKw9jIoY"
   }
  }
 }
