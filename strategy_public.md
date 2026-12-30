@@ -1,25 +1,25 @@
 # Content strategy (updated by the daily review)
-Updated: 2026-12-29
+Updated: 2026-12-30
 
-Status: search data is still thin. Keep changes small, avoid rewriting young pages, refresh only the oldest page with a clear mismatch.
+Status: search data thin. Small changes only; refresh only the oldest page with a clear mismatch.
 
 Themes
-- Tool-intent topics matching a template: calculators, registers, checklists, dashboards, worked examples. Answer fully, then link the template.
-- Emission scopes, VSME and CSRD for suppliers, CBAM for small importers, HSE KPIs, environmental and safety registers, and P6 schedule quality. Prefer narrow questions over broad explainers.
-- Support each cluster with a follow-up linking to its anchor. Link the new emission-factors article from the scope explainer and travel post, and back to both.
+- Four buyers, balanced weekly: supplier ESG questionnaire, CBAM importer, contractor HSE/P6, ISO audit-ready. No buyer over a third of any channel's week; GIS supports, never leads.
+- Tool-intent topics matching a template: calculators, registers, checklists, worked examples. Answer fully, then link it.
+- Narrow questions over broad explainers: scopes/VSME/CSRD, CBAM, HSE KPIs, registers, P6 schedule quality.
 
 Formats
-- Rotate practical checklist, mistake and fix, and short worked example.
-- Symptom-led titles: why something happens and how to fix it, how to calculate something correctly.
-- Direct answer first, short FAQ in the exact question wording, search phrase in the title, and the word examples where a worked example exists.
-- LinkedIn: blunt counter-intuitive opener, a few short points, plain invitation to open the article or send a message. Never ask for comments, likes, tags or shares.
-- Pinterest: clear title text, one idea per pin, checklist style.
+- Rotate checklist, mistake and fix, short worked example. Symptom-led titles, search phrase first, then the pain.
+- Direct answer first, FAQ in the exact question wording, examples where a worked example exists.
+- LinkedIn: counter-intuitive opener naming buyer and deadline, short points, one genuine practitioner question, follow-for-one-daily-check line, article/checklist link. Never engagement bait (no likes/tags/shares/keyword asks).
+- Shorts: one per buyer per day, distinct script every time, hook naming buyer pain, ending "Visit the website, and follow for more." Description: hook, three checks, matching free checklist, follow line, one genuine question, AI disclosure.
+- Pinterest: search-phrase title, one idea per pin, who-it-helps description, matching template/checklist link, four buyer boards evenly; no new off-brand pins.
 
 Calls to action
-- Link each article to its matching template, mention the bundle once a week, never mention prices.
-- Keep internal links tight within each cluster: scopes with emission factors, VSME with double materiality, negative float with the schedule check, incident rates with leading versus lagging indicators, aspects register with audit preparation, earned value with schedule health.
+- Every post, pin and video: exactly one buyer-matched call to action (free checklist, template, or follow). Never publish with none. Never mention prices.
+- Tight cluster links: scopes/factors, VSME/materiality, float/schedule check, aspects/audit prep, earned value/schedule health.
 
 To test next
-- Whether tool-intent and comparison articles earn the first search visits sooner than explainers.
-- Which channel sends the first real visits; keep newsletter links consistent.
-- Once articles are old enough, retitle pages with no search visits and retire topics that attract nothing.
+- Tool-intent vs explainer search visits; which channel sends first real visits.
+- Genuine question + follow reason vs link-only LinkedIn endings.
+- Retitle pages with no search visits once old enough.

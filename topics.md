@@ -80,3 +80,21 @@ Each line: topic | product key
 - VSME workforce disclosures: the data a small supplier should collect | vsme
 - ISO 14001 emergency preparedness and response plan checklist | iso
 - HSE corrective action register: how to stop actions going overdue | hse
+
+## Added 2026-12-30: four-buyer balance (supplier ESG / CBAM / contractor HSE-P6 / ISO)
+- ESG questionnaire evidence owner: assign every answer before the deadline | vsme
+- Bank ESG questions for small suppliers: what lenders ask and how to answer | vsme
+- VSME energy and workforce data: a collect-once plan for suppliers | vsme
+- Customer ESG audit preparation: documents to ready this week | vsme
+- CBAM CN codes: checking scope before you ship | cbam
+- CBAM authorised declarant: applying before you cross the threshold | cbam
+- CBAM default values vs actual supplier data: tracking the share on defaults | cbam
+- CBAM records an auditor can rebuild: customs lines to declaration | cbam
+- Permit to work checklist for maintenance contractors: what auditors check | hse
+- Near-miss reporting that crews actually use: a contractor worked example | hse
+- HSE prequalification pack: build once, submit everywhere | hse
+- Primavera P6 open ends: finding dangling activities before baselining | dcma
+- ISO internal audit: sampling evidence instead of collecting opinions | iso
+- ISO legal register: keeping compliance current between audits | iso
+- ISO document control: stopping old versions causing audit findings | iso
+- ISO surveillance audit: what changes between certification visits | iso
