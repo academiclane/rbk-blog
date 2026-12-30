@@ -207,6 +207,26 @@
    "privacy": "public",
    "video_id": "pzBjKw9jIoY",
    "url": "https://youtu.be/pzBjKw9jIoY"
+  },
+  "video-scaleup-2026-12-29-v3-capfix:youtube:queue/video/media/rbk-short-17-supplier-code-b-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-17-supplier-code-b-photoreal-capfix.mp4",
+   "title": "Supplier Code of Conduct: Sign With Evidence",
+   "kind": "short",
+   "style": "B",
+   "privacy": "public",
+   "video_id": "ZfnNv5RADRY",
+   "url": "https://youtu.be/ZfnNv5RADRY"
+  },
+  "video-scaleup-2026-12-30-v3-capfix:youtube:queue/video/media/rbk-short-18-iso45001-incident-c-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-18-iso45001-incident-c-photoreal-capfix.mp4",
+   "title": "ISO 45001: Incidents Must Change Something",
+   "kind": "short",
+   "style": "C",
+   "privacy": "public",
+   "video_id": "I6jVqus4iR8",
+   "url": "https://youtu.be/I6jVqus4iR8"
   }
  }
 }
