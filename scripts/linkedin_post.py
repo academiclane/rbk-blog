@@ -4,8 +4,9 @@
 The workflow runs at three daily slots (SLOT=0,1,2). For each date a seeded random plan picks
 1 or 2 of those slots, so the number and timing of posts vary day to day.
 
-Content: Claude writes a short professional post. Most days it shares the newest blog article that
-has not been posted yet (with its image); other days a standalone practical tip.
+Content: Claude writes a short professional post that teases rather than explains: it shares the newest
+blog article not yet posted (partial answer in the post, full guide behind the tagged link), a new
+template spotlight, or, only when no unshared article exists, a standalone practical tip.
 
 Needs secrets: LINKEDIN_TOKEN (member token with w_member_social, openid, profile),
 CLAUDE_CODE_OAUTH_TOKEN. Optional LINKEDIN_PERSON_URN (urn:li:person:xxxx).
@@ -119,22 +120,27 @@ def claude(prompt):
 def write_post(article, recent):
     about = open(os.path.join(ROOT, "author.md"), encoding="utf-8").read()
     rules = """Rules: first person, professional and warm, no hype, no emojis except at most one, no invented statistics,
-clients, results or quotes; 110-200 words; first line is a short hook that makes sense on its own; short paragraphs;
-end with 3 relevant hashtags on the last line (never more than 3). Do not start with 'I'm excited'.
-LinkedIn platform rules: no engagement bait (never ask people to like, comment a keyword, tag or share), no tagging
-of people, no URLs in your text, no misleading claims, no prices. Show expertise: one concrete method, number
-or check that only a practitioner would know. Return only the post text."""
+clients, results or quotes; 90-170 words; first line is a short hook naming the buyer and the deadline or approval
+at stake; short paragraphs; end with 3 relevant hashtags on the last line (never more than 3). Do not start with
+'I'm excited'. Tease, do not explain: give a partial answer only (two of the checks, one worked step, or one
+mistake and its fix) and never the complete method, checklist or worked example; the reader must open the linked
+page for the rest, and what you withhold must really be on that page. No clickbait, false urgency or invented
+numbers. LinkedIn platform rules: no engagement bait (never ask people to like, comment a keyword, tag or share),
+no tagging of people, no URLs in your text, no misleading claims, no prices. Return only the post text."""
     recent_txt = "\n---\n".join(recent[-5:])
     if article:
         return claude(f"""You write LinkedIn posts for this professional:\n{about}\n
-Write a post that shares one practical insight from this article. End the text (before the hashtags) with one short
-line such as "Full guide with the worked example:" - the link is added on the next line automatically (never write a URL).
+Write a post that teases this article: name who it is for and what is at stake, give two of its checks or one
+worked step from it, then one line naming what the full guide adds (the remaining checks, the complete worked
+example or the FAQ). Do not summarise the whole article. End the text (before the hashtags) with one genuine
+practitioner question, then one short line such as "The full guide, with the remaining checks:" - the link is
+added on the next line automatically (never write a URL).
 Article title: {article['title']}\nArticle summary: {article['description']}\nArticle text:\n{article['body']}\n
 Recent posts (do not repeat their hooks or angles):\n{recent_txt}\n{rules}""")
     topics = open(os.path.join(ROOT, "topics.md"), encoding="utf-8").read()
     return claude(f"""You write LinkedIn posts for this professional:\n{about}\n
 Write a standalone practical tip post on ONE topic from this list (pick one not covered recently):\n{topics}\n
-No links. Recent posts (avoid repeating):\n{recent_txt}\n{rules}""")
+No links, so tease towards a follow instead: give two checks or one worked step only, name what a full checklist for this topic would also cover, and end with one genuine practitioner question and a short line such as 'Follow for one practical check like this every day.' Recent posts (avoid repeating):\n{recent_txt}\n{rules}""")
 
 
 
@@ -167,11 +173,13 @@ def write_spotlight(p, recent):
     details = re.sub("<[^>]+>", " ", p["body_html"])[:1500]
     recent_txt = "\n---\n".join(recent[-5:])
     return claude(f"""You write LinkedIn posts for this professional:\n{about}\n
-He has just released a new Excel template. Write a post that is useful on its own: open with the real problem
-practitioners face (a sharp, specific insight a senior practitioner would know), explain the method or check that
-solves it in 3-4 short lines, then mention in one or two sentences that he built a template that does this, and that
-end (before the hashtags) with a short line such as "The template:" - the link is added on the next line automatically
-(never write a URL yourself). No price, no discount, no hard sell.
+He has just released a new Excel template. Write a post that teases, not explains: open with the real problem
+practitioners face (a sharp, specific insight a senior practitioner would know), give two of the checks or one
+worked step in short lines, then one or two sentences naming what the template does with the rest (the complete
+checklist, the calculations, the register). Never list everything it contains. End (before the hashtags) with
+one genuine practitioner question, then a short line such as "See the full checklist in the template:" - the
+link is added on the next line automatically (never write a URL yourself). No price, no discount, no hard sell,
+no clickbait or invented numbers.
 Template: {p['title']}\nWhat it does: {p['description']}\nDetails (only use these facts): {details}\n
 Recent posts (do not repeat their hooks or angles):\n{recent_txt}\n
 Rules: first person, professional and warm, no hype, no emojis except at most one, no invented statistics or client
@@ -194,14 +202,14 @@ Return ONLY JSON: {{"type": one of steps|checklist|points|formula|compare,
 "title": headline 3-7 words, max 42 chars (same idea as the post, not its first line),
 "accent": short coloured second line max 24 chars (e.g. "Step by Step", "4 Checks", "Mistake vs Fix"),
 "subtitle": one sentence max 95 chars,
-"steps": for steps/checklist/points: 3-4 objects {{"title": max 22 chars, "text": max 62 chars}},
+"steps": for steps/checklist/points: 3 objects {{"title": max 22 chars, "text": max 62 chars}}: the first two are the checks named in the post, the last is the open loop (title "Full list" or "The rest", text naming where the remaining checks live, e.g. "Remaining checks in the guide"), never the complete set,
 "formula": for formula only (when the post has a real calculation): {{"terms": [3 terms max 16 chars], "ops": ["-" or "+" or "x", "="],
   "example": max 30 chars, "columns": [3 x {{"caption": max 32 chars, "lines": [["label max 14", "value max 8"], ...max 3], "result": max 10 chars}}]}},
 "left"/"right": for compare only: {{"label": max 18 chars, "items": [3 lines max 44 chars]}},
 "note": one expert takeaway, handwritten style, max 60 chars, or "",
 "tagline": max 32 chars, e.g. "Check it before you submit.",
 "key": the topic area, one of ghg (carbon/GHG), vsme (ESG reporting/CSRD), dcma (P6/scheduling), hse (safety), iso (ISO 14001/45001), gis (GIS/mapping), cbam, dma, evm, hira, bundle (other)}}
-Use only facts and numbers that are in the post. No prices.""")
+Use only facts and numbers that are in the post. The visual teases like the post: it must not complete the checklist or method. No prices.""")
     try:
         spec = json.loads(re.search(r"\{.*\}", raw, re.S).group(0), strict=False)
     except Exception as e:
@@ -271,10 +279,13 @@ def main():
         article = None
         text = write_spotlight(spot, [p["text"] for p in log["posts"]])
     else:
-        article = latest_unshared(log) if rnd.random() < 0.7 else None
+        # tease direction: an unshared article always wins, so the post can send readers to the full guide;
+        # the linkless tip is only the fallback when nothing is left to share
+        article = latest_unshared(log)
         text = write_post(article, [p["text"] for p in log["posts"]])
-    link = (f"{BASE}/templates/{spot['slug']}/?ref=linkedin" if spot else
-            f"{BASE}/blog/{article['slug']}/?ref=linkedin" if article else "")
+    utm_content = spot["key"] if spot else article["slug"] if article else ""
+    link = (f"{BASE}/templates/{spot['slug']}/?utm_source=linkedin&utm_medium=post&utm_content={utm_content}" if spot else
+            f"{BASE}/blog/{article['slug']}/?utm_source=linkedin&utm_medium=post&utm_content={utm_content}" if article else "")
     if link:
         text = add_link(text, link)
     body = {"author": urn, "commentary": little(text), "visibility": "PUBLIC",
@@ -296,7 +307,11 @@ def main():
     pid = hd.get("x-restli-id") or hd.get("X-RestLi-Id") or ""
     print("posted", pid)
     log["posts"].append({"date": today, "slot": slot, "id": pid, "slug": article["slug"] if article else None, "text": text,
-                         "spotlight": spot["key"] if spot else None})
+                         "spotlight": spot["key"] if spot else None,
+                         "destination": link.split("?")[0] if link else None,
+                         "utm_source": "linkedin" if link else None,
+                         "utm_medium": "post" if link else None,
+                         "utm_content": utm_content or None})
     if spot:
         log.setdefault("spotlighted", []).append(spot["key"])
     log["posts"] = log["posts"][-60:]

@@ -3,6 +3,22 @@
 The writer picks a topic that has not been covered yet (it checks existing titles), or invents a close variation.
 Each line: topic | product key
 
+## How a topic is used: tease, do not explain (blog answers, social teases)
+
+The blog article for a topic answers fully: complete checklist, worked example and FAQ.
+Every social derivative of the same topic (LinkedIn, Pinterest pin, Short) must NOT explain
+everything. It names the buyer and deadline, gives a partial answer only (two of five checks,
+one worked step, or one mistake and its fix), says plainly what the rest covers, and links to
+one specific destination: the matching persona checklist page, the article, or the template
+page. The withheld material must really be at that destination; no clickbait, false urgency
+or invented numbers. Social links carry utm_source, utm_medium and utm_content naming the
+item so outbound visits are measured per post, pin and video; email links stay clean.
+
+Destination by buyer: supplier ESG questionnaire -> /supplier-esg-questionnaire/ ·
+CBAM importer -> /cbam-importer/ · contractor HSE/P6 -> /contractor-hse-p6/ ·
+ISO audit-ready -> /iso-audit-ready/. Template topics link to their /templates/<slug>/ page;
+article topics link to /blog/<slug>/.
+
 - How to calculate Scope 2 market-based emissions with guarantees of origin | ghg
 - Emission factors: where to find them (DEFRA, IEA, AIB residual mix) | ghg
 - Scope 3 category 6 and 7: business travel and commuting made simple | ghg

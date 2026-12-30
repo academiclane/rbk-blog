@@ -23,6 +23,54 @@ get no new promotion.
 - Distinct script every time. The same script in a new visual style is
   a repeat, not a new post.
 
+## Tease, do not explain (owner direction, 2026-12-30)
+
+Off-site content must not explain everything: a post that answers in full
+gives the reader no reason to visit. Every LinkedIn post, pin and Short
+names the buyer and the deadline or approval at stake, gives a partial
+answer only (two of five checks, one worked step, or one mistake and its
+fix), says plainly what the rest covers, and links to one specific
+destination: the matching persona checklist page, the matching article, or
+the matching template page. The blog and persona pages are the destination
+and answer fully, with the complete checklist or worked example the post
+withheld; the withheld material must really be there. No clickbait, no
+false urgency, no invented numbers or results: the open loop is honest or
+it does not ship.
+
+Before / after, by platform:
+
+- LinkedIn. Before: opener, the full method in short points, link at the
+  end. After: opener naming buyer and deadline, two checks or one worked
+  step, one line naming what the full guide or checklist adds (the
+  remaining checks, the worked example), that link, one genuine question.
+- Pinterest. Before: a pin listing every step of the method. After: two or
+  three checks on the pin, the last card pointing to the full list, and a
+  description that names who it helps, what is shown, and that the complete
+  checklist or template is on the linked page.
+- Shorts. Before: hook, three checks, checklist link. After: hook, two
+  checks shown, description naming what the free checklist adds beyond the
+  video, its tagged link, one genuine question, AI disclosure. The spoken
+  ending stays verbatim: "Visit the website, and follow for more."
+
+## Link tagging and outbound measurement
+
+Every social link carries `utm_source`, `utm_medium` and `utm_content`
+naming the item, so visits are attributable per post, pin and video:
+LinkedIn text `linkedin` / `post` / article slug or template key, LinkedIn
+video `linkedin` / `video` / item slug, YouTube `youtube` / `short` / item
+slug, Pinterest `pinterest` / `pin` / pin id (already in the RSS feeds).
+Email links stay clean: no visible tracking parameters in email, ever.
+
+Measurement uses the site's existing cookieless counter (no new service):
+page hits carry the utm_source and the utm_content variant, and clicks
+from the site to the shops are recorded as outbound hits. The weekly
+review reads, per channel and per item: outbound visits (hits by
+utm_source and utm_content), shop-bound outbound clicks, checklist-page
+visits, enquiries and sales. Judge the tease format on outbound visits
+and shop-bound clicks per item against older full-explainer items, not on
+views alone. Generator logs record the destination and utm_content of
+each LinkedIn post and pin so items can be matched to their visits.
+
 ## Calls to action (exactly one primary, every item)
 
 - Free checklist matched to the buyer, or the matching template, or
@@ -44,8 +92,9 @@ get no new promotion.
 
 ## Pinterest
 
-- Search-phrase titles, one idea per pin, description naming who it
-  helps and the outcome, link to the matching template or persona
+- Search-phrase titles, one idea per pin, two or three checks shown and
+  the rest on the linked page, description naming who it helps and what
+  the full checklist or template adds, link to that template or persona
   checklist page.
 - Four buyer boards, rotated evenly. Volume without board/landing fit
   cannibalizes itself; fewer, matched pins beat daily variations of

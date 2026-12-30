@@ -75,6 +75,11 @@ Write ONE new practical article (650-900 words, English, plain and concrete, for
 Pick an unused topic from the pool, or a close new variation fitting one of the product keys.
 Rules: factual and careful; no invented statistics, quotes, client stories or legal claims; name real standards correctly;
 use '## ' headings, short paragraphs, '- ' lists and **bold** sparingly; no H1; end with a short paragraph on how the matching template helps (no price).
+This article is the destination that LinkedIn posts, pins and Shorts tease towards with a partial answer, so it
+must answer fully and never withhold: the complete checklist, the full worked example and every step a social
+post promised the reader would find here. Where the topic matches a buyer, link once to that persona checklist
+page (supplier ESG questionnaire: /supplier-esg-questionnaire/; CBAM importer: /cbam-importer/; contractor
+HSE/P6: /contractor-hse-p6/; ISO audit-ready: /iso-audit-ready/).
 SEO (the site must rank on Google, so write for search intent, not for search engines):
 - Choose ONE main long-tail keyword people actually search (check it with a quick web search: look at what ranks and
   what "People also ask"), put it naturally in the title (max 60 chars), the slug, the first 100 words and one heading.

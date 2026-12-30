@@ -55,6 +55,16 @@ Each item:
 No prices anywhere in title, description, commentary or tags — validation
 rejects currency amounts and discount phrasing.
 
+Tease, do not explain: descriptions and commentary give a partial answer
+only (two checks, one worked step), name what the free checklist or guide
+adds, and link to that one specific page with
+`utm_source`/`utm_medium`/`utm_content` naming the item
+(`youtube`/`short`/item slug, `linkedin`/`video`/item slug) so outbound
+visits are measured per video. Keep one genuine practitioner question,
+the verbatim ending "Visit the website, and follow for more." and the AI
+disclosure. No clickbait or invented numbers; the withheld checks must
+really be on the linked page. See `docs/follower-content-playbook.md`.
+
 ## Idempotency and dry run
 
 Every uploaded item is recorded in `data/video_log.json` under

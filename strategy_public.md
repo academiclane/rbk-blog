@@ -1,25 +1,20 @@
 # Content strategy (updated by the daily review)
 Updated: 2026-12-30
 
-Status: search data thin. Small changes only; refresh only the oldest page with a clear mismatch.
+Tease, do not explain (social, pins, video)
+- Never explain everything off-site. Name buyer and deadline, give a partial answer: two of five checks, one worked step, or one mistake and fix. Say what the rest covers, then send readers to one specific page: matching persona checklist, article or template page.
+- Blog and persona pages answer fully, with the complete checklist or worked example withheld off-site; it must really be there. No clickbait, false urgency or invented numbers.
+- Social links carry utm_source, utm_medium and utm_content naming the item, so outbound visits are measured per post, pin and video. Email links stay clean.
 
-Themes
-- Four buyers, balanced weekly: supplier ESG questionnaire, CBAM importer, contractor HSE/P6, ISO audit-ready. No buyer over a third of any channel's week; GIS supports, never leads.
-- Tool-intent topics matching a template: calculators, registers, checklists, worked examples. Answer fully, then link it.
-- Narrow questions over broad explainers: scopes/VSME/CSRD, CBAM, HSE KPIs, registers, P6 schedule quality.
-
-Formats
-- Rotate checklist, mistake and fix, short worked example. Symptom-led titles, search phrase first, then the pain.
-- Direct answer first, FAQ in the exact question wording, examples where a worked example exists.
-- LinkedIn: counter-intuitive opener naming buyer and deadline, short points, one genuine practitioner question, follow-for-one-daily-check line, article/checklist link. Never engagement bait (no likes/tags/shares/keyword asks).
-- Shorts: one per buyer per day, distinct script every time, hook naming buyer pain, ending "Visit the website, and follow for more." Description: hook, three checks, matching free checklist, follow line, one genuine question, AI disclosure.
-- Pinterest: search-phrase title, one idea per pin, who-it-helps description, matching template/checklist link, four buyer boards evenly; no new off-brand pins.
+Themes and formats
+- Four buyers, balanced weekly: supplier ESG questionnaire, CBAM importer, contractor HSE/P6, ISO audit-ready; no buyer over a third of a channel's week, GIS supports. Tool-intent, narrow questions first.
+- Blog: symptom-led title, direct answer first, full checklist or worked example, FAQ in exact question wording. Never withhold here; social teases towards this page.
+- LinkedIn: opener naming buyer and deadline, two checks or one worked step, one line on what the full guide adds, its link, one genuine question, follow line. Never engagement bait.
+- Shorts: one per buyer per day, distinct script, hook naming buyer pain, two checks shown, ending "Visit the website, and follow for more." Description: hook, two checks, what the checklist adds, tagged link, genuine question, AI disclosure.
+- Pinterest: search-phrase title, one idea per pin, two or three checks shown, the rest on the linked page; description ends there. Four buyer boards evenly.
 
 Calls to action
-- Every post, pin and video: exactly one buyer-matched call to action (free checklist, template, or follow). Never publish with none. Never mention prices.
-- Tight cluster links: scopes/factors, VSME/materiality, float/schedule check, aspects/audit prep, earned value/schedule health.
+- Exactly one buyer-matched call to action per item (checklist, article, template or follow). Never none, never prices.
 
 To test next
-- Tool-intent vs explainer search visits; which channel sends first real visits.
-- Genuine question + follow reason vs link-only LinkedIn endings.
-- Retitle pages with no search visits once old enough.
+- Partial-answer posts vs older full explainers: outbound visits and shop-bound clicks by utm_source and utm_content, not views alone.

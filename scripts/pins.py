@@ -130,6 +130,10 @@ BEST PERFORMING PINS SO FAR (learn from their angle and wording, do not copy):
 
 Each pin must use a different angle: pain point, outcome, how-to, checklist, mistake to avoid, who it is for, audit or deadline,
 comparison, step-by-step, myth vs fact, quick win, simple formula. Titles use words people type into Pinterest and Google.
+TEASE, DO NOT EXPLAIN: a pin never shows the complete method. Show two or three checks only (for steps/checklist
+layouts the last card is the open loop, e.g. title "Full list", text "Remaining checks on the template page"), or
+one worked step of a formula, and say plainly that the complete checklist or template is on the linked page. The
+withheld material must really be on that page: no clickbait, false urgency or invented numbers.
 DESIGN (fixed brand style: cream paper, navy ribbon banner, big rounded navy headline, coral accent line, numbered
 cards with icons): write SHORT text so it reads on a phone. Tone: clear, friendly, expert. Only claim what the product
 details say. No prices, discounts, fake numbers or testimonials.
@@ -138,14 +142,14 @@ Return ONLY a JSON array of objects:
 "type": one of {LAYOUTS}: steps (how-to, 4-5 steps), checklist (4-5 checks), formula (only when the product details
   give a real calculation with true example numbers), compare (mistake vs fix, before vs after), showcase (show the sheet),
 "title": headline, 3-7 words, max 42 chars (e.g. "From Import Log to CBAM Cost"),
-"accent": short coloured second line, max 24 chars (e.g. "Step by Step", "5 Quick Checks", "Mistake vs Fix"),
+"accent": short coloured second line, max 24 chars, signalling the partial answer where honest (e.g. "2 of 5 Checks", "First Checks", "Mistake vs Fix"),
 "subtitle": one sentence, max 95 chars, saying who it helps and the outcome,
-"steps": for steps/checklist/showcase: 3-5 objects {{"title": max 22 chars, "text": max 62 chars}} (showcase: 3 benefits, text ""),
+"steps": for steps/checklist/showcase: 3-4 objects {{"title": max 22 chars, "text": max 62 chars}}: two or three real checks, then a final open-loop card pointing to the full list on the linked page (showcase: 2 benefits plus that card, text ""), never the complete set,
 "formula": for formula only: {{"terms": [3 terms max 16 chars], "ops": ["-" or "+" or "x", "="], "example": max 30 chars,
   "columns": [3 x {{"caption": max 32 chars, "lines": [["label max 14", "value max 8"], ... max 3], "result": max 10 chars}}]}},
 "left"/"right": for compare only: {{"label": max 18 chars, "items": [3 lines max 44 chars]}},
 "tagline": max 32 chars (e.g. "Track it. Budget it early."), "note": optional handwritten note max 60 chars or "",
-"description": 200-400 characters with 3-5 relevant keywords in natural sentences ending with a soft call to action (no hashtag lists),
+"description": 200-400 characters with 3-5 relevant keywords in natural sentences: who it helps, the checks shown on the pin, then what the complete checklist or template on the linked page adds, ending with a specific call to action to open that page (no hashtag lists),
 "alt": image alt text that describes what the pin shows (max 120 chars)}}
 Pinterest rules: no misleading or exaggerated claims, no clickbait, no fake urgency, no prices, the pin must match the page it links to."""
     r = subprocess.run(["claude", "-p", prompt, "--output-format", "text"], capture_output=True, text=True, timeout=1200)
@@ -223,9 +227,12 @@ def main():
         except Exception as e:
             print("render failed:", e)
             continue
+        slug = next((q["slug"] for q in PRODUCTS if q["key"] == it["key"]), "")
         log.append({"id": pid, "date": str(TODAY), "key": it["key"], "layout": layout, "title": it["title"][:100],
                     "kicker": str(it.get("accent", ""))[:40], "hook": str(it.get("subtitle", ""))[:100], "description": str(it.get("description", ""))[:480],
-                    "alt": str(it.get("alt", ""))[:120], "image": fn, "release": rel[made] if made < len(rel) else rel[-1]})
+                    "alt": str(it.get("alt", ""))[:120], "image": fn, "release": rel[made] if made < len(rel) else rel[-1],
+                    "destination": f"/templates/{slug}/" if slug else None,
+                    "utm_source": "pinterest", "utm_medium": "pin", "utm_content": pid})
         made += 1
     cutoff = str(TODAY - dt.timedelta(days=LOG_DAYS))
     log = [l for l in log if l["date"] >= cutoff]

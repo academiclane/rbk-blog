@@ -36,6 +36,10 @@ Rules enforced by `scripts/content_review.py`:
   the evening before or the same day, well before 19:00 UTC.
 - `strategy_md`: under 2000 characters, exact header line, second line
   `Updated: <UTC-date>`. Lines leaking figures are stripped before writing.
+  It must keep the tease-don't-explain direction (partial answer off-site,
+  full answer on the linked persona/article/template page, tagged social
+  links, clean email links); a queue that drops it reverts every generator
+  that reads `strategy_public.md` the night it is consumed.
 - `refresh`: a **list** of 0 or 1 objects `{slug, title, description}`;
   slug must exist in `content/posts`, post at least 10 days old,
   title ≤ 60 chars, description ≤ 155 chars, no prices.
