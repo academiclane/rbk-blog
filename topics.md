@@ -114,3 +114,6 @@ article topics link to /blog/<slug>/.
 - ISO legal register: keeping compliance current between audits | iso
 - ISO document control: stopping old versions causing audit findings | iso
 - ISO surveillance audit: what changes between certification visits | iso
+- CBAM embedded emissions data request: what to ask your supplier | ghg
+- ISO 9001 internal audit checklist for a small company | iso
+- Primavera P6 out-of-sequence progress: how to spot and correct it | dcma
