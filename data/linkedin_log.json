@@ -14,7 +14,8 @@
   "baseline-execution-index-bei-formula-example",
   "eac-formula-examples",
   "retained-logic-vs-progress-override-primavera-p6",
-  "5-whys-example-workplace-incident"
+  "5-whys-example-workplace-incident",
+  "open-ends-primavera-p6-find-and-fix"
  ],
  "posts": [
   {
@@ -221,6 +222,18 @@
    "slug": "5-whys-example-workplace-incident",
    "text": "A 5 Whys that ends at \"the worker was not careful\" has stopped too early.\n\nKeep asking until you reach something in the management system that you can change. Then read the chain backwards with \"therefore\" between each step.\n\nAn illustrative case: a technician slips on hydraulic oil beside a press.\n\n• No one is assigned to review pre-use checks\n• Therefore a noted leak was not transferred\n• Therefore no work order was raised\n• Therefore the leak continued and oil reached the walkway\n• Therefore the technician slipped\n\nIf a \"therefore\" sounds forced, you are probably missing a step or relying on a guess.\n\nThe corrective action here is to name the shift supervisor as reviewer, with defects raised as work orders before the shift ends. After one month, compare defects on the check sheets with work orders raised. That is your effectiveness check.\n\nAlso follow the second branch: why did the oil stay there long enough for someone to step in it? Most incidents have more than one cause, and serious or high-potential events usually need a fuller investigation method.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/5-whys-example-workplace-incident/?ref=linkedin\n\n#RootCauseAnalysis #HSE #ISO45001",
    "spotlight": null
+  },
+  {
+   "date": "2026-12-30",
+   "slot": 1,
+   "id": "urn:li:share:7544001470174633984",
+   "slug": "open-ends-primavera-p6-find-and-fix",
+   "text": "Planners sending a P6 baseline for approval: an activity can have both a predecessor and a successor and still be open.\n\nTwo checks I would run before issuing it:\n\n1. Find activities whose incoming links are all finish-to-finish. Nothing logically drives their start.\n\n2. Find activities whose outgoing links are all start-to-start. Their finish can slip without pushing anything through those links.\n\nPicture a slab pour linked to column erection only start-to-start. The pour runs long, the columns don't move, and the programme can show them going up on an unfinished slab.\n\nThe full guide adds the other ways to find open ends, the fix for this slab example and a checklist to use before you issue the schedule.\n\nWhich activities in your schedules most often turn out to have dangling logic?\n\nThe full guide, with the remaining checks:\nhttps://rasoolbuxkhoso.com/blog/open-ends-primavera-p6-find-and-fix/?utm_source=linkedin&utm_medium=post&utm_content=open-ends-primavera-p6-find-and-fix\n\n#PrimaveraP6 #ProjectControls #Scheduling",
+   "spotlight": null,
+   "destination": "https://rasoolbuxkhoso.com/blog/open-ends-primavera-p6-find-and-fix/",
+   "utm_source": "linkedin",
+   "utm_medium": "post",
+   "utm_content": "open-ends-primavera-p6-find-and-fix"
   }
  ],
  "spotlighted": [
