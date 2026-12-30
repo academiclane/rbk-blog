@@ -236,6 +236,26 @@
    "style": "C",
    "video_urn": "urn:li:video:D4E10AQGBmkAdrpOn5A",
    "post_id": "urn:li:ugcPost:7544087930630238209"
+  },
+  "video-scaleup-2026-12-30-v3-capfix:youtube:queue/video/media/rbk-short-19-gis-flood-a-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-19-gis-flood-a-photoreal-capfix.mp4",
+   "title": "Flood Layer First: GIS Site Screening",
+   "kind": "short",
+   "style": "A",
+   "privacy": "public",
+   "video_id": "qL70ix8Qqoc",
+   "url": "https://youtu.be/qL70ix8Qqoc"
+  },
+  "video-scaleup-2026-12-30-v3-capfix:youtube:queue/video/media/rbk-short-20-dcma-14-b-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-20-dcma-14-b-photoreal-capfix.mp4",
+   "title": "DCMA 14-Point Check for P6 Schedules",
+   "kind": "short",
+   "style": "B",
+   "privacy": "public",
+   "video_id": "1Mu3A1alr7w",
+   "url": "https://youtu.be/1Mu3A1alr7w"
   }
  }
 }
