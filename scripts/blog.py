@@ -463,6 +463,25 @@ def build_templates(posts, year):
                        ((p.get("payhip"), "Get it on Payhip", ""), (p.get("gumroad"), "Get it on Gumroad", " b2")) if u)
         faq = "".join(f"<h3>{html.escape(q)}</h3><p>{html.escape(a)}</p>" for q, a in FAQ)
         others = "".join(f'<li><a href="/templates/{o["slug"]}/">{html.escape(o["title"])}</a></li>' for o in PRODUCTS if o is not p)
+        # Offer ladder next step: named bundle + fixed-scope diagnostic on the persona page(s)
+        # this template belongs to (content/personas.json). No prices here; shop pages carry those.
+        nxt = ""
+        for per in load_personas():
+            bnd = per.get("bundle") or {}
+            if p["key"] in per.get("products", []) or p["key"] in bnd.get("products", []):
+                nxt += (f'<li><a href="/{per["slug"]}/#bundle">{html.escape(bnd.get("name", "Matching templates"))}</a>'
+                        f' — the templates that work together for this situation, then the '
+                        f'<a href="/{per["slug"]}/#diagnostic">{html.escape(per["diagnostic"]["name"])}</a>'
+                        f' if you want your draft checked before a deadline.</li>')
+        if p["key"] == "bundle":
+            nxt = "".join(
+                f'<li><a href="/{per["slug"]}/">{html.escape(per["title"])}</a> — free checklist, '
+                f'{html.escape((per.get("bundle") or {}).get("name", "matching templates"))} and the '
+                f'<a href="/{per["slug"]}/#diagnostic">{html.escape(per["diagnostic"]["name"])}</a>.</li>'
+                for per in load_personas())
+        nxt = ("<h2>Next step: bundle and diagnostic</h2><p>A template does the calculation; "
+               "the matching bundle covers the whole job, and a fixed-scope diagnostic checks your "
+               "draft before you send it.</p><ul>" + nxt + "</ul>") if nxt else ""
         schema = ld({"@context": "https://schema.org", "@graph": [
             {"@type": "WebPage", "name": p["title"], "description": p["description"], "url": url, "author": PERSON,
              "primaryImageOfPage": img or None, "inLanguage": "en"},
@@ -477,7 +496,7 @@ def build_templates(posts, year):
                 + f'<p class="meta">{html.escape(p["description"])}</p>'
                 + f'<img src="/templates/img/tpl_{p["key"]}.jpg?v={VER}" width="1200" height="630" alt="{html.escape(p["title"])}" style="display:block;width:100%;height:auto;aspect-ratio:1200/630;border-radius:14px;margin:12px 0">'
                 + f'<div class="cta">{btns}<a class="btn b2" href="/#contact">Need it customised? Free 20-min call</a></div>'
-                + p["body_html"] + gl + "<h2>Questions</h2>" + faq + "<h2>Other templates</h2><ul>" + others + "</ul></article>"
+                + p["body_html"] + nxt + gl + "<h2>Questions</h2>" + faq + "<h2>Other templates</h2><ul>" + others + "</ul></article>"
                 + FOOT.format(year=year, i18n=I18N_JSON))
         os.makedirs(os.path.join(TPL, p["slug"]), exist_ok=True)
         open(os.path.join(TPL, p["slug"], "index.html"), "w", encoding="utf-8").write(page)
@@ -491,7 +510,11 @@ def build_templates(posts, year):
     idx = (head(title="Excel templates for ESG, carbon, HSE, ISO 14001 and project controls | RBK Toolkits",
                 desc="Ready-to-use Excel templates: GHG Scope 1-3 calculator, VSME report workbook, DCMA 14-point schedule check, HSE incident register, ISO 14001 registers.",
                 url=f"{BASE}/templates/", img=f"{BASE}/templates/img/tpl_bundle.jpg?v={VER}", ogtype="website", base=BASE, css=CSS)
-           + '<h1 data-l="ui_templates">Excel templates</h1><p class="meta" data-l="ui_templates_s">Built by a practising ESG, HSE and project-controls consultant. Instant download.</p>' 
+           + '<h1 data-l="ui_templates">Excel templates</h1><p class="meta" data-l="ui_templates_s">Built by a practising ESG, HSE and project-controls consultant. Instant download.</p>'
+           + '<p>Not sure where to start? Work the ladder: take the <strong>free checklist</strong> for your situation, '
+             'use the matching <strong>template or named bundle</strong> below, then book the named '
+             '<strong>fixed-scope diagnostic</strong> on that page if you want your draft checked before a deadline. '
+             'Start from your situation at the foot of this page.</p>' 
            + f'<div class="list">{cards}</div>'
            + ("<h2>Start from your situation</h2><ul>" + "".join(
                f'<li><a href="/{p["slug"]}/">{html.escape(p["title"])}</a></li>' for p in load_personas()) + "</ul>"
@@ -590,6 +613,13 @@ def build_personas(posts, year):
                          for o in personas if o["slug"] != slug)
         subj = html.escape(per.get("enquiry_subject", "Enquiry").replace(" ", "%20"))
         diag = per["diagnostic"]
+        bnd = per.get("bundle") or {}
+        bprods = [by_key[k] for k in bnd.get("products", []) if k in by_key]
+        bundle_html = ""
+        if bnd.get("name") and bprods:
+            links = " + ".join(f'<a href="/templates/{bp["slug"]}/">{html.escape(bp["title"])}</a>' for bp in bprods)
+            bundle_html = (f'<h2 id="bundle">Step 2b — {html.escape(bnd["name"])}</h2>'
+                           f'<p>{links}</p><p>{html.escape(bnd.get("text", ""))}</p>')
         schema = ld({"@context": "https://schema.org", "@graph": [
             {"@type": "Service", "name": diag["name"], "description": per["description"],
              "provider": PERSON, "areaServed": "Worldwide", "url": url},
@@ -601,12 +631,15 @@ def build_personas(posts, year):
                 + f'<article><p class="meta">{html.escape(per["kicker"])}</p><h1>{html.escape(per["title"])}</h1>'
                 + "".join(f"<p>{html.escape(t)}</p>" for t in per["problem"])
                 + f'<h2>The deadline</h2><p>{html.escape(per["deadline"])}</p>'
-                + f'<div class="cta" id="free-checklist"><strong>{html.escape(per["checklist_title"])}</strong><ul>'
+                + f'<div class="cta" id="free-checklist"><strong>Step 1 — {html.escape(per["checklist_title"])}</strong><ul>'
                 + "".join(f"<li>{html.escape(c)}</li>" for c in per["checklist"]) + "</ul>"
                 + f'<a class="btn" href="{html.escape(per["lead_magnet"]["href"])}">{html.escape(per["lead_magnet"]["label"])}</a>'
                 + f'<a class="btn b2" href="mailto:info@rasoolbuxkhoso.com?subject={subj}">Ask about this checklist</a></div>'
-                + f'<h2>Templates that do the heavy lifting</h2><div class="list">{cards}</div>'
-                + f'<h2>{html.escape(diag["name"])}</h2><p>{html.escape(diag["text"])}</p>'
+                + f'<h2>Step 2 — Templates that do the heavy lifting</h2><div class="list">{cards}</div>'
+                + bundle_html
+                + f'<h2 id="diagnostic">Step 3 — {html.escape(diag["name"])} (fixed-scope diagnostic)</h2><p>{html.escape(diag["text"])}</p>'
+                + '<p class="meta">Every deliverable is traceable: sources cited, formulas visible, assumptions written down. '
+                  'See <a href="/#portfolio">nine example deliverables you can try live</a> before you enquire.</p>'
                 + '<div class="cta"><strong>Start with a free 20-minute call.</strong> '
                 + 'You get a fixed written quote within one working day if you want the work done for you.<br>'
                 + f'<a class="btn" href="/#contact">Book the free call</a>'
