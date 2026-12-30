@@ -325,7 +325,10 @@ def build():
         url = f"{BASE}/blog/{p['slug']}/"
         hero = p.get("hero") if p.get("hero") and os.path.exists(os.path.join(IMG, p["hero"])) else p["image"]
         img = f"{BASE}/blog/img/{hero}?v={VER}"
-        cta = ""
+        cta = ('<div class="cta"><strong>Working to a deadline?</strong> Start with a free readiness checklist, '
+               'or book a free 20-minute call and get a fixed written quote within one working day.<br>'
+               '<a class="btn" href="/supplier-esg-questionnaire/#free-checklist">Free checklists</a>'
+               '<a class="btn b2" href="/?enquiry=Free%2020-minute%20call#contact">Book the free call</a></div>')
         prod = PROD_BY_URL.get((p.get("product") or "").strip())
         if prod:
             cta = (f'<div class="cta"><strong>Want the ready-made tool?</strong> The {html.escape(p.get("product_name", "template"))} '
@@ -372,6 +375,9 @@ def build():
                        desc="Practical guides on ESG reporting, carbon footprints, HSE, ISO 14001 and project planning, with free tips and ready-made Excel templates.",
                        url=f"{BASE}/blog/", img=f"{BASE}/blog/img/{posts[0].get('hero') or posts[0]['image']}?v={VER}" if posts else "", ogtype="website", base=BASE, css=CSS)
            + '<h1 data-l="ui_insights">Insights</h1><p class="meta" data-l="ui_insights_s">Practical guides on ESG reporting, carbon, HSE, ISO 14001 and project planning.</p>'
+           + '<div class="cta"><strong>Working to a deadline?</strong> Free readiness checklists for ESG questionnaires, CBAM, contractor HSE + P6 and ISO audits — or a free 20-minute call.<br>'
+           + '<a class="btn" href="/supplier-esg-questionnaire/#free-checklist">Get a free checklist</a><a class="btn b2" href="/templates/">Excel templates</a>'
+           + '<a class="btn b2" href="/?enquiry=Free%2020-minute%20call#contact">Book the free call</a></div>'
            + f'<div class="list">{cards}</div>' + FOOT.format(year=year, i18n=I18N_JSON))
     open(os.path.join(OUT, "index.html"), "w", encoding="utf-8").write(idx)
     latest = [{"title": p["title"], "url": f"/blog/{p['slug']}/", "date": p["dt"].strftime("%d %b %Y"),
@@ -505,12 +511,15 @@ def build_templates(posts, year):
         for f in os.listdir(covers):
             shutil.copy(os.path.join(covers, f), os.path.join(TPL, "img", f))
     cards = "".join(f'<a class="card" href="/templates/{p["slug"]}/">'
-                    + f'<img src="/templates/img/tpl_{p["key"]}.jpg?v={VER}" width="1200" height="630" alt="" loading="lazy">'
+                    + f'<img src="/templates/img/tpl_{p["key"]}.jpg?v={VER}" width="1200" height="630" alt="{html.escape(p["title"])}" loading="lazy">'
                     + f'<div><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["description"])}</p></div></a>' for p in PRODUCTS)
     idx = (head(title="Excel templates for ESG, carbon, HSE, ISO 14001 and project controls | RBK Toolkits",
                 desc="Ready-to-use Excel templates: GHG Scope 1-3 calculator, VSME report workbook, DCMA 14-point schedule check, HSE incident register, ISO 14001 registers.",
                 url=f"{BASE}/templates/", img=f"{BASE}/templates/img/tpl_bundle.jpg?v={VER}", ogtype="website", base=BASE, css=CSS)
            + '<h1 data-l="ui_templates">Excel templates</h1><p class="meta" data-l="ui_templates_s">Built by a practising ESG, HSE and project-controls consultant. Instant download.</p>'
+           + '<div class="cta"><strong>Not sure which template fits?</strong> Start with a free readiness checklist, or tell me your deadline on a free 20-minute call.<br>'
+           + '<a class="btn" href="/supplier-esg-questionnaire/#free-checklist">Get a free checklist</a>'
+           + '<a class="btn b2" href="/?enquiry=Template%20advice#contact">Ask which template fits</a></div>'
            + '<p>Not sure where to start? Work the ladder: take the <strong>free checklist</strong> for your situation, '
              'use the matching <strong>template or named bundle</strong> below, then book the named '
              '<strong>fixed-scope diagnostic</strong> on that page if you want your draft checked before a deadline. '
@@ -604,7 +613,7 @@ def build_personas(posts, year):
         prods = [by_key[k] for k in per.get("products", []) if k in by_key]
         img = f"{BASE}/templates/img/tpl_{prods[0]['key']}.jpg?v={VER}" if prods else ""
         cards = "".join(f'<a class="card" href="/templates/{p["slug"]}/">'
-                        + f'<img src="/templates/img/tpl_{p["key"]}.jpg?v={VER}" width="1200" height="630" alt="" loading="lazy">'
+                        + f'<img src="/templates/img/tpl_{p["key"]}.jpg?v={VER}" width="1200" height="630" alt="{html.escape(p["title"])}" loading="lazy">'
                         + f'<div><h3>{html.escape(p["title"])}</h3><p>{html.escape(p["description"])}</p></div></a>' for p in prods)
         guides = [post_by_slug[g] for g in per.get("guides", []) if g in post_by_slug]
         gl = ("<h2>Free guides</h2><ul>" + "".join(
@@ -612,6 +621,8 @@ def build_personas(posts, year):
         others = "".join(f'<li><a href="/{o["slug"]}/">{html.escape(o["title"])}</a></li>'
                          for o in personas if o["slug"] != slug)
         subj = html.escape(per.get("enquiry_subject", "Enquiry").replace(" ", "%20"))
+        chk_subj = html.escape(("Checklist: " + per.get("enquiry_subject", "Enquiry")).replace(" ", "%20"))
+        body = html.escape("Deadline:%0D%0AWhat I have so far:%0D%0AWhat I need:")
         diag = per["diagnostic"]
         bnd = per.get("bundle") or {}
         bprods = [by_key[k] for k in bnd.get("products", []) if k in by_key]
@@ -634,7 +645,7 @@ def build_personas(posts, year):
                 + f'<div class="cta" id="free-checklist"><strong>Step 1 — {html.escape(per["checklist_title"])}</strong><ul>'
                 + "".join(f"<li>{html.escape(c)}</li>" for c in per["checklist"]) + "</ul>"
                 + f'<a class="btn" href="{html.escape(per["lead_magnet"]["href"])}">{html.escape(per["lead_magnet"]["label"])}</a>'
-                + f'<a class="btn b2" href="mailto:info@rasoolbuxkhoso.com?subject={subj}">Ask about this checklist</a></div>'
+                + f'<a class="btn b2" href="mailto:info@rasoolbuxkhoso.com?subject={chk_subj}&body={body}">Ask about this checklist</a></div>'
                 + f'<h2>Step 2 — Templates that do the heavy lifting</h2><div class="list">{cards}</div>'
                 + bundle_html
                 + f'<h2 id="diagnostic">Step 3 — {html.escape(diag["name"])} (fixed-scope diagnostic)</h2><p>{html.escape(diag["text"])}</p>'
@@ -642,8 +653,8 @@ def build_personas(posts, year):
                   'See <a href="/#portfolio">nine example deliverables you can try live</a> before you enquire.</p>'
                 + '<div class="cta"><strong>Start with a free 20-minute call.</strong> '
                 + 'You get a fixed written quote within one working day if you want the work done for you.<br>'
-                + f'<a class="btn" href="/#contact">Book the free call</a>'
-                + f'<a class="btn b2" href="mailto:info@rasoolbuxkhoso.com?subject={subj}">Email your enquiry</a></div>'
+                + f'<a class="btn" href="/?enquiry={subj}#contact">Book the free call</a>'
+                + f'<a class="btn b2" href="mailto:info@rasoolbuxkhoso.com?subject={subj}&body={body}">Email your enquiry</a></div>'
                 + gl + f"<h2>Other situations I help with</h2><ul>{others}</ul></article>"
                 + FOOT.format(year=year, i18n=I18N_JSON))
         out = os.path.join(ROOT, "site", slug)
