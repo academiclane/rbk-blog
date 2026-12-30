@@ -13,7 +13,8 @@
   "high-duration-activities-primavera-p6",
   "baseline-execution-index-bei-formula-example",
   "eac-formula-examples",
-  "retained-logic-vs-progress-override-primavera-p6"
+  "retained-logic-vs-progress-override-primavera-p6",
+  "5-whys-example-workplace-incident"
  ],
  "posts": [
   {
@@ -211,6 +212,14 @@
    "id": "urn:li:share:7543710926441476096",
    "slug": "retained-logic-vs-progress-override-primavera-p6",
    "text": "Float isn't the only figure that changes with a P6 setting: the forecast finish can move too, with no change on site.\n\nRetained logic makes the remaining work of an out-of-sequence activity wait for its unfinished predecessors. Progress override lets it continue at once.\n\nAn illustrative chain with Finish-to-Start links: pipework (4 days remaining), then pressure test (already started, 3 remaining), then insulation (2 days).\n\n• Retained logic: finish on day 9\n• Progress override: finish on day 5\n\nThose 4 days come from assuming the test can finish before the pipework is installed.\n\nMy default is retained logic. At each update:\n\n1. Open Tools, Schedule, Options and check \"When scheduling progressed activities\".\n2. Schedule with the log on and review every out-of-sequence activity.\n3. Ask the site team whether each link is still true. If it isn't, correct it and record why.\n\nCheck your scheduling specification before changing the option, as it may prescribe the method.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/retained-logic-vs-progress-override-primavera-p6/?ref=linkedin\n\n#PrimaveraP6 #ProjectControls #Scheduling",
+   "spotlight": null
+  },
+  {
+   "date": "2026-12-30",
+   "slot": 0,
+   "id": "urn:li:share:7543937318756225024",
+   "slug": "5-whys-example-workplace-incident",
+   "text": "A 5 Whys that ends at \"the worker was not careful\" has stopped too early.\n\nKeep asking until you reach something in the management system that you can change. Then read the chain backwards with \"therefore\" between each step.\n\nAn illustrative case: a technician slips on hydraulic oil beside a press.\n\n• No one is assigned to review pre-use checks\n• Therefore a noted leak was not transferred\n• Therefore no work order was raised\n• Therefore the leak continued and oil reached the walkway\n• Therefore the technician slipped\n\nIf a \"therefore\" sounds forced, you are probably missing a step or relying on a guess.\n\nThe corrective action here is to name the shift supervisor as reviewer, with defects raised as work orders before the shift ends. After one month, compare defects on the check sheets with work orders raised. That is your effectiveness check.\n\nAlso follow the second branch: why did the oil stay there long enough for someone to step in it? Most incidents have more than one cause, and serious or high-potential events usually need a fuller investigation method.\n\nFull guide with the worked example:\nhttps://rasoolbuxkhoso.com/blog/5-whys-example-workplace-incident/?ref=linkedin\n\n#RootCauseAnalysis #HSE #ISO45001",
    "spotlight": null
   }
  ],
