@@ -117,3 +117,6 @@ article topics link to /blog/<slug>/.
 - CBAM embedded emissions data request: what to ask your supplier | ghg
 - ISO 9001 internal audit checklist for a small company | iso
 - Primavera P6 out-of-sequence progress: how to spot and correct it | dcma
+- Scope 1 stationary combustion emissions: a worked example for SMEs | ghg
+- ISO 45001 contractor safety prequalification checklist | iso
+- Primavera P6 resource levelling versus resource smoothing | dcma
