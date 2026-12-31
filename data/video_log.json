@@ -276,6 +276,26 @@
    "privacy": "public",
    "video_id": "2TMzEy0ZK3k",
    "url": "https://youtu.be/2TMzEy0ZK3k"
+  },
+  "video-scaleup-2026-12-31-v3-capfix:youtube:queue/video/media/rbk-variation-c-bold-kinetic-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-variation-c-bold-kinetic-photoreal-capfix.mp4",
+   "title": "Answer Once, Reuse Everywhere: Supplier ESG",
+   "kind": "short",
+   "style": "C",
+   "privacy": "public",
+   "video_id": "JRTqznxsIQI",
+   "url": "https://youtu.be/JRTqznxsIQI"
+  },
+  "video-scaleup-2026-12-31-v3-capfix:youtube:queue/video/media/rbk-short-23-hse-lifting-b-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-23-hse-lifting-b-photoreal-capfix.mp4",
+   "title": "Lifting Plans: Evidence Contractors Must Show",
+   "kind": "short",
+   "style": "B",
+   "privacy": "public",
+   "video_id": "aq80S7G7IN8",
+   "url": "https://youtu.be/aq80S7G7IN8"
   }
  }
 }
