@@ -16,7 +16,8 @@
   "retained-logic-vs-progress-override-primavera-p6",
   "5-whys-example-workplace-incident",
   "open-ends-primavera-p6-find-and-fix",
-  "supplier-esg-questionnaire-how-to-answer"
+  "supplier-esg-questionnaire-how-to-answer",
+  "scope-3-business-travel-commuting-emissions-calculation"
  ],
  "posts": [
   {
@@ -247,6 +248,18 @@
    "utm_source": "linkedin",
    "utm_medium": "post",
    "utm_content": "supplier-esg-questionnaire-how-to-answer"
+  },
+  {
+   "date": "2026-12-31",
+   "slot": 2,
+   "id": "urn:li:share:7544434788703571969",
+   "slug": "scope-3-business-travel-commuting-emissions-calculation",
+   "text": "Small suppliers asked for Scope 3 figures before a customer's reporting deadline: check your commuting distances first.\n\nOne worked step, using an illustrative case. Ten employees drive 20 km each way, 220 days a year.\n\n10 × 40 km × 220 = 88,000 km\n\nAt a placeholder factor of 0.17 kg CO2e/km, that is about 15 tonnes CO2e. Use a published factor for your own figures, and record its name and year.\n\nThe mistake to avoid: entering 20 km instead of the 40 km return trip. That halves the result. Also adjust the days for remote working, or the figure will be too high.\n\nThe full guide adds the business travel calculation, what to use when you have no distance data, more common mistakes and an FAQ.\n\nWhich is harder to collect in your company: travel records or commuting survey responses?\n\nThe full guide, with the complete worked example:\nhttps://rasoolbuxkhoso.com/blog/scope-3-business-travel-commuting-emissions-calculation/?utm_source=linkedin&utm_medium=post&utm_content=scope-3-business-travel-commuting-emissions-calculation\n\n#Scope3 #GHGAccounting #SustainabilityReporting",
+   "spotlight": null,
+   "destination": "https://rasoolbuxkhoso.com/blog/scope-3-business-travel-commuting-emissions-calculation/",
+   "utm_source": "linkedin",
+   "utm_medium": "post",
+   "utm_content": "scope-3-business-travel-commuting-emissions-calculation"
   }
  ],
  "spotlighted": [
