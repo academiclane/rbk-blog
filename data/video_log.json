@@ -256,6 +256,26 @@
    "privacy": "public",
    "video_id": "1Mu3A1alr7w",
    "url": "https://youtu.be/1Mu3A1alr7w"
+  },
+  "video-scaleup-2026-12-30-v3-capfix:youtube:queue/video/media/rbk-short-21-esg-deadline-c-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-21-esg-deadline-c-photoreal-capfix.mp4",
+   "title": "ESG Deadline in 14 Days? Triage Plan",
+   "kind": "short",
+   "style": "C",
+   "privacy": "public",
+   "video_id": "xvXDWvbFM_8",
+   "url": "https://youtu.be/xvXDWvbFM_8"
+  },
+  "video-scaleup-2026-12-31-v3-capfix:youtube:queue/video/media/rbk-short-22-cbam-origin-a-photoreal-capfix.mp4": {
+   "platform": "youtube",
+   "file": "queue/video/media/rbk-short-22-cbam-origin-a-photoreal-capfix.mp4",
+   "title": "CBAM Origin Errors That Break Reports",
+   "kind": "short",
+   "style": "A",
+   "privacy": "public",
+   "video_id": "2TMzEy0ZK3k",
+   "url": "https://youtu.be/2TMzEy0ZK3k"
   }
  }
 }
