@@ -1,5 +1,5 @@
 # Content strategy (updated by the daily review)
-Updated: 2026-12-31
+Updated: 2027-01-01
 
 Tease, do not explain (social, pins, video)
 - Never explain everything off-site. Name buyer and deadline, give a partial answer: two of five checks, one worked step, or one mistake and fix. Say what the rest covers, then send readers to one specific page: matching persona checklist, article or template page.

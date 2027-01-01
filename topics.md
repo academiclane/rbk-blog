@@ -120,3 +120,6 @@ article topics link to /blog/<slug>/.
 - Scope 1 stationary combustion emissions: a worked example for SMEs | ghg
 - ISO 45001 contractor safety prequalification checklist | iso
 - Primavera P6 resource levelling versus resource smoothing | dcma
+- Customer ESG audit preparation for small suppliers: documents and owners | vsme
+- Environmental incident reporting template: what to record and escalate | iso
+- HSE permit to work checklist for maintenance contractors | hse

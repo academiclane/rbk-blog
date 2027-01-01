@@ -1,0 +1,6 @@
+{
+ "valid_for": "2027-01-01",
+ "idempotency_key": "content-review-2027-01-01-v1",
+ "sha256": "2224e847c3b22d630243e70590064bdcd15c1bb63434f0eeceef05a90256d60b",
+ "consumed_at": "2027-01-01T19:07:18.963518+00:00"
+}
